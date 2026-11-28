@@ -1,0 +1,48 @@
+# Code generator: TypeScript Compiler API -> Haskell ADTs for Vega-Lite 6.5.0
+#
+# The generated `VegaLite.Schema.*` modules are checked in (they are the
+# deliverable); the intermediate IR and node_modules are not.
+#
+# Regenerate:
+#   bun install            # vega-lite 6.5.0 + typescript 5.9 (pinned in package.json)
+#   bun run extract.ts     # TypeChecker walk from TopLevelSpec -> ir.json
+#   bun run emit.ts        # IR -> hvega/src/VegaLite/Schema/*.hs + umbrella + cabal lists
+#   bash smoke/run.sh      # build 3 specs, validate with ajv + vl.compile
+#
+# Design (hybrid AST + TypeChecker):
+# - The TypeChecker flattens Pick/Omit/Partial/extends/intersections, so
+#   the extractor sees merged records; named declarations are intercepted
+#   via type.aliasSymbol, so generic aliases survive as parametric ADTs
+#   instead of being monomorphized away.
+# - strictNullChecks: true (otherwise null/undefined vanish from unions).
+# - Maybe = key omitted; Nullable a = explicit JSON null (axis: null
+#   disables the axis, omitting it renders the default).
+# - boolean literals fold back into Bool; ExprRef/SignalRef fold into
+#   OrExpr / OrSignal wrappers.
+# - Anonymous recursive types (vega's ProductionRule/NumericValueRef
+#   encode machinery) are hoisted to generated record decls on re-entry;
+#   completed extractions are memoized by type identity, or the shared
+#   encode types blow up exponentially.
+# - Function-typed properties (String/Number/Object prototype methods)
+#   are skipped: they are methods, not JSON fields.
+# - The TS `object` type (data rows in InlineDataset) maps to
+#   Map Text Value, not an empty record (which would encode rows as {}).
+# - Tarjan SCC over the decl graph -> one module per SCC, named after its
+#   most-depended-upon member; VegaLite.Schema re-exports them all.
+# - Direct ToJSON instances, no Generic; Default only for all-optional
+#   records (VegaLite.Runtime defines Default, so no new package dep).
+#
+# Known warts (faithful to the checker, not bugs in the emitter):
+# - The NumericValueRef alternatives hoist under long chain names
+#   (TextEncodeEntry_angle_M1_exponent_M3_..._M9).
+# - Instantiated generics keep long joined names (Conditional_*,
+#   FieldOrDatumDefWithCondition_*); only the top-level spec aliases
+#   are shortened (see OVERRIDES in emit.ts).
+# - TopLevelUnitSpec_data has 36 constructors: the checker distributes
+#   intersections, so the `data` union includes UrlData & InlineData
+#   style combinations alongside the 6 named variants.
+# - TS types vs JSON schema: AggregateFieldOp includes ExponentialDef /
+#   ExponentialBDef records ({exponential: n}), but the 6.5.0 JSON schema
+#   lists 'exponential'/'exponentialb' as plain strings only. A spec
+#   using the object form typechecks in TS but fails ajv validation.
+#   The emitter follows the TS types.

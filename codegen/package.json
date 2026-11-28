@@ -1,0 +1,15 @@
+{
+  "name": "codegen",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "extract": "bun run extract.ts",
+    "emit": "bun run emit.ts",
+    "smoke": "bash smoke/run.sh"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "typescript": "5.9.3",
+    "vega-lite": "6.5.0"
+  }
+}
