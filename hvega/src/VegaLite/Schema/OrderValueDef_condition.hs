@@ -8,17 +8,17 @@
 module VegaLite.Schema.OrderValueDef_condition where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.ConditionalParameter_ValueDef_number_
-import VegaLite.Schema.ConditionalPredicate_ValueDef_number_
+import VegaLite.Schema.CondParam_ValueDef_number_
+import VegaLite.Schema.CondPred_ValueDef_number_
 import VegaLite.Schema.Conditional_ValueDef_number_
 
 data OrderValueDef_condition
-  = OrderValueDef_conditionConditionalPredicate_ValueDef_number_ ConditionalPredicate_ValueDef_number_
-  | OrderValueDef_conditionConditionalParameter_ValueDef_number_ ConditionalParameter_ValueDef_number_
+  = OrderValueDef_conditionCondPred_ValueDef_number_ CondPred_ValueDef_number_
+  | OrderValueDef_conditionCondParam_ValueDef_number_ CondParam_ValueDef_number_
   | OrderValueDef_conditionList [Conditional_ValueDef_number_]
   deriving (Show, Eq)
 
 instance ToJSON OrderValueDef_condition where
-  toJSON (OrderValueDef_conditionConditionalPredicate_ValueDef_number_ v) = toJSON v
-  toJSON (OrderValueDef_conditionConditionalParameter_ValueDef_number_ v) = toJSON v
+  toJSON (OrderValueDef_conditionCondPred_ValueDef_number_ v) = toJSON v
+  toJSON (OrderValueDef_conditionCondParam_ValueDef_number_ v) = toJSON v
   toJSON (OrderValueDef_conditionList v) = toJSON v

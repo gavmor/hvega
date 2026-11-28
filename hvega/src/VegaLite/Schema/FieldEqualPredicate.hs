@@ -11,11 +11,11 @@ import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (OrExpr (..), OrSignal (..))
-import VegaLite.Schema.DomainUnionWith_unionWith_Elem
+import VegaLite.Schema.DomainUnionWith_unionWith
 import VegaLite.Schema.FieldEqualPredicate_timeUnit
 
 data FieldEqualPredicate = FieldEqualPredicate
-  { equal :: OrSignal (OrExpr DomainUnionWith_unionWith_Elem) -- ^ The value that the field should be equal to.
+  { equal :: OrSignal (OrExpr DomainUnionWith_unionWith) -- ^ The value that the field should be equal to.
   , timeUnit :: Maybe FieldEqualPredicate_timeUnit -- ^ Time unit for the field to be tested.
   , field :: Text -- ^ Field to be tested.
   } deriving (Show, Eq)

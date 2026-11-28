@@ -8,14 +8,14 @@
 module VegaLite.Schema.Conditional_ValueDef_number_ where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.ConditionalParameter_ValueDef_number_
-import VegaLite.Schema.ConditionalPredicate_ValueDef_number_
+import VegaLite.Schema.CondParam_ValueDef_number_
+import VegaLite.Schema.CondPred_ValueDef_number_
 
 data Conditional_ValueDef_number_
-  = Conditional_ValueDef_number_ConditionalPredicate_ValueDef_number_ ConditionalPredicate_ValueDef_number_
-  | Conditional_ValueDef_number_ConditionalParameter_ValueDef_number_ ConditionalParameter_ValueDef_number_
+  = Conditional_ValueDef_number_CondPred_ValueDef_number_ CondPred_ValueDef_number_
+  | Conditional_ValueDef_number_CondParam_ValueDef_number_ CondParam_ValueDef_number_
   deriving (Show, Eq)
 
 instance ToJSON Conditional_ValueDef_number_ where
-  toJSON (Conditional_ValueDef_number_ConditionalPredicate_ValueDef_number_ v) = toJSON v
-  toJSON (Conditional_ValueDef_number_ConditionalParameter_ValueDef_number_ v) = toJSON v
+  toJSON (Conditional_ValueDef_number_CondPred_ValueDef_number_ v) = toJSON v
+  toJSON (Conditional_ValueDef_number_CondParam_ValueDef_number_ v) = toJSON v

@@ -16,7 +16,7 @@ import VegaLite.Schema.MarkConfig_align
 import VegaLite.Schema.MarkConfig_baseline
 import VegaLite.Schema.MarkConfig_fontWeight
 import VegaLite.Schema.MarkConfig_text
-import VegaLite.Schema.TextEncodeEntry
+import VegaLite.Schema.TextEncode
 import VegaLite.Schema.TitleParams_orient
 
 data TitleParams = TitleParams
@@ -25,7 +25,7 @@ data TitleParams = TitleParams
   , anchor :: Maybe (Nullable Axis_titleAnchor) -- ^ The anchor position for placing the title. One of `"start"`, `"middle"`, or `"end"`. For example, with an orientation of top these anchor positions map to a left-, center-, or right-aligned title. __Default value:__ `"middle"` for [single](https://vega.github.io/vega-lite/docs/spec.html) and [layered](https://vega.github.io/vega-lite/docs/layer.html) views. `"start"` for other composite views. __Note:__ [For now](https://github.com/vega/vega-lite/issues/2875), `anchor` is only customizable only for [single](https://vega.github.io/vega-lite/docs/spec.html) and [layered](https://vega.github.io/vega-lite/docs/layer.html) views. For other composite views, `anchor` is always `"start"`.
   , style :: Maybe MarkConfig_text -- ^ A [mark style property](https://vega.github.io/vega-lite/docs/config.html#style) to apply to the title text mark. __Default value:__ `"group-title"`.
   , zindex :: Maybe Double -- ^ The integer z-index indicating the layering of the title group relative to other axis, mark and legend groups. __Default value:__ `0`.
-  , encoding :: Maybe TextEncodeEntry -- ^ Mark definitions for custom encoding.
+  , encoding :: Maybe TextEncode -- ^ Mark definitions for custom encoding.
   , aria :: Maybe Bool -- ^ A boolean flag indicating if [ARIA attributes](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) should be included (SVG output only). If `false`, the "aria-hidden" attribute will be set on the output SVG group, removing the title from the ARIA accessibility tree. __Default value:__ `true`
   , orient :: Maybe (OrSignal (OrExpr TitleParams_orient)) -- ^ Default title orientation (`"top"`, `"bottom"`, `"left"`, or `"right"`)
   , angle :: Maybe (OrSignal (OrExpr Double)) -- ^ Angle in degrees of title and subtitle text.

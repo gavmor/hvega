@@ -287,6 +287,135 @@ declByName.clear();
 for (const d of decls) declByName.set(d.name, d);
 
 // ---------------------------------------------------------------------------
+// Shortening: generated names join a base with every generic argument
+// (FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_
+// string_Gradient_null, 173 chars), which makes the constructors users
+// type absurd -- the color channel's was 135 chars. Two passes, both
+// deterministic and collision-checked:
+//   1. abbreviate recurring long segments (whole-segment match only);
+//   2. greedily drop trailing segments while the name stays unique
+//      (longest names first; a trimmed form may never steal another
+//      decl's full name, a reserved name, or drop below 2 segments).
+// The old -> new mapping for every renamed decl is written to
+// codegen/names.json so old references stay resolvable.
+// ---------------------------------------------------------------------------
+const ABBREV = new Map<string, string>([
+  ["FieldOrDatumDefWithCondition", "CondFieldDef"],
+  ["ValueDefWithCondition", "CondValueDef"],
+  ["ConditionalParameter", "CondParam"],
+  ["ConditionalPredicate", "CondPred"],
+  ["MarkPropFieldDef", "MarkPropField"],
+  ["MarkPropFieldOrDatumDef", "MarkPropFieldOrDatum"],
+  ["StandardType", "Std"],
+  ["TypeForShape", "ShapeType"],
+  ["PositionFieldDef", "PosFieldDef"],
+  ["FacetedCompositeEncoding", "FacetedEnc"],
+  ["CompositeEncoding", "Encoding"],
+  ["SharedCompositeEncoding", "SharedEnc"],
+  ["PrimitiveValue", "PrimValue"],
+  ["TextEncodeEntry", "TextEncode"],
+  ["DatumDef", "Datum"],
+]);
+
+const RESERVED_NAMES = new Set([
+  "Text", "Double", "Bool", "Value", "Map", "Nullable", "OrExpr", "OrSignal", "Default",
+]);
+
+function abbreviateName(name: string): string {
+  return name.split("_").map((seg) => ABBREV.get(seg) ?? seg).join("_");
+}
+
+function remapRefs(t: IrType, map: Map<string, string>): IrType {
+  switch (t.kind) {
+    case "ref":
+      return { kind: "ref", name: map.get(t.name) ?? t.name };
+    case "list":
+      return { kind: "list", elem: remapRefs(t.elem, map) };
+    case "tuple":
+      return { kind: "tuple", elems: t.elems.map((e) => remapRefs(e, map)) };
+    case "map":
+      return { kind: "map", value: remapRefs(t.value, map) };
+    case "nullable":
+    case "orExpr":
+    case "orSignal":
+      return { kind: t.kind, inner: remapRefs(t.inner, map) } as IrType;
+    case "union":
+      return { kind: "union", members: t.members.map((m) => remapRefs(m, map)) };
+    case "inlineRecord":
+      return {
+        kind: "inlineRecord",
+        fields: t.fields.map((f) => ({ ...f, type: remapRefs(f.type, map) })),
+        extraProps: t.extraProps ? remapRefs(t.extraProps, map) : undefined,
+      };
+    default:
+      return t;
+  }
+}
+
+const shortNames = new Map<string, string>();
+{
+  // 1. abbreviate; if two names abbreviate identically, revert the group.
+  const abbrev = new Map<string, string>();
+  const seen = new Map<string, string[]>();
+  for (const d of decls) {
+    const a = abbreviateName(d.name);
+    abbrev.set(d.name, a);
+    const list = seen.get(a) ?? [];
+    list.push(d.name);
+    seen.set(a, list);
+  }
+  for (const [a, originals] of seen) {
+    if (originals.length > 1) for (const o of originals) abbrev.set(o, o);
+  }
+  const fullNames = new Set<string>(abbrev.values());
+  // 2. greedy tail-trim, longest first (ties alphabetical for determinism).
+  const claimed = new Set<string>();
+  const order = [...decls].sort(
+    (a, b) => abbrev.get(b.name)!.length - abbrev.get(a.name)!.length || (a.name < b.name ? -1 : 1),
+  );
+  for (const d of order) {
+    const full = abbrev.get(d.name)!;
+    const segs = full.split("_");
+    let chosen = full;
+    for (let keep = 2; keep < segs.length; keep++) {
+      const cand = segs.slice(0, keep).join("_");
+      if (claimed.has(cand) || RESERVED_NAMES.has(cand)) continue;
+      if (cand !== full && fullNames.has(cand)) continue;
+      chosen = cand;
+      break;
+    }
+    shortNames.set(d.name, chosen);
+    claimed.add(chosen);
+  }
+  if (new Set(shortNames.values()).size !== shortNames.size) {
+    throw new Error("shortening produced colliding names");
+  }
+  // Apply the rename to every decl and every reference.
+  decls = decls.map((d) => {
+    const name = shortNames.get(d.name)!;
+    if (d.kind === "record") {
+      return { ...d, name, fields: d.fields.map((f) => ({ ...f, type: remapRefs(f.type, shortNames) })), extraProps: d.extraProps ? remapRefs(d.extraProps, shortNames) : undefined };
+    }
+    if (d.kind === "sum") return { ...d, name, members: d.members.map((m) => remapRefs(m, shortNames)) };
+    if (d.kind === "alias") return { ...d, name, target: remapRefs(d.target, shortNames) };
+    return { ...d, name };
+  });
+  const remappedWrappers = new Map<string, Wrapper[]>();
+  for (const [k, v] of aliasWrappers) remappedWrappers.set(shortNames.get(k) ?? k, v);
+  aliasWrappers.clear();
+  for (const [k, v] of remappedWrappers) aliasWrappers.set(k, v);
+  declByName.clear();
+  for (const d of decls) declByName.set(d.name, d);
+  const renamed: Record<string, string> = {};
+  for (const [oldName, newName] of shortNames) {
+    if (oldName !== newName) renamed[oldName] = newName;
+  }
+  writeFileSync(path.resolve(import.meta.dir, "names.json"), JSON.stringify(renamed, null, 2) + "\n");
+  const longest = Math.max(...[...shortNames.values()].map((n) => n.length));
+  console.log(`Shortened ${Object.keys(renamed).length} names (longest final name: ${longest} chars)`);
+}
+
+// ---------------------------------------------------------------------------
 // Finalization: field names, constructor names, sum -> enum / synonym
 // ---------------------------------------------------------------------------
 const HS_KEYWORDS = new Set([

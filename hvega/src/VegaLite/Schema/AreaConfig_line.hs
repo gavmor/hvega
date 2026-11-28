@@ -8,13 +8,13 @@
 module VegaLite.Schema.AreaConfig_line where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.OverlayMarkDef_ExprRef_SignalRef
+import VegaLite.Schema.OverlayMarkDef_ExprRef
 
 data AreaConfig_line
-  = AreaConfig_lineOverlayMarkDef_ExprRef_SignalRef OverlayMarkDef_ExprRef_SignalRef
+  = AreaConfig_lineOverlayMarkDef_ExprRef OverlayMarkDef_ExprRef
   | AreaConfig_lineBool Bool
   deriving (Show, Eq)
 
 instance ToJSON AreaConfig_line where
-  toJSON (AreaConfig_lineOverlayMarkDef_ExprRef_SignalRef v) = toJSON v
+  toJSON (AreaConfig_lineOverlayMarkDef_ExprRef v) = toJSON v
   toJSON (AreaConfig_lineBool v) = toJSON v

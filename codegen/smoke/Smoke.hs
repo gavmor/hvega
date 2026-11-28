@@ -20,10 +20,10 @@ import VegaLite.Schema
 row :: [(Text, Value)] -> Map.Map Text Value
 row = Map.fromList
 
-unitSpec :: AnyMark -> TopLevelUnitSpec_data -> Maybe FacetedCompositeEncoding_Field -> TopLevelSpec
+unitSpec :: AnyMark -> TopLevelUnitSpec_data -> Maybe FacetedEnc_Field -> TopLevelSpec
 unitSpec m d enc = unitSpecP m d enc Nothing
 
-unitSpecP :: AnyMark -> TopLevelUnitSpec_data -> Maybe FacetedCompositeEncoding_Field -> Maybe [TopLevelParameter] -> TopLevelSpec
+unitSpecP :: AnyMark -> TopLevelUnitSpec_data -> Maybe FacetedEnc_Field -> Maybe [TopLevelParameter] -> TopLevelSpec
 unitSpecP m d enc ps =
   TopLevelSpecTopLevelUnitSpec
     TopLevelUnitSpec
@@ -58,11 +58,11 @@ inlineRows rows =
   TopLevelUnitSpec_dataInlineData
     InlineData {values = InlineDatasetList_4 rows, format = Nothing, name = Nothing}
 
-posField :: Text -> PositionFieldDef_Field_type -> PositionFieldDef_Field
+posField :: Text -> PosFieldDef_Field_type -> PosFieldDef_Field
 posField f t = def {field = Just (EncodingSortField_fieldText f), type_ = Just t}
 
 -- | A field def with an aggregation.
-aggField :: Text -> PositionFieldDef_Field_type -> PositionFieldDef_Field_aggregate -> PositionFieldDef_Field
+aggField :: Text -> PosFieldDef_Field_type -> PosFieldDef_Field_aggregate -> PosFieldDef_Field
 aggField f t a = (posField f t) {aggregate = Just a}
 
 quarterRows :: [Map.Map Text Value]
@@ -82,14 +82,14 @@ stacked =
   unitSpec
     AnyMarkBar
     (inlineRows quarterRows)
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "quarter" PositionFieldDef_Field_typeOrdinal))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field
-          (aggField "units" PositionFieldDef_Field_typeQuantitative PositionFieldDef_Field_aggregateSum))
-      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "quarter" PosFieldDef_Field_typeOrdinal))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field
+          (aggField "units" PosFieldDef_Field_typeQuantitative PosFieldDef_Field_aggregateSum))
+      , color = Just (FacetedEnc_Field_colorCondFieldDef_MarkPropField
+          ((def :: CondFieldDef_MarkPropField)
             { field = Just (EncodingSortField_fieldText "category")
-            , type_ = Just PositionFieldDef_Field_typeNominal
+            , type_ = Just PosFieldDef_Field_typeNominal
             }))
       }))
 
@@ -102,9 +102,9 @@ progress =
       , row [("task", String "Test"), ("done", Number 45)]
       , row [("task", String "Ship"), ("done", Number 18)]
       ])
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "done" PositionFieldDef_Field_typeQuantitative))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "task" PositionFieldDef_Field_typeNominal))
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "done" PosFieldDef_Field_typeQuantitative))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "task" PosFieldDef_Field_typeNominal))
       }))
 
 seats :: TopLevelSpec
@@ -119,13 +119,13 @@ seats =
       , row [("row", String "B"), ("seat", Number 2), ("available", Bool True)]
       , row [("row", String "B"), ("seat", Number 3), ("available", Bool True)]
       ])
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "seat" PositionFieldDef_Field_typeOrdinal))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "row" PositionFieldDef_Field_typeOrdinal))
-      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "seat" PosFieldDef_Field_typeOrdinal))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "row" PosFieldDef_Field_typeOrdinal))
+      , color = Just (FacetedEnc_Field_colorCondFieldDef_MarkPropField
+          ((def :: CondFieldDef_MarkPropField)
             { field = Just (EncodingSortField_fieldText "available")
-            , type_ = Just PositionFieldDef_Field_typeNominal
+            , type_ = Just PosFieldDef_Field_typeNominal
             }))
       }))
 
@@ -148,13 +148,13 @@ prices =
   unitSpec
     AnyMarkLine
     (inlineRows priceRows)
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "date" PositionFieldDef_Field_typeTemporal))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "price" PositionFieldDef_Field_typeQuantitative))
-      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "date" PosFieldDef_Field_typeTemporal))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "price" PosFieldDef_Field_typeQuantitative))
+      , color = Just (FacetedEnc_Field_colorCondFieldDef_MarkPropField
+          ((def :: CondFieldDef_MarkPropField)
             { field = Just (EncodingSortField_fieldText "symbol")
-            , type_ = Just PositionFieldDef_Field_typeNominal
+            , type_ = Just PosFieldDef_Field_typeNominal
             }))
       }))
 
@@ -174,13 +174,13 @@ cars =
       , row [("horsepower", Number 78), ("mpg", Number 30), ("origin", String "Japan")]
       , row [("horsepower", Number 110), ("mpg", Number 28), ("origin", String "Japan")]
       ])
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "horsepower" PositionFieldDef_Field_typeQuantitative))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "mpg" PositionFieldDef_Field_typeQuantitative))
-      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "horsepower" PosFieldDef_Field_typeQuantitative))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "mpg" PosFieldDef_Field_typeQuantitative))
+      , color = Just (FacetedEnc_Field_colorCondFieldDef_MarkPropField
+          ((def :: CondFieldDef_MarkPropField)
             { field = Just (EncodingSortField_fieldText "origin")
-            , type_ = Just PositionFieldDef_Field_typeNominal
+            , type_ = Just PosFieldDef_Field_typeNominal
             }))
       }))
 
@@ -203,14 +203,14 @@ brush =
       , row [("horsepower", Number 78), ("mpg", Number 30), ("origin", String "Japan")]
       , row [("horsepower", Number 110), ("mpg", Number 28), ("origin", String "Japan")]
       ])
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "horsepower" PositionFieldDef_Field_typeQuantitative))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "mpg" PositionFieldDef_Field_typeQuantitative))
-      , color = Just (FacetedCompositeEncoding_Field_colorValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_string_Gradient_null
-          ((def :: ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "horsepower" PosFieldDef_Field_typeQuantitative))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "mpg" PosFieldDef_Field_typeQuantitative))
+      , color = Just (FacetedEnc_Field_colorCondValueDef_MarkPropFieldOrDatum
+          ((def :: CondValueDef_MarkPropFieldOrDatum)
             { value = Just (NotNull (LitS (Lit (MarkConfig_fillText "grey"))))
-            , condition = Just (ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_5ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_3
-                (ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_3
+            , condition = Just (CondValueDef_MarkPropFieldOrDatum_Field_Std_5CondValueDef_MarkPropFieldOrDatum_Field_Std_3
+                (CondValueDef_MarkPropFieldOrDatum_Field_Std_3
                   { param = "brush"
                   , empty = Nothing
                   , sort = Nothing
@@ -221,7 +221,7 @@ brush =
                   , bin = Nothing
                   , bandPosition = Nothing
                   , title = Nothing
-                  , type_ = Just PositionFieldDef_Field_typeNominal
+                  , type_ = Just PosFieldDef_Field_typeNominal
                   , scale = Nothing
                   , legend = Nothing
                   }))
@@ -246,15 +246,15 @@ ema =
   unitSpec
     AnyMarkLine
     (inlineRows priceRows)
-    (Just ((def :: FacetedCompositeEncoding_Field)
-      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "date" PositionFieldDef_Field_typeTemporal))
-      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field
-          (aggField "price" PositionFieldDef_Field_typeQuantitative
-            (PositionFieldDef_Field_aggregateExponentialDef (ExponentialDef {exponential = 0.3}))))
-      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+    (Just ((def :: FacetedEnc_Field)
+      { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "date" PosFieldDef_Field_typeTemporal))
+      , y = Just (FacetedEnc_Field_xPosFieldDef_Field
+          (aggField "price" PosFieldDef_Field_typeQuantitative
+            (PosFieldDef_Field_aggregateExponentialDef (ExponentialDef {exponential = 0.3}))))
+      , color = Just (FacetedEnc_Field_colorCondFieldDef_MarkPropField
+          ((def :: CondFieldDef_MarkPropField)
             { field = Just (EncodingSortField_fieldText "symbol")
-            , type_ = Just PositionFieldDef_Field_typeNominal
+            , type_ = Just PosFieldDef_Field_typeNominal
             }))
       }))
 
@@ -263,8 +263,8 @@ ema =
 layered :: TopLevelSpec
 layered = TopLevelSpecTopLevelLayerSpec TopLevelLayerSpec
   { layer =
-      [ LayerSpec_layer_ElemUnitSpec_Field (layerUnit AnyMarkBar)
-      , LayerSpec_layer_ElemUnitSpec_Field (layerUnit AnyMarkLine)
+      [ LayerSpec_layerUnitSpec_Field (layerUnit AnyMarkBar)
+      , LayerSpec_layerUnitSpec_Field (layerUnit AnyMarkLine)
       ]
   , encoding = Nothing
   , projection = Nothing
@@ -289,10 +289,10 @@ layered = TopLevelSpecTopLevelLayerSpec TopLevelLayerSpec
   where
     layerUnit m = UnitSpec_Field
       { mark = m
-      , encoding = Just ((def :: CompositeEncoding_Field)
-          { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "quarter" PositionFieldDef_Field_typeOrdinal))
-          , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field
-              (aggField "units" PositionFieldDef_Field_typeQuantitative PositionFieldDef_Field_aggregateSum))
+      , encoding = Just ((def :: Encoding_Field)
+          { x = Just (FacetedEnc_Field_xPosFieldDef_Field (posField "quarter" PosFieldDef_Field_typeOrdinal))
+          , y = Just (FacetedEnc_Field_xPosFieldDef_Field
+              (aggField "units" PosFieldDef_Field_typeQuantitative PosFieldDef_Field_aggregateSum))
           })
       , projection = Nothing
       , params = Nothing

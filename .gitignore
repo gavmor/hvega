@@ -26,3 +26,6 @@ notebooks/interactive.json.vl
 codegen/node_modules/
 codegen/ir.json
 codegen/smoke/out/
+
+# Local-only research notes and schema dumps (never commit)
+research/

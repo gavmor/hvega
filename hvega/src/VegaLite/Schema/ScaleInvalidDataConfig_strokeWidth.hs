@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_strokeWidth where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth
 
 data ScaleInvalidDataConfig_strokeWidth
   = ScaleInvalidDataConfig_strokeWidthZeroOrMin
-  | ScaleInvalidDataConfig_strokeWidthScaleInvalidDataShowAsValue_strokeWidth_ ScaleInvalidDataShowAsValue_strokeWidth_
+  | ScaleInvalidDataConfig_strokeWidthScaleInvalidDataShowAsValue_strokeWidth ScaleInvalidDataShowAsValue_strokeWidth
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_strokeWidth where
   toJSON ScaleInvalidDataConfig_strokeWidthZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_strokeWidthScaleInvalidDataShowAsValue_strokeWidth_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_strokeWidthScaleInvalidDataShowAsValue_strokeWidth v) = toJSON v

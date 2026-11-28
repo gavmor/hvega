@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_strokeDash where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash
 
 data ScaleInvalidDataConfig_strokeDash
   = ScaleInvalidDataConfig_strokeDashZeroOrMin
-  | ScaleInvalidDataConfig_strokeDashScaleInvalidDataShowAsValue_strokeDash_ ScaleInvalidDataShowAsValue_strokeDash_
+  | ScaleInvalidDataConfig_strokeDashScaleInvalidDataShowAsValue_strokeDash ScaleInvalidDataShowAsValue_strokeDash
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_strokeDash where
   toJSON ScaleInvalidDataConfig_strokeDashZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_strokeDashScaleInvalidDataShowAsValue_strokeDash_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_strokeDashScaleInvalidDataShowAsValue_strokeDash v) = toJSON v

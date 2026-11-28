@@ -11,7 +11,7 @@ import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
 import VegaLite.Runtime (OrExpr (..), OrSignal (..))
 import VegaLite.Schema.FieldRange
-import VegaLite.Schema.Scale_range_M9_Elem
+import VegaLite.Schema.Scale_range_M9
 
 data Scale_range
   = Scale_rangeSymbol
@@ -23,7 +23,7 @@ data Scale_range
   | Scale_rangeDiverging
   | Scale_rangeHeatmap
   | Scale_rangeFieldRange FieldRange
-  | Scale_rangeList [OrSignal (OrExpr Scale_range_M9_Elem)]
+  | Scale_rangeList [OrSignal (OrExpr Scale_range_M9)]
   deriving (Show, Eq)
 
 instance ToJSON Scale_range where

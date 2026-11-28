@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_fillOpacity where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity
 
 data ScaleInvalidDataConfig_fillOpacity
   = ScaleInvalidDataConfig_fillOpacityZeroOrMin
-  | ScaleInvalidDataConfig_fillOpacityScaleInvalidDataShowAsValue_fillOpacity_ ScaleInvalidDataShowAsValue_fillOpacity_
+  | ScaleInvalidDataConfig_fillOpacityScaleInvalidDataShowAsValue_fillOpacity ScaleInvalidDataShowAsValue_fillOpacity
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_fillOpacity where
   toJSON ScaleInvalidDataConfig_fillOpacityZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_fillOpacityScaleInvalidDataShowAsValue_fillOpacity_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_fillOpacityScaleInvalidDataShowAsValue_fillOpacity v) = toJSON v

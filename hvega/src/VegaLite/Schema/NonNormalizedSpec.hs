@@ -11,10 +11,10 @@ import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Nullable (..))
+import VegaLite.Schema.FacetEncodingFieldDef_Field
+import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_align
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_center
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_spacing
 import VegaLite.Schema.FacetedUnitSpec_Field
 import VegaLite.Schema.GenericFacetSpec
 import VegaLite.Schema.LayerRepeatSpec
@@ -27,7 +27,7 @@ import VegaLite.Schema.UnitSpecWithFrame_Field_data
 
 -- | Base interface for a generalized concatenation specification.
 data GenericConcatSpec = GenericConcatSpec
-  { concat :: [GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_Field] -- ^ A list of views to be concatenated.
+  { concat :: [GenericSpec_FacetedUnitSpec] -- ^ A list of views to be concatenated.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
@@ -35,8 +35,8 @@ data GenericConcatSpec = GenericConcatSpec
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , align :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_align -- ^ The alignment to apply to grid rows and columns. The supported string values are `"all"`, `"each"`, and `"none"`. - For `"none"`, a flow layout will be used, in which adjacent subviews are simply placed one after the other. - For `"each"`, subviews will be aligned into a clean grid structure, but each row or column may be of variable size. - For `"all"`, subviews will be aligned and each row or column will be sized identically based on the maximum observed size. String values for this property will be applied to both grid rows and columns. Alternatively, an object value of the form `{"row": string, "column": string}` can be used to supply different alignments for rows and columns. __Default value:__ `"all"`.
   , center :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_center -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. An object value of the form `{"row": boolean, "column": boolean}` can be used to supply different centering values for rows and columns. __Default value:__ `false`
-  , spacing :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_spacing -- ^ The spacing in pixels between sub-views of the composition operator. An object of the form `{"row": number, "column": number}` can be used to set different spacing values for rows and columns. __Default value__: Depends on `"spacing"` property of [the view composition configuration](https://vega.github.io/vega-lite/docs/config.html#view-config) (`20` by default)
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , spacing :: Maybe FacetEncodingFieldDef_Field -- ^ The spacing in pixels between sub-views of the composition operator. An object of the form `{"row": number, "column": number}` can be used to set different spacing values for rows and columns. __Default value__: Depends on `"spacing"` property of [the view composition configuration](https://vega.github.io/vega-lite/docs/config.html#view-config) (`20` by default)
+  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , columns :: Maybe Double -- ^ The number of columns to include in the view composition layout. __Default value__: `undefined` -- An infinite number of columns (a single row) will be assumed. This is equivalent to `hconcat` (for `concat`) and to using the `column` channel (for `facet` and `repeat`). __Note__: 1) This property is only for: - the general (wrappable) `concat` operator (not `hconcat`/`vconcat`) - the `facet` and `repeat` operator with one field/repetition definition (without row/column nesting) 2) Setting the `columns` to `1` is equivalent to `vconcat` (for `concat`) and to using the `row` channel (for `facet` and `repeat`).
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
   } deriving (Show, Eq)
@@ -58,7 +58,7 @@ instance ToJSON GenericConcatSpec where
 
 -- | Base interface for a horizontal concatenation specification.
 data GenericHConcatSpec = GenericHConcatSpec
-  { hconcat :: [GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_Field] -- ^ A list of views to be concatenated and put into a row.
+  { hconcat :: [GenericSpec_FacetedUnitSpec] -- ^ A list of views to be concatenated and put into a row.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
@@ -66,7 +66,7 @@ data GenericHConcatSpec = GenericHConcatSpec
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , center :: Maybe Bool -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. __Default value:__ `false`
   , spacing :: Maybe Double -- ^ The spacing in pixels between sub-views of the concat operator. __Default value__: `10`
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
   } deriving (Show, Eq)
 
@@ -84,30 +84,30 @@ instance ToJSON GenericHConcatSpec where
     , ("resolve" .=) <$> x.resolve ]
 
 -- | Any specification in Vega-Lite.
-data GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_Field
-  = GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldNonLayerRepeatSpec NonLayerRepeatSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldLayerRepeatSpec LayerRepeatSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldFacetedUnitSpec_Field FacetedUnitSpec_Field
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldLayerSpec LayerSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericFacetSpec GenericFacetSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericConcatSpec GenericConcatSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericVConcatSpec GenericVConcatSpec
-  | GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericHConcatSpec GenericHConcatSpec
+data GenericSpec_FacetedUnitSpec
+  = GenericSpec_FacetedUnitSpecNonLayerRepeatSpec NonLayerRepeatSpec
+  | GenericSpec_FacetedUnitSpecLayerRepeatSpec LayerRepeatSpec
+  | GenericSpec_FacetedUnitSpecFacetedUnitSpec_Field FacetedUnitSpec_Field
+  | GenericSpec_FacetedUnitSpecLayerSpec LayerSpec
+  | GenericSpec_FacetedUnitSpecGenericFacetSpec GenericFacetSpec
+  | GenericSpec_FacetedUnitSpecGenericConcatSpec GenericConcatSpec
+  | GenericSpec_FacetedUnitSpecGenericVConcatSpec GenericVConcatSpec
+  | GenericSpec_FacetedUnitSpecGenericHConcatSpec GenericHConcatSpec
   deriving (Show, Eq)
 
-instance ToJSON GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_Field where
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldNonLayerRepeatSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldLayerRepeatSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldFacetedUnitSpec_Field v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldLayerSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericFacetSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericConcatSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericVConcatSpec v) = toJSON v
-  toJSON (GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_FieldGenericHConcatSpec v) = toJSON v
+instance ToJSON GenericSpec_FacetedUnitSpec where
+  toJSON (GenericSpec_FacetedUnitSpecNonLayerRepeatSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecLayerRepeatSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecFacetedUnitSpec_Field v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecLayerSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecGenericFacetSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecGenericConcatSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecGenericVConcatSpec v) = toJSON v
+  toJSON (GenericSpec_FacetedUnitSpecGenericHConcatSpec v) = toJSON v
 
 -- | Base interface for a vertical concatenation specification.
 data GenericVConcatSpec = GenericVConcatSpec
-  { vconcat :: [GenericSpec_FacetedUnitSpec_Field_LayerSpec_Field_RepeatSpec_Field] -- ^ A list of views to be concatenated and put into a column.
+  { vconcat :: [GenericSpec_FacetedUnitSpec] -- ^ A list of views to be concatenated and put into a column.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
@@ -115,7 +115,7 @@ data GenericVConcatSpec = GenericVConcatSpec
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , center :: Maybe Bool -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. __Default value:__ `false`
   , spacing :: Maybe Double -- ^ The spacing in pixels between sub-views of the concat operator. __Default value__: `10`
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
   } deriving (Show, Eq)
 
@@ -143,8 +143,8 @@ data NonLayerRepeatSpec = NonLayerRepeatSpec
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , align :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_align -- ^ The alignment to apply to grid rows and columns. The supported string values are `"all"`, `"each"`, and `"none"`. - For `"none"`, a flow layout will be used, in which adjacent subviews are simply placed one after the other. - For `"each"`, subviews will be aligned into a clean grid structure, but each row or column may be of variable size. - For `"all"`, subviews will be aligned and each row or column will be sized identically based on the maximum observed size. String values for this property will be applied to both grid rows and columns. Alternatively, an object value of the form `{"row": string, "column": string}` can be used to supply different alignments for rows and columns. __Default value:__ `"all"`.
   , center :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_center -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. An object value of the form `{"row": boolean, "column": boolean}` can be used to supply different centering values for rows and columns. __Default value:__ `false`
-  , spacing :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_spacing -- ^ The spacing in pixels between sub-views of the composition operator. An object of the form `{"row": number, "column": number}` can be used to set different spacing values for rows and columns. __Default value__: Depends on `"spacing"` property of [the view composition configuration](https://vega.github.io/vega-lite/docs/config.html#view-config) (`20` by default)
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , spacing :: Maybe FacetEncodingFieldDef_Field -- ^ The spacing in pixels between sub-views of the composition operator. An object of the form `{"row": number, "column": number}` can be used to set different spacing values for rows and columns. __Default value__: Depends on `"spacing"` property of [the view composition configuration](https://vega.github.io/vega-lite/docs/config.html#view-config) (`20` by default)
+  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , columns :: Maybe Double -- ^ The number of columns to include in the view composition layout. __Default value__: `undefined` -- An infinite number of columns (a single row) will be assumed. This is equivalent to `hconcat` (for `concat`) and to using the `column` channel (for `facet` and `repeat`). __Note__: 1) This property is only for: - the general (wrappable) `concat` operator (not `hconcat`/`vconcat`) - the `facet` and `repeat` operator with one field/repetition definition (without row/column nesting) 2) Setting the `columns` to `1` is equivalent to `vconcat` (for `concat`) and to using the `row` channel (for `facet` and `repeat`).
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
   } deriving (Show, Eq)

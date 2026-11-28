@@ -13,14 +13,14 @@ import VegaLite.Runtime (Nullable (..), OrExpr (..), OrSignal (..))
 import VegaLite.Schema.BinParams_extent_M1
 import VegaLite.Schema.BinParams_extent_M2
 import VegaLite.Schema.DomainUnionWith
-import VegaLite.Schema.DomainUnionWith_unionWith_Elem
+import VegaLite.Schema.DomainUnionWith_unionWith
 
 data Scale_domain
   = Scale_domainBinParams_extent_M1 BinParams_extent_M1
   | Scale_domainBinParams_extent_M2 BinParams_extent_M2
   | Scale_domainUnaggregated
   | Scale_domainDomainUnionWith DomainUnionWith
-  | Scale_domainList [Nullable (OrSignal (OrExpr DomainUnionWith_unionWith_Elem))]
+  | Scale_domainList [Nullable (OrSignal (OrExpr DomainUnionWith_unionWith))]
   deriving (Show, Eq)
 
 instance ToJSON Scale_domain where

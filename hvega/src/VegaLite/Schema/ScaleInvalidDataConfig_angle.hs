@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_angle where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_angle_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_angle
 
 data ScaleInvalidDataConfig_angle
   = ScaleInvalidDataConfig_angleZeroOrMin
-  | ScaleInvalidDataConfig_angleScaleInvalidDataShowAsValue_angle_ ScaleInvalidDataShowAsValue_angle_
+  | ScaleInvalidDataConfig_angleScaleInvalidDataShowAsValue_angle ScaleInvalidDataShowAsValue_angle
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_angle where
   toJSON ScaleInvalidDataConfig_angleZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_angleScaleInvalidDataShowAsValue_angle_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_angleScaleInvalidDataShowAsValue_angle v) = toJSON v

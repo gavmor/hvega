@@ -12,7 +12,7 @@ import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Nullable (..))
 import VegaLite.Schema.AnyMark
-import VegaLite.Schema.CompositeEncoding_Field
+import VegaLite.Schema.Encoding_Field
 import VegaLite.Schema.Projection
 import VegaLite.Schema.SelectionParameter
 import VegaLite.Schema.TopLevelUnitSpec_title
@@ -22,7 +22,7 @@ import VegaLite.Schema.UnitSpecWithFrame_Field_data
 -- | A unit specification, which can contain either [primitive marks or composite marks](https://vega.github.io/vega-lite/docs/mark.html#types).
 data UnitSpec_Field = UnitSpec_Field
   { mark :: AnyMark -- ^ A string describing the mark type (one of `"bar"`, `"circle"`, `"square"`, `"tick"`, `"line"`, `"area"`, `"point"`, `"rule"`, `"geoshape"`, and `"text"`) or a [mark definition object](https://vega.github.io/vega-lite/docs/mark.html#mark-def).
-  , encoding :: Maybe CompositeEncoding_Field -- ^ A key-value mapping between encoding channels and definition of fields.
+  , encoding :: Maybe Encoding_Field -- ^ A key-value mapping between encoding channels and definition of fields.
   , projection :: Maybe Projection -- ^ An object defining properties of geographic projection, which will be applied to `shape` path for `"geoshape"` marks and to `latitude` and `"longitude"` channels for other marks.
   , params :: Maybe [SelectionParameter] -- ^ An array of parameters that may either be simple variables, or more complex selections that map user input to data queries.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.

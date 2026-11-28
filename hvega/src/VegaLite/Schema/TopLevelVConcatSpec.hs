@@ -16,7 +16,7 @@ import VegaLite.Schema.Config_autosize
 import VegaLite.Schema.Config_padding
 import VegaLite.Schema.Datasets
 import VegaLite.Schema.Dict_unknown
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds
+import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef
 import VegaLite.Schema.NonNormalizedSpec
 import VegaLite.Schema.Resolve
 import VegaLite.Schema.TopLevelParameter
@@ -33,7 +33,7 @@ data TopLevelVConcatSpec = TopLevelVConcatSpec
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , center :: Maybe Bool -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. __Default value:__ `false`
   , spacing :: Maybe Double -- ^ The spacing in pixels between sub-views of the concat operator. __Default value__: `10`
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
   , background :: Maybe (OrSignal (OrExpr Text)) -- ^ CSS color property to use as the background of the entire view. __Default value:__ `"white"`
   , padding :: Maybe (OrSignal (OrExpr Config_padding)) -- ^ The default visualization padding, in pixels, from the edge of the visualization canvas to the data rectangle. If a number, specifies padding for all sides. If an object, the value should have the format `{"left": 5, "top": 5, "right": 5, "bottom": 5}` to specify padding for each side of the visualization. __Default value__: `5`

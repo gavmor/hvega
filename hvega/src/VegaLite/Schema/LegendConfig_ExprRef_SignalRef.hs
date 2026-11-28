@@ -15,7 +15,7 @@ import VegaLite.Schema.Axis_labelOverlap
 import VegaLite.Schema.Axis_orient
 import VegaLite.Schema.Axis_tickCount
 import VegaLite.Schema.Axis_titleAnchor
-import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_gradientLength
+import VegaLite.Schema.LegendConfig_ExprRef
 import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient
 import VegaLite.Schema.Legend_gridAlign
 import VegaLite.Schema.MarkConfig_align
@@ -61,7 +61,7 @@ data LegendConfig_ExprRef_SignalRef = LegendConfig_ExprRef_SignalRef
   , titleOpacity :: Maybe (OrSignal (OrExpr Double)) -- ^ Opacity of the legend title.
   , titleOrient :: Maybe (OrSignal (OrExpr Axis_orient)) -- ^ Orientation of the legend title.
   , titlePadding :: Maybe (OrSignal (OrExpr Double)) -- ^ The padding, in pixels, between title and legend. __Default value:__ `5`.
-  , gradientLength :: Maybe LegendConfig_ExprRef_SignalRef_gradientLength -- ^ The length in pixels of the primary axis of a color gradient. This value corresponds to the height of a vertical gradient or the width of a horizontal gradient. __Default value:__ `200`. The length in pixels of the primary axis of a color gradient. This value corresponds to the height of a vertical gradient or the width of a horizontal gradient. __Default value:__ `undefined`. If `undefined`, the default gradient will be determined based on the following rules: - For vertical gradients, `clamp(plot_height, gradientVerticalMinLength, gradientVerticalMaxLength)` - For top-`orient`ed or bottom-`orient`ed horizontal gradients, `clamp(plot_width, gradientHorizontalMinLength, gradientHorizontalMaxLength)` - For other horizontal gradients, `gradientHorizontalMinLength` where `clamp(value, min, max)` restricts _value_ to be between the specified _min_ and _max_.
+  , gradientLength :: Maybe LegendConfig_ExprRef -- ^ The length in pixels of the primary axis of a color gradient. This value corresponds to the height of a vertical gradient or the width of a horizontal gradient. __Default value:__ `200`. The length in pixels of the primary axis of a color gradient. This value corresponds to the height of a vertical gradient or the width of a horizontal gradient. __Default value:__ `undefined`. If `undefined`, the default gradient will be determined based on the following rules: - For vertical gradients, `clamp(plot_height, gradientVerticalMinLength, gradientVerticalMaxLength)` - For top-`orient`ed or bottom-`orient`ed horizontal gradients, `clamp(plot_width, gradientHorizontalMinLength, gradientHorizontalMaxLength)` - For other horizontal gradients, `gradientHorizontalMinLength` where `clamp(value, min, max)` restricts _value_ to be between the specified _min_ and _max_.
   , gradientOpacity :: Maybe (OrSignal (OrExpr Double)) -- ^ Opacity of the color gradient.
   , gradientThickness :: Maybe (OrSignal (OrExpr Double)) -- ^ The thickness in pixels of the color gradient. This value corresponds to the width of a vertical gradient or the height of a horizontal gradient. __Default value:__ `16`.
   , gradientStrokeColor :: Maybe (Nullable (OrSignal (OrExpr Text))) -- ^ The color of the gradient stroke, can be in hex color code or regular color name. __Default value:__ `"lightGray"`.

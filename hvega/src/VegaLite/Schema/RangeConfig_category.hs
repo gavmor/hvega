@@ -11,7 +11,7 @@ import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
 import VegaLite.Runtime (Nullable (..), OrSignal (..))
 import VegaLite.Schema.RangeConfig_category_M10
-import VegaLite.Schema.RangeConfig_category_M9_Elem
+import VegaLite.Schema.RangeConfig_category_M9
 
 data RangeConfig_category
   = RangeConfig_categorySymbol
@@ -23,7 +23,7 @@ data RangeConfig_category
   | RangeConfig_categoryRamp
   | RangeConfig_categoryDiverging
   | RangeConfig_categoryHeatmap
-  | RangeConfig_categoryList_2 [Nullable (OrSignal RangeConfig_category_M9_Elem)]
+  | RangeConfig_categoryList_2 [Nullable (OrSignal RangeConfig_category_M9)]
   | RangeConfig_categoryRangeConfig_category_M10 RangeConfig_category_M10
   deriving (Show, Eq)
 

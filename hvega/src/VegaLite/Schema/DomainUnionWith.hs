@@ -8,10 +8,10 @@
 module VegaLite.Schema.DomainUnionWith where
 
 import Data.Aeson (ToJSON (..), object, (.=))
-import VegaLite.Schema.DomainUnionWith_unionWith_Elem
+import VegaLite.Schema.DomainUnionWith_unionWith
 
 data DomainUnionWith = DomainUnionWith
-  { unionWith :: [DomainUnionWith_unionWith_Elem] -- ^ Customized domain values to be union with the field's values or explicitly defined domain. Should be an array of valid scale domain values.
+  { unionWith :: [DomainUnionWith_unionWith] -- ^ Customized domain values to be union with the field's values or explicitly defined domain. Should be an array of valid scale domain values.
   } deriving (Show, Eq)
 
 instance ToJSON DomainUnionWith where

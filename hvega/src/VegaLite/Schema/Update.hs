@@ -9,13 +9,13 @@ module VegaLite.Schema.Update where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.TextEncodeEntry_Val_M5
+import VegaLite.Schema.TextEncode_Val_M5
 
 data Update
   = UpdateText Text
-  | UpdateTextEncodeEntry_Val_M5 TextEncodeEntry_Val_M5
+  | UpdateTextEncode_Val_M5 TextEncode_Val_M5
   deriving (Show, Eq)
 
 instance ToJSON Update where
   toJSON (UpdateText v) = toJSON v
-  toJSON (UpdateTextEncodeEntry_Val_M5 v) = toJSON v
+  toJSON (UpdateTextEncode_Val_M5 v) = toJSON v

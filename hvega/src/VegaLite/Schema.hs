@@ -29,14 +29,14 @@ module VegaLite.Schema
   , module VegaLite.Schema.MarkConfig_x
   , module VegaLite.Schema.MarkConfig_y
   , module VegaLite.Schema.MarkConfig
-  , module VegaLite.Schema.OverlayMarkDef_ExprRef_SignalRef
+  , module VegaLite.Schema.OverlayMarkDef_ExprRef
   , module VegaLite.Schema.AreaConfig_line
   , module VegaLite.Schema.AreaConfig_point
   , module VegaLite.Schema.AreaConfig
   , module VegaLite.Schema.RelativeBandSize
   , module VegaLite.Schema.RectConfig_discreteBandSize
   , module VegaLite.Schema.RectConfig
-  , module VegaLite.Schema.BarConfig_ExprRef_SignalRef
+  , module VegaLite.Schema.BarConfig_ExprRef
   , module VegaLite.Schema.LineConfig
   , module VegaLite.Schema.TickConfig
   , module VegaLite.Schema.BoxPlotDef_extent
@@ -72,7 +72,7 @@ module VegaLite.Schema
   , module VegaLite.Schema.BinParams_extent_M2
   , module VegaLite.Schema.BinParams_extent
   , module VegaLite.Schema.BinParams
-  , module VegaLite.Schema.DomainUnionWith_unionWith_Elem
+  , module VegaLite.Schema.DomainUnionWith_unionWith
   , module VegaLite.Schema.DomainUnionWith
   , module VegaLite.Schema.FieldRange
   , module VegaLite.Schema.SchemeParams_name
@@ -87,12 +87,12 @@ module VegaLite.Schema
   , module VegaLite.Schema.Scale_domainMax
   , module VegaLite.Schema.Scale_interpolate
   , module VegaLite.Schema.Scale_nice
-  , module VegaLite.Schema.Scale_range_M9_Elem
+  , module VegaLite.Schema.Scale_range_M9
   , module VegaLite.Schema.Scale_range
   , module VegaLite.Schema.Scale_scheme
   , module VegaLite.Schema.Scale_type
   , module VegaLite.Schema.Scale
-  , module VegaLite.Schema.Value_ExprRef_SignalRef
+  , module VegaLite.Schema.Value_ExprRef
   , module VegaLite.Schema.FieldEqualPredicate_timeUnit
   , module VegaLite.Schema.FieldEqualPredicate
   , module VegaLite.Schema.FieldRangePredicate
@@ -106,25 +106,25 @@ module VegaLite.Schema
   , module VegaLite.Schema.FieldValidPredicate
   , module VegaLite.Schema.ParameterPredicate
   , module VegaLite.Schema.LogicalComposition_Predicate
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_Value_ExprRef_SignalRef_
-  , module VegaLite.Schema.Conditional_ValueDef_Value_ExprRef_SignalRef_
+  , module VegaLite.Schema.CondPred_ValueDef_Value
+  , module VegaLite.Schema.CondParam_ValueDef_Value
+  , module VegaLite.Schema.Conditional_ValueDef_Value
   , module VegaLite.Schema.GuideEncodingConditionalValueDef_condition
   , module VegaLite.Schema.GuideEncodingConditionalValueDef
   , module VegaLite.Schema.AxisEncoding_axis
   , module VegaLite.Schema.AxisEncoding
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M0
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M1
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M2
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_Align_null_M2
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_Align_null_
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_TextBaseline_nul
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_TextBaseline_null_
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_string_null_M2
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_string_null_
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_FontWeight_null
-  , module VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_FontWeight_null_
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null_M2
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null_
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_Align
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_Align_null
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef
+  , module VegaLite.Schema.CondPred_ExprRef
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_string
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_string_null
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_FontWeight
+  , module VegaLite.Schema.CondPred_ExprRef_SignalRef
   , module VegaLite.Schema.TimeFormatSpecifier
   , module VegaLite.Schema.Dict_unknown
   , module VegaLite.Schema.Axis_format
@@ -181,21 +181,21 @@ module VegaLite.Schema
   , module VegaLite.Schema.ImputeParams_keyvals
   , module VegaLite.Schema.ImputeParams_method
   , module VegaLite.Schema.ImputeParams
-  , module VegaLite.Schema.PositionFieldDef_Field_aggregate
-  , module VegaLite.Schema.PositionFieldDef_Field_bin
-  , module VegaLite.Schema.PositionFieldDef_Field_sort
-  , module VegaLite.Schema.PositionFieldDef_Field_stack
-  , module VegaLite.Schema.PositionFieldDef_Field_type
-  , module VegaLite.Schema.PositionFieldDef_Field
+  , module VegaLite.Schema.PosFieldDef_Field_aggregate
+  , module VegaLite.Schema.PosFieldDef_Field_bin
+  , module VegaLite.Schema.PosFieldDef_Field_sort
+  , module VegaLite.Schema.PosFieldDef_Field_stack
+  , module VegaLite.Schema.PosFieldDef_Field_type
+  , module VegaLite.Schema.PosFieldDef_Field
   , module VegaLite.Schema.PositionDatumDef_Field_datum
   , module VegaLite.Schema.PositionDatumDef_Field_type
   , module VegaLite.Schema.PositionDatumDef_Field
   , module VegaLite.Schema.ValueDef
-  , module VegaLite.Schema.ScaleFieldDef_Field_StandardType_boolean_BinParams_null_bin
-  , module VegaLite.Schema.ScaleFieldDef_Field_StandardType_boolean_BinParams_null
+  , module VegaLite.Schema.ScaleFieldDef_Field
+  , module VegaLite.Schema.ScaleFieldDef_Field_Std
   , module VegaLite.Schema.ScaleDatumDef_Field
   , module VegaLite.Schema.SecondaryFieldDef_Field
-  , module VegaLite.Schema.DatumDef
+  , module VegaLite.Schema.Datum
   , module VegaLite.Schema.LatLongFieldDef_Field
   , module VegaLite.Schema.PositionFieldDefBase_Field
   , module VegaLite.Schema.PositionDatumDefBase_Field
@@ -205,59 +205,59 @@ module VegaLite.Schema
   , module VegaLite.Schema.Legend_orient
   , module VegaLite.Schema.Legend_type
   , module VegaLite.Schema.Legend
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-  , module VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_string_Gradient_null
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_2
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_3
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_4
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_5
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_string_Gradient_null
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_number_ExprRef_SignalRef_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_number_ExprRef_SignalRef_
-  , module VegaLite.Schema.Conditional_ValueDef_number_ExprRef_SignalRef_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_2
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_number
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_number
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_6
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_number
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_ExprRef_SignalRef_number_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_ExprRef_SignalRef_number_
-  , module VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef_number_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_3
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_number_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_number_
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_7
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_number_
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_null_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_null_
-  , module VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_null_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape_2
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape_string_null
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_string_null
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_2
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_3
-  , module VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_string_null
+  , module VegaLite.Schema.CondPred_ValueDef
+  , module VegaLite.Schema.CondParam_ValueDef
+  , module VegaLite.Schema.Conditional_ValueDef
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std
+  , module VegaLite.Schema.CondFieldDef_MarkPropField
+  , module VegaLite.Schema.CondFieldDef_Datum
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_2
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_3
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_4
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_5
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum
+  , module VegaLite.Schema.CondPred_ValueDef_number
+  , module VegaLite.Schema.CondParam_ValueDef_number
+  , module VegaLite.Schema.Conditional_ValueDef_number
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_2
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_number
+  , module VegaLite.Schema.CondFieldDef_Datum_Field_ExprRef_SignalRef
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_6
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_number
+  , module VegaLite.Schema.CondPred_ValueDef_ExprRef
+  , module VegaLite.Schema.CondParam_ValueDef_ExprRef
+  , module VegaLite.Schema.Conditional_ValueDef_ExprRef
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_3
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_number_
+  , module VegaLite.Schema.CondFieldDef_Datum_Field_ExprRef
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_7
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_number_
+  , module VegaLite.Schema.CondPred_ValueDef_string
+  , module VegaLite.Schema.CondParam_ValueDef_string
+  , module VegaLite.Schema.Conditional_ValueDef_string
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_ShapeType
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field_ShapeType_2
+  , module VegaLite.Schema.CondFieldDef_MarkPropField_Field
+  , module VegaLite.Schema.CondFieldDef_Datum_Field
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_2
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_3
+  , module VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field
   , module VegaLite.Schema.FieldDefWithoutScale_Field
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_ExprRef_SignalRef_Text_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_ExprRef_SignalRef_Text_
-  , module VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef_Text_
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_StringFieldDef_Field_Text_condition
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_StringFieldDef_Field_Text
-  , module VegaLite.Schema.FieldOrDatumDefWithCondition_StringDatumDef_Field_Text
-  , module VegaLite.Schema.ConditionalPredicate_StringFieldDef_Field_
-  , module VegaLite.Schema.ConditionalParameter_StringFieldDef_Field_
-  , module VegaLite.Schema.ValueDefWithCondition_StringFieldDef_Field_Text_condition
-  , module VegaLite.Schema.ValueDefWithCondition_StringFieldDef_Field_Text
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_
-  , module VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_
+  , module VegaLite.Schema.CondPred_ValueDef_ExprRef_SignalRef
+  , module VegaLite.Schema.CondParam_ValueDef_ExprRef_SignalRef
+  , module VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef
+  , module VegaLite.Schema.CondFieldDef_StringFieldDef
+  , module VegaLite.Schema.CondFieldDef_StringFieldDef_Field
+  , module VegaLite.Schema.CondFieldDef_StringDatumDef
+  , module VegaLite.Schema.CondPred_StringFieldDef
+  , module VegaLite.Schema.CondParam_StringFieldDef
+  , module VegaLite.Schema.CondValueDef_StringFieldDef
+  , module VegaLite.Schema.CondValueDef_StringFieldDef_Field
+  , module VegaLite.Schema.CondPred_ValueDef_string_ExprRef
+  , module VegaLite.Schema.CondParam_ValueDef_string_ExprRef
+  , module VegaLite.Schema.Conditional_ValueDef_string_ExprRef
   , module VegaLite.Schema.StringFieldDefWithCondition_Field_condition
   , module VegaLite.Schema.StringFieldDefWithCondition_Field
   , module VegaLite.Schema.StringValueDefWithCondition_Field_condition
@@ -273,37 +273,37 @@ module VegaLite.Schema
   , module VegaLite.Schema.TooltipFieldDef_filter
   , module VegaLite.Schema.TooltipFieldDef
   , module VegaLite.Schema.OrderOnlyDef
-  , module VegaLite.Schema.ConditionalPredicate_ValueDef_number_
-  , module VegaLite.Schema.ConditionalParameter_ValueDef_number_
+  , module VegaLite.Schema.CondPred_ValueDef_number_
+  , module VegaLite.Schema.CondParam_ValueDef_number_
   , module VegaLite.Schema.Conditional_ValueDef_number_
   , module VegaLite.Schema.OrderValueDef_condition
   , module VegaLite.Schema.OrderValueDef
   , module VegaLite.Schema.OrderFieldDef_Field
   , module VegaLite.Schema.Header
   , module VegaLite.Schema.RowCol
+  , module VegaLite.Schema.FacetEncodingFieldDef_Field
+  , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef
   , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_align
-  , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds
   , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_center
   , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_sort
-  , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_spacing
   , module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef
   , module VegaLite.Schema.RowColumnEncodingFieldDef
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_color
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_detail
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_href
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_longitude
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_opacity
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_order
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_shape
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_strokeDash
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_text
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_theta
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_tooltip
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_x
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_x2
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_xError
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field_xOffset
-  , module VegaLite.Schema.FacetedCompositeEncoding_Field
+  , module VegaLite.Schema.FacetedEnc_Field_color
+  , module VegaLite.Schema.FacetedEnc_Field_detail
+  , module VegaLite.Schema.FacetedEnc_Field_href
+  , module VegaLite.Schema.FacetedEnc_Field_longitude
+  , module VegaLite.Schema.FacetedEnc_Field_opacity
+  , module VegaLite.Schema.FacetedEnc_Field_order
+  , module VegaLite.Schema.FacetedEnc_Field_shape
+  , module VegaLite.Schema.FacetedEnc_Field_strokeDash
+  , module VegaLite.Schema.FacetedEnc_Field_text
+  , module VegaLite.Schema.FacetedEnc_Field_theta
+  , module VegaLite.Schema.FacetedEnc_Field_tooltip
+  , module VegaLite.Schema.FacetedEnc_Field_x
+  , module VegaLite.Schema.FacetedEnc_Field_x2
+  , module VegaLite.Schema.FacetedEnc_Field_xError
+  , module VegaLite.Schema.FacetedEnc_Field_xOffset
+  , module VegaLite.Schema.FacetedEnc_Field
   , module VegaLite.Schema.Point_bbox
   , module VegaLite.Schema.Point
   , module VegaLite.Schema.MultiPoint
@@ -354,98 +354,98 @@ module VegaLite.Schema
   , module VegaLite.Schema.TopLevelSelectionParameter
   , module VegaLite.Schema.TopLevelParameter
   , module VegaLite.Schema.Field
-  , module VegaLite.Schema.TextEncodeEntry_angle_M1_exponent_M3_exponent_M4_exponent_M5_val
-  , module VegaLite.Schema.TextEncodeEntry_angle_M1_exponent_M3_exponent_M4_exponent_M5_exp
+  , module VegaLite.Schema.TextEncode_angle_M1_exponent_M3_exponent_M4_exponent_M5_val
+  , module VegaLite.Schema.TextEncode_angle_M1_exponent_M3_exponent_M4_exponent_M5_exp
   , module VegaLite.Schema.NumericValueRef
   , module VegaLite.Schema.ColorRGB
   , module VegaLite.Schema.ColorHSL
   , module VegaLite.Schema.ColorLAB
   , module VegaLite.Schema.ColorHCL
   , module VegaLite.Schema.Blend
-  , module VegaLite.Schema.TextEncodeEntry_Val_M18_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M0
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M1
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M2
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M3
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M4
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M5
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M7
-  , module VegaLite.Schema.TextEncodeEntry_ellipsis_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_fill_M6_value
-  , module VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M7
-  , module VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M8
-  , module VegaLite.Schema.TextEncodeEntry_fill_M8_color
-  , module VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M9
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M0
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M1
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M2
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M3
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M4
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M5
-  , module VegaLite.Schema.TextEncodeEntry_Val_M18_Elem
-  , module VegaLite.Schema.TextEncodeEntry_Val_M5
-  , module VegaLite.Schema.TextEncodeEntry_ellipsis_M5
-  , module VegaLite.Schema.TextEncodeEntry_fill_M6
-  , module VegaLite.Schema.TextEncodeEntry_fill_M7
-  , module VegaLite.Schema.TextEncodeEntry_fill_M8
-  , module VegaLite.Schema.TextEncodeEntry_text_M0
-  , module VegaLite.Schema.TextEncodeEntry_text_M1
-  , module VegaLite.Schema.TextEncodeEntry_text_M2
-  , module VegaLite.Schema.TextEncodeEntry_text_M3
-  , module VegaLite.Schema.TextEncodeEntry_text_M4
-  , module VegaLite.Schema.TextEncodeEntry_Val
-  , module VegaLite.Schema.TextEncodeEntry_align_M5
-  , module VegaLite.Schema.TextEncodeEntry_align_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_align_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_align
-  , module VegaLite.Schema.TextEncodeEntry_angle_M8_Elem
-  , module VegaLite.Schema.TextEncodeEntry_angle
-  , module VegaLite.Schema.TextEncodeEntry_aria_M5
-  , module VegaLite.Schema.TextEncodeEntry_aria_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_aria_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_aria
-  , module VegaLite.Schema.TextEncodeEntry_baseline_M5
-  , module VegaLite.Schema.TextEncodeEntry_baseline_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_baseline_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_baseline
-  , module VegaLite.Schema.TextEncodeEntry_blend_M5
-  , module VegaLite.Schema.TextEncodeEntry_blend_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_blend_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_blend
-  , module VegaLite.Schema.TextEncodeEntry_cursor_M5
-  , module VegaLite.Schema.TextEncodeEntry_cursor_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_cursor_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_cursor
-  , module VegaLite.Schema.TextEncodeEntry_dir_M5
-  , module VegaLite.Schema.TextEncodeEntry_dir_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_dir_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_dir
-  , module VegaLite.Schema.TextEncodeEntry_ellipsis_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_ellipsis
-  , module VegaLite.Schema.TextEncodeEntry_fill_M9_Elem
-  , module VegaLite.Schema.TextEncodeEntry_fill
-  , module VegaLite.Schema.TextEncodeEntry_fontWeight_M5
-  , module VegaLite.Schema.TextEncodeEntry_fontWeight_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_fontWeight_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_fontWeight
-  , module VegaLite.Schema.TextEncodeEntry_strokeCap_M5
-  , module VegaLite.Schema.TextEncodeEntry_strokeCap_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_strokeCap_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_strokeCap
-  , module VegaLite.Schema.TextEncodeEntry_strokeDash_M5
-  , module VegaLite.Schema.TextEncodeEntry_strokeDash_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_strokeDash_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_strokeDash
-  , module VegaLite.Schema.TextEncodeEntry_strokeJoin_M5
-  , module VegaLite.Schema.TextEncodeEntry_strokeJoin_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_strokeJoin_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_strokeJoin
-  , module VegaLite.Schema.TextEncodeEntry_text_M5
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M6
-  , module VegaLite.Schema.TextEncodeEntry_text_M6_Elem
-  , module VegaLite.Schema.TextEncodeEntry_text
-  , module VegaLite.Schema.TextEncodeEntry
+  , module VegaLite.Schema.TextEncode_Val_M18
+  , module VegaLite.Schema.TextEncode_angle_M8
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M1
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M2
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M3
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M4
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M5
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M6
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem_M7
+  , module VegaLite.Schema.TextEncode_ellipsis_M6
+  , module VegaLite.Schema.TextEncode_fill_M6_value
+  , module VegaLite.Schema.TextEncode_fill_M9
+  , module VegaLite.Schema.TextEncode_fill_M9_Elem_M8
+  , module VegaLite.Schema.TextEncode_fill_M8_color
+  , module VegaLite.Schema.TextEncode_fill_M9_Elem_M9
+  , module VegaLite.Schema.TextEncode_text_M6
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M1
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M2
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M3
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M4
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M5
+  , module VegaLite.Schema.TextEncode_Val_M18_Elem
+  , module VegaLite.Schema.TextEncode_Val_M5
+  , module VegaLite.Schema.TextEncode_ellipsis_M5
+  , module VegaLite.Schema.TextEncode_fill_M6
+  , module VegaLite.Schema.TextEncode_fill_M7
+  , module VegaLite.Schema.TextEncode_fill_M8
+  , module VegaLite.Schema.TextEncode_text_M0
+  , module VegaLite.Schema.TextEncode_text_M1
+  , module VegaLite.Schema.TextEncode_text_M2
+  , module VegaLite.Schema.TextEncode_text_M3
+  , module VegaLite.Schema.TextEncode_text_M4
+  , module VegaLite.Schema.TextEncode_Val
+  , module VegaLite.Schema.TextEncode_align_M5
+  , module VegaLite.Schema.TextEncode_align_M6
+  , module VegaLite.Schema.TextEncode_align_M6_Elem
+  , module VegaLite.Schema.TextEncode_align
+  , module VegaLite.Schema.TextEncode_angle_M8_Elem
+  , module VegaLite.Schema.TextEncode_angle
+  , module VegaLite.Schema.TextEncode_aria_M5
+  , module VegaLite.Schema.TextEncode_aria_M6
+  , module VegaLite.Schema.TextEncode_aria_M6_Elem
+  , module VegaLite.Schema.TextEncode_aria
+  , module VegaLite.Schema.TextEncode_baseline_M5
+  , module VegaLite.Schema.TextEncode_baseline_M6
+  , module VegaLite.Schema.TextEncode_baseline_M6_Elem
+  , module VegaLite.Schema.TextEncode_baseline
+  , module VegaLite.Schema.TextEncode_blend_M5
+  , module VegaLite.Schema.TextEncode_blend_M6
+  , module VegaLite.Schema.TextEncode_blend_M6_Elem
+  , module VegaLite.Schema.TextEncode_blend
+  , module VegaLite.Schema.TextEncode_cursor_M5
+  , module VegaLite.Schema.TextEncode_cursor_M6
+  , module VegaLite.Schema.TextEncode_cursor_M6_Elem
+  , module VegaLite.Schema.TextEncode_cursor
+  , module VegaLite.Schema.TextEncode_dir_M5
+  , module VegaLite.Schema.TextEncode_dir_M6
+  , module VegaLite.Schema.TextEncode_dir_M6_Elem
+  , module VegaLite.Schema.TextEncode_dir
+  , module VegaLite.Schema.TextEncode_ellipsis_M6_Elem
+  , module VegaLite.Schema.TextEncode_ellipsis
+  , module VegaLite.Schema.TextEncode_fill_M9_Elem
+  , module VegaLite.Schema.TextEncode_fill
+  , module VegaLite.Schema.TextEncode_fontWeight_M5
+  , module VegaLite.Schema.TextEncode_fontWeight_M6
+  , module VegaLite.Schema.TextEncode_fontWeight_M6_Elem
+  , module VegaLite.Schema.TextEncode_fontWeight
+  , module VegaLite.Schema.TextEncode_strokeCap_M5
+  , module VegaLite.Schema.TextEncode_strokeCap_M6
+  , module VegaLite.Schema.TextEncode_strokeCap_M6_Elem
+  , module VegaLite.Schema.TextEncode_strokeCap
+  , module VegaLite.Schema.TextEncode_strokeDash_M5
+  , module VegaLite.Schema.TextEncode_strokeDash_M6
+  , module VegaLite.Schema.TextEncode_strokeDash_M6_Elem
+  , module VegaLite.Schema.TextEncode_strokeDash
+  , module VegaLite.Schema.TextEncode_strokeJoin_M5
+  , module VegaLite.Schema.TextEncode_strokeJoin_M6
+  , module VegaLite.Schema.TextEncode_strokeJoin_M6_Elem
+  , module VegaLite.Schema.TextEncode_strokeJoin
+  , module VegaLite.Schema.TextEncode_text_M5
+  , module VegaLite.Schema.TextEncode_text_M6_Elem_M6
+  , module VegaLite.Schema.TextEncode_text_M6_Elem
+  , module VegaLite.Schema.TextEncode_text
+  , module VegaLite.Schema.TextEncode
   , module VegaLite.Schema.TitleParams_orient
   , module VegaLite.Schema.TitleParams
   , module VegaLite.Schema.ParseValue
@@ -517,18 +517,18 @@ module VegaLite.Schema
   , module VegaLite.Schema.AutoSizeParams_type
   , module VegaLite.Schema.AutoSizeParams
   , module VegaLite.Schema.RangeConfig_category_M10
-  , module VegaLite.Schema.RangeConfig_category_M9_Elem
+  , module VegaLite.Schema.RangeConfig_category_M9
   , module VegaLite.Schema.RangeConfig_Val
   , module VegaLite.Schema.RangeConfig_category
   , module VegaLite.Schema.RangeConfig
-  , module VegaLite.Schema.LegendConfig_ExprRef_SignalRef_gradientLength
+  , module VegaLite.Schema.LegendConfig_ExprRef
   , module VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient_M10
   , module VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient_M9
   , module VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient
   , module VegaLite.Schema.LegendConfig_ExprRef_SignalRef
-  , module VegaLite.Schema.TitleConfig_ExprRef_SignalRef
+  , module VegaLite.Schema.TitleConfig_ExprRef
   , module VegaLite.Schema.ProjectionConfig
-  , module VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef_Val
+  , module VegaLite.Schema.StyleConfigIndex_ExprRef
   , module VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef
   , module VegaLite.Schema.NumberLocale
   , module VegaLite.Schema.TimeLocale
@@ -548,24 +548,24 @@ module VegaLite.Schema
   , module VegaLite.Schema.ViewConfig_discreteWidth_M1
   , module VegaLite.Schema.ViewConfig_discreteWidth
   , module VegaLite.Schema.ViewConfig
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_fill_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_stroke_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_opacity_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_shape_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_size_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_angle_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_radius_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_theta_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_x_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_y_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_time_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_color_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_xOffset_
-  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_yOffset_
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_fill
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_stroke
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_opacity
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_shape
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_size
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_angle
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_radius
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_theta
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_x
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_y
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_time
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_color
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_xOffset
+  , module VegaLite.Schema.ScaleInvalidDataShowAsValue_yOffset
   , module VegaLite.Schema.ScaleInvalidDataConfig_angle
   , module VegaLite.Schema.ScaleInvalidDataConfig_color
   , module VegaLite.Schema.ScaleInvalidDataConfig_fill
@@ -592,7 +592,7 @@ module VegaLite.Schema
   , module VegaLite.Schema.BoxPlotConfig
   , module VegaLite.Schema.ErrorBarConfig
   , module VegaLite.Schema.ErrorBandConfig
-  , module VegaLite.Schema.AxisConfig_ExprRef_SignalRef
+  , module VegaLite.Schema.AxisConfig_ExprRef
   , module VegaLite.Schema.HeaderConfig
   , module VegaLite.Schema.CompositionConfig
   , module VegaLite.Schema.Config_autosize
@@ -601,7 +601,7 @@ module VegaLite.Schema
   , module VegaLite.Schema.Config_fontSize
   , module VegaLite.Schema.Config_padding_M1
   , module VegaLite.Schema.Config_padding
-  , module VegaLite.Schema.Config_signals_Elem
+  , module VegaLite.Schema.Config_signals
   , module VegaLite.Schema.Config
   , module VegaLite.Schema.Datasets
   , module VegaLite.Schema.TopLevelUnitSpec_data_M10
@@ -640,54 +640,54 @@ module VegaLite.Schema
   , module VegaLite.Schema.TopLevelUnitSpec
   , module VegaLite.Schema.FacetFieldDef
   , module VegaLite.Schema.FacetMapping
-  , module VegaLite.Schema.CompositeEncoding_Field
+  , module VegaLite.Schema.Encoding_Field
   , module VegaLite.Schema.SelectionParameter
   , module VegaLite.Schema.UnitSpecWithFrame_Field_data
   , module VegaLite.Schema.UnitSpecWithFrame_Field
   , module VegaLite.Schema.UnitSpec_Field
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_description_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_description_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_description
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_fill_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_fill_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_fill_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_fill
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_key
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_longitude_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x2_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_longitude
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_opacity
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_radius_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_radius_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_radius_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_radius
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_shape_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_shape_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_shape_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_shape
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_text_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_text_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_text_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_text
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_time
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x2_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_x2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M0
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_xError
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M1
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M2
-  , module VegaLite.Schema.SharedCompositeEncoding_Field_xOffset
-  , module VegaLite.Schema.SharedCompositeEncoding_Field
+  , module VegaLite.Schema.SharedEnc_Field_description_M0
+  , module VegaLite.Schema.SharedEnc_Field_description_M1
+  , module VegaLite.Schema.SharedEnc_Field_description
+  , module VegaLite.Schema.SharedEnc_Field_fill_M0
+  , module VegaLite.Schema.SharedEnc_Field_fill_M1
+  , module VegaLite.Schema.SharedEnc_Field_fill_M2
+  , module VegaLite.Schema.SharedEnc_Field_fill
+  , module VegaLite.Schema.SharedEnc_Field_key
+  , module VegaLite.Schema.SharedEnc_Field_longitude_M0
+  , module VegaLite.Schema.SharedEnc_Field_x2_M2
+  , module VegaLite.Schema.SharedEnc_Field_longitude
+  , module VegaLite.Schema.SharedEnc_Field_opacity_M0
+  , module VegaLite.Schema.SharedEnc_Field_opacity_M1
+  , module VegaLite.Schema.SharedEnc_Field_opacity_M2
+  , module VegaLite.Schema.SharedEnc_Field_opacity
+  , module VegaLite.Schema.SharedEnc_Field_radius_M0
+  , module VegaLite.Schema.SharedEnc_Field_radius_M1
+  , module VegaLite.Schema.SharedEnc_Field_radius_M2
+  , module VegaLite.Schema.SharedEnc_Field_radius
+  , module VegaLite.Schema.SharedEnc_Field_shape_M0
+  , module VegaLite.Schema.SharedEnc_Field_shape_M1
+  , module VegaLite.Schema.SharedEnc_Field_shape_M2
+  , module VegaLite.Schema.SharedEnc_Field_shape
+  , module VegaLite.Schema.SharedEnc_Field_strokeDash_M0
+  , module VegaLite.Schema.SharedEnc_Field_strokeDash_M1
+  , module VegaLite.Schema.SharedEnc_Field_strokeDash_M2
+  , module VegaLite.Schema.SharedEnc_Field_strokeDash
+  , module VegaLite.Schema.SharedEnc_Field_text_M0
+  , module VegaLite.Schema.SharedEnc_Field_text_M1
+  , module VegaLite.Schema.SharedEnc_Field_text_M2
+  , module VegaLite.Schema.SharedEnc_Field_text
+  , module VegaLite.Schema.SharedEnc_Field_time
+  , module VegaLite.Schema.SharedEnc_Field_x_M1
+  , module VegaLite.Schema.SharedEnc_Field_x_M2
+  , module VegaLite.Schema.SharedEnc_Field_x
+  , module VegaLite.Schema.SharedEnc_Field_x2_M1
+  , module VegaLite.Schema.SharedEnc_Field_x2
+  , module VegaLite.Schema.SharedEnc_Field_xOffset_M0
+  , module VegaLite.Schema.SharedEnc_Field_xError
+  , module VegaLite.Schema.SharedEnc_Field_xOffset_M1
+  , module VegaLite.Schema.SharedEnc_Field_xOffset_M2
+  , module VegaLite.Schema.SharedEnc_Field_xOffset
+  , module VegaLite.Schema.SharedEnc_Field
   , module VegaLite.Schema.LayerSpec
   , module VegaLite.Schema.TopLevelFacetSpec_facet
   , module VegaLite.Schema.TopLevelFacetSpec_spec
@@ -732,14 +732,14 @@ import VegaLite.Schema.MarkConfig_tooltip
 import VegaLite.Schema.MarkConfig_x
 import VegaLite.Schema.MarkConfig_y
 import VegaLite.Schema.MarkConfig
-import VegaLite.Schema.OverlayMarkDef_ExprRef_SignalRef
+import VegaLite.Schema.OverlayMarkDef_ExprRef
 import VegaLite.Schema.AreaConfig_line
 import VegaLite.Schema.AreaConfig_point
 import VegaLite.Schema.AreaConfig
 import VegaLite.Schema.RelativeBandSize
 import VegaLite.Schema.RectConfig_discreteBandSize
 import VegaLite.Schema.RectConfig
-import VegaLite.Schema.BarConfig_ExprRef_SignalRef
+import VegaLite.Schema.BarConfig_ExprRef
 import VegaLite.Schema.LineConfig
 import VegaLite.Schema.TickConfig
 import VegaLite.Schema.BoxPlotDef_extent
@@ -775,7 +775,7 @@ import VegaLite.Schema.BinParams_extent_M2_encoding
 import VegaLite.Schema.BinParams_extent_M2
 import VegaLite.Schema.BinParams_extent
 import VegaLite.Schema.BinParams
-import VegaLite.Schema.DomainUnionWith_unionWith_Elem
+import VegaLite.Schema.DomainUnionWith_unionWith
 import VegaLite.Schema.DomainUnionWith
 import VegaLite.Schema.FieldRange
 import VegaLite.Schema.SchemeParams_name
@@ -790,12 +790,12 @@ import VegaLite.Schema.Scale_domain
 import VegaLite.Schema.Scale_domainMax
 import VegaLite.Schema.Scale_interpolate
 import VegaLite.Schema.Scale_nice
-import VegaLite.Schema.Scale_range_M9_Elem
+import VegaLite.Schema.Scale_range_M9
 import VegaLite.Schema.Scale_range
 import VegaLite.Schema.Scale_scheme
 import VegaLite.Schema.Scale_type
 import VegaLite.Schema.Scale
-import VegaLite.Schema.Value_ExprRef_SignalRef
+import VegaLite.Schema.Value_ExprRef
 import VegaLite.Schema.FieldEqualPredicate_timeUnit
 import VegaLite.Schema.FieldEqualPredicate
 import VegaLite.Schema.FieldRangePredicate
@@ -809,25 +809,25 @@ import VegaLite.Schema.FieldGTEPredicate
 import VegaLite.Schema.FieldValidPredicate
 import VegaLite.Schema.ParameterPredicate
 import VegaLite.Schema.LogicalComposition_Predicate
-import VegaLite.Schema.ConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_
-import VegaLite.Schema.ConditionalParameter_ValueDef_Value_ExprRef_SignalRef_
-import VegaLite.Schema.Conditional_ValueDef_Value_ExprRef_SignalRef_
+import VegaLite.Schema.CondPred_ValueDef_Value
+import VegaLite.Schema.CondParam_ValueDef_Value
+import VegaLite.Schema.Conditional_ValueDef_Value
 import VegaLite.Schema.GuideEncodingConditionalValueDef_condition
 import VegaLite.Schema.GuideEncodingConditionalValueDef
 import VegaLite.Schema.AxisEncoding_axis
 import VegaLite.Schema.AxisEncoding
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M0
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M1
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_M2
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_number_null_
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_Align_null_M2
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_Align_null_
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_TextBaseline_nul
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_TextBaseline_null_
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_string_null_M2
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_string_null_
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_FontWeight_null
-import VegaLite.Schema.ConditionalPredicate_ExprRef_SignalRef_ValueDef_FontWeight_null_
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null_M2
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_number_null_
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_Align
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_Align_null
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef
+import VegaLite.Schema.CondPred_ExprRef
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_string
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_string_null
+import VegaLite.Schema.CondPred_ExprRef_SignalRef_ValueDef_FontWeight
+import VegaLite.Schema.CondPred_ExprRef_SignalRef
 import VegaLite.Schema.TimeFormatSpecifier
 import VegaLite.Schema.Dict_unknown
 import VegaLite.Schema.Axis_format
@@ -884,21 +884,21 @@ import VegaLite.Schema.ImputeSequence
 import VegaLite.Schema.ImputeParams_keyvals
 import VegaLite.Schema.ImputeParams_method
 import VegaLite.Schema.ImputeParams
-import VegaLite.Schema.PositionFieldDef_Field_aggregate
-import VegaLite.Schema.PositionFieldDef_Field_bin
-import VegaLite.Schema.PositionFieldDef_Field_sort
-import VegaLite.Schema.PositionFieldDef_Field_stack
-import VegaLite.Schema.PositionFieldDef_Field_type
-import VegaLite.Schema.PositionFieldDef_Field
+import VegaLite.Schema.PosFieldDef_Field_aggregate
+import VegaLite.Schema.PosFieldDef_Field_bin
+import VegaLite.Schema.PosFieldDef_Field_sort
+import VegaLite.Schema.PosFieldDef_Field_stack
+import VegaLite.Schema.PosFieldDef_Field_type
+import VegaLite.Schema.PosFieldDef_Field
 import VegaLite.Schema.PositionDatumDef_Field_datum
 import VegaLite.Schema.PositionDatumDef_Field_type
 import VegaLite.Schema.PositionDatumDef_Field
 import VegaLite.Schema.ValueDef
-import VegaLite.Schema.ScaleFieldDef_Field_StandardType_boolean_BinParams_null_bin
-import VegaLite.Schema.ScaleFieldDef_Field_StandardType_boolean_BinParams_null
+import VegaLite.Schema.ScaleFieldDef_Field
+import VegaLite.Schema.ScaleFieldDef_Field_Std
 import VegaLite.Schema.ScaleDatumDef_Field
 import VegaLite.Schema.SecondaryFieldDef_Field
-import VegaLite.Schema.DatumDef
+import VegaLite.Schema.Datum
 import VegaLite.Schema.LatLongFieldDef_Field
 import VegaLite.Schema.PositionFieldDefBase_Field
 import VegaLite.Schema.PositionDatumDefBase_Field
@@ -908,59 +908,59 @@ import VegaLite.Schema.Legend_gridAlign
 import VegaLite.Schema.Legend_orient
 import VegaLite.Schema.Legend_type
 import VegaLite.Schema.Legend
-import VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-import VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-import VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_Gradient_null_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
-import VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_string_Gradient_null
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_2
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_3
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_4
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_5
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_string_Gradient_null
-import VegaLite.Schema.ConditionalPredicate_ValueDef_number_ExprRef_SignalRef_
-import VegaLite.Schema.ConditionalParameter_ValueDef_number_ExprRef_SignalRef_
-import VegaLite.Schema.Conditional_ValueDef_number_ExprRef_SignalRef_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_2
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_number
-import VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_number
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_6
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_number
-import VegaLite.Schema.ConditionalPredicate_ValueDef_ExprRef_SignalRef_number_
-import VegaLite.Schema.ConditionalParameter_ValueDef_ExprRef_SignalRef_number_
-import VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef_number_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_3
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_number_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_number_
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_7
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_StandardType_number_
-import VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_null_
-import VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_null_
-import VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_null_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape_2
-import VegaLite.Schema.FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_TypeForShape_string_null
-import VegaLite.Schema.FieldOrDatumDefWithCondition_DatumDef_Field_ExprRef_SignalRef_PrimitiveValue_DateTime_string_null
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_2
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_3
-import VegaLite.Schema.ValueDefWithCondition_MarkPropFieldOrDatumDef_Field_TypeForShape_string_null
+import VegaLite.Schema.CondPred_ValueDef
+import VegaLite.Schema.CondParam_ValueDef
+import VegaLite.Schema.Conditional_ValueDef
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std
+import VegaLite.Schema.CondFieldDef_MarkPropField
+import VegaLite.Schema.CondFieldDef_Datum
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_2
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_3
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_4
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_5
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum
+import VegaLite.Schema.CondPred_ValueDef_number
+import VegaLite.Schema.CondParam_ValueDef_number
+import VegaLite.Schema.Conditional_ValueDef_number
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_2
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_number
+import VegaLite.Schema.CondFieldDef_Datum_Field_ExprRef_SignalRef
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_6
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_number
+import VegaLite.Schema.CondPred_ValueDef_ExprRef
+import VegaLite.Schema.CondParam_ValueDef_ExprRef
+import VegaLite.Schema.Conditional_ValueDef_ExprRef
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_3
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_Std_number_
+import VegaLite.Schema.CondFieldDef_Datum_Field_ExprRef
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_7
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_Std_number_
+import VegaLite.Schema.CondPred_ValueDef_string
+import VegaLite.Schema.CondParam_ValueDef_string
+import VegaLite.Schema.Conditional_ValueDef_string
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_ShapeType
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field_ShapeType_2
+import VegaLite.Schema.CondFieldDef_MarkPropField_Field
+import VegaLite.Schema.CondFieldDef_Datum_Field
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_2
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_3
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field
 import VegaLite.Schema.FieldDefWithoutScale_Field
-import VegaLite.Schema.ConditionalPredicate_ValueDef_ExprRef_SignalRef_Text_
-import VegaLite.Schema.ConditionalParameter_ValueDef_ExprRef_SignalRef_Text_
-import VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef_Text_
-import VegaLite.Schema.FieldOrDatumDefWithCondition_StringFieldDef_Field_Text_condition
-import VegaLite.Schema.FieldOrDatumDefWithCondition_StringFieldDef_Field_Text
-import VegaLite.Schema.FieldOrDatumDefWithCondition_StringDatumDef_Field_Text
-import VegaLite.Schema.ConditionalPredicate_StringFieldDef_Field_
-import VegaLite.Schema.ConditionalParameter_StringFieldDef_Field_
-import VegaLite.Schema.ValueDefWithCondition_StringFieldDef_Field_Text_condition
-import VegaLite.Schema.ValueDefWithCondition_StringFieldDef_Field_Text
-import VegaLite.Schema.ConditionalPredicate_ValueDef_string_ExprRef_SignalRef_
-import VegaLite.Schema.ConditionalParameter_ValueDef_string_ExprRef_SignalRef_
-import VegaLite.Schema.Conditional_ValueDef_string_ExprRef_SignalRef_
+import VegaLite.Schema.CondPred_ValueDef_ExprRef_SignalRef
+import VegaLite.Schema.CondParam_ValueDef_ExprRef_SignalRef
+import VegaLite.Schema.Conditional_ValueDef_ExprRef_SignalRef
+import VegaLite.Schema.CondFieldDef_StringFieldDef
+import VegaLite.Schema.CondFieldDef_StringFieldDef_Field
+import VegaLite.Schema.CondFieldDef_StringDatumDef
+import VegaLite.Schema.CondPred_StringFieldDef
+import VegaLite.Schema.CondParam_StringFieldDef
+import VegaLite.Schema.CondValueDef_StringFieldDef
+import VegaLite.Schema.CondValueDef_StringFieldDef_Field
+import VegaLite.Schema.CondPred_ValueDef_string_ExprRef
+import VegaLite.Schema.CondParam_ValueDef_string_ExprRef
+import VegaLite.Schema.Conditional_ValueDef_string_ExprRef
 import VegaLite.Schema.StringFieldDefWithCondition_Field_condition
 import VegaLite.Schema.StringFieldDefWithCondition_Field
 import VegaLite.Schema.StringValueDefWithCondition_Field_condition
@@ -976,37 +976,37 @@ import VegaLite.Schema.TooltipPredicate_FieldValidPredicate
 import VegaLite.Schema.TooltipFieldDef_filter
 import VegaLite.Schema.TooltipFieldDef
 import VegaLite.Schema.OrderOnlyDef
-import VegaLite.Schema.ConditionalPredicate_ValueDef_number_
-import VegaLite.Schema.ConditionalParameter_ValueDef_number_
+import VegaLite.Schema.CondPred_ValueDef_number_
+import VegaLite.Schema.CondParam_ValueDef_number_
 import VegaLite.Schema.Conditional_ValueDef_number_
 import VegaLite.Schema.OrderValueDef_condition
 import VegaLite.Schema.OrderValueDef
 import VegaLite.Schema.OrderFieldDef_Field
 import VegaLite.Schema.Header
 import VegaLite.Schema.RowCol
+import VegaLite.Schema.FacetEncodingFieldDef_Field
+import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_align
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_bounds
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_center
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_sort
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_spacing
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef
 import VegaLite.Schema.RowColumnEncodingFieldDef
-import VegaLite.Schema.FacetedCompositeEncoding_Field_color
-import VegaLite.Schema.FacetedCompositeEncoding_Field_detail
-import VegaLite.Schema.FacetedCompositeEncoding_Field_href
-import VegaLite.Schema.FacetedCompositeEncoding_Field_longitude
-import VegaLite.Schema.FacetedCompositeEncoding_Field_opacity
-import VegaLite.Schema.FacetedCompositeEncoding_Field_order
-import VegaLite.Schema.FacetedCompositeEncoding_Field_shape
-import VegaLite.Schema.FacetedCompositeEncoding_Field_strokeDash
-import VegaLite.Schema.FacetedCompositeEncoding_Field_text
-import VegaLite.Schema.FacetedCompositeEncoding_Field_theta
-import VegaLite.Schema.FacetedCompositeEncoding_Field_tooltip
-import VegaLite.Schema.FacetedCompositeEncoding_Field_x
-import VegaLite.Schema.FacetedCompositeEncoding_Field_x2
-import VegaLite.Schema.FacetedCompositeEncoding_Field_xError
-import VegaLite.Schema.FacetedCompositeEncoding_Field_xOffset
-import VegaLite.Schema.FacetedCompositeEncoding_Field
+import VegaLite.Schema.FacetedEnc_Field_color
+import VegaLite.Schema.FacetedEnc_Field_detail
+import VegaLite.Schema.FacetedEnc_Field_href
+import VegaLite.Schema.FacetedEnc_Field_longitude
+import VegaLite.Schema.FacetedEnc_Field_opacity
+import VegaLite.Schema.FacetedEnc_Field_order
+import VegaLite.Schema.FacetedEnc_Field_shape
+import VegaLite.Schema.FacetedEnc_Field_strokeDash
+import VegaLite.Schema.FacetedEnc_Field_text
+import VegaLite.Schema.FacetedEnc_Field_theta
+import VegaLite.Schema.FacetedEnc_Field_tooltip
+import VegaLite.Schema.FacetedEnc_Field_x
+import VegaLite.Schema.FacetedEnc_Field_x2
+import VegaLite.Schema.FacetedEnc_Field_xError
+import VegaLite.Schema.FacetedEnc_Field_xOffset
+import VegaLite.Schema.FacetedEnc_Field
 import VegaLite.Schema.Point_bbox
 import VegaLite.Schema.Point
 import VegaLite.Schema.MultiPoint
@@ -1057,98 +1057,98 @@ import VegaLite.Schema.TopLevelSelectionParameter_value
 import VegaLite.Schema.TopLevelSelectionParameter
 import VegaLite.Schema.TopLevelParameter
 import VegaLite.Schema.Field
-import VegaLite.Schema.TextEncodeEntry_angle_M1_exponent_M3_exponent_M4_exponent_M5_val
-import VegaLite.Schema.TextEncodeEntry_angle_M1_exponent_M3_exponent_M4_exponent_M5_exp
+import VegaLite.Schema.TextEncode_angle_M1_exponent_M3_exponent_M4_exponent_M5_val
+import VegaLite.Schema.TextEncode_angle_M1_exponent_M3_exponent_M4_exponent_M5_exp
 import VegaLite.Schema.NumericValueRef
 import VegaLite.Schema.ColorRGB
 import VegaLite.Schema.ColorHSL
 import VegaLite.Schema.ColorLAB
 import VegaLite.Schema.ColorHCL
 import VegaLite.Schema.Blend
-import VegaLite.Schema.TextEncodeEntry_Val_M18_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M0
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M1
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M2
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M3
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M4
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M5
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem_M7
-import VegaLite.Schema.TextEncodeEntry_ellipsis_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_fill_M6_value
-import VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M7
-import VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M8
-import VegaLite.Schema.TextEncodeEntry_fill_M8_color
-import VegaLite.Schema.TextEncodeEntry_fill_M9_Elem_M9
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M0
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M1
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M2
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M3
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M4
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M5
-import VegaLite.Schema.TextEncodeEntry_Val_M18_Elem
-import VegaLite.Schema.TextEncodeEntry_Val_M5
-import VegaLite.Schema.TextEncodeEntry_ellipsis_M5
-import VegaLite.Schema.TextEncodeEntry_fill_M6
-import VegaLite.Schema.TextEncodeEntry_fill_M7
-import VegaLite.Schema.TextEncodeEntry_fill_M8
-import VegaLite.Schema.TextEncodeEntry_text_M0
-import VegaLite.Schema.TextEncodeEntry_text_M1
-import VegaLite.Schema.TextEncodeEntry_text_M2
-import VegaLite.Schema.TextEncodeEntry_text_M3
-import VegaLite.Schema.TextEncodeEntry_text_M4
-import VegaLite.Schema.TextEncodeEntry_Val
-import VegaLite.Schema.TextEncodeEntry_align_M5
-import VegaLite.Schema.TextEncodeEntry_align_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_align_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_align
-import VegaLite.Schema.TextEncodeEntry_angle_M8_Elem
-import VegaLite.Schema.TextEncodeEntry_angle
-import VegaLite.Schema.TextEncodeEntry_aria_M5
-import VegaLite.Schema.TextEncodeEntry_aria_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_aria_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_aria
-import VegaLite.Schema.TextEncodeEntry_baseline_M5
-import VegaLite.Schema.TextEncodeEntry_baseline_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_baseline_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_baseline
-import VegaLite.Schema.TextEncodeEntry_blend_M5
-import VegaLite.Schema.TextEncodeEntry_blend_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_blend_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_blend
-import VegaLite.Schema.TextEncodeEntry_cursor_M5
-import VegaLite.Schema.TextEncodeEntry_cursor_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_cursor_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_cursor
-import VegaLite.Schema.TextEncodeEntry_dir_M5
-import VegaLite.Schema.TextEncodeEntry_dir_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_dir_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_dir
-import VegaLite.Schema.TextEncodeEntry_ellipsis_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_ellipsis
-import VegaLite.Schema.TextEncodeEntry_fill_M9_Elem
-import VegaLite.Schema.TextEncodeEntry_fill
-import VegaLite.Schema.TextEncodeEntry_fontWeight_M5
-import VegaLite.Schema.TextEncodeEntry_fontWeight_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_fontWeight_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_fontWeight
-import VegaLite.Schema.TextEncodeEntry_strokeCap_M5
-import VegaLite.Schema.TextEncodeEntry_strokeCap_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_strokeCap_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_strokeCap
-import VegaLite.Schema.TextEncodeEntry_strokeDash_M5
-import VegaLite.Schema.TextEncodeEntry_strokeDash_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_strokeDash_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_strokeDash
-import VegaLite.Schema.TextEncodeEntry_strokeJoin_M5
-import VegaLite.Schema.TextEncodeEntry_strokeJoin_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_strokeJoin_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_strokeJoin
-import VegaLite.Schema.TextEncodeEntry_text_M5
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem_M6
-import VegaLite.Schema.TextEncodeEntry_text_M6_Elem
-import VegaLite.Schema.TextEncodeEntry_text
-import VegaLite.Schema.TextEncodeEntry
+import VegaLite.Schema.TextEncode_Val_M18
+import VegaLite.Schema.TextEncode_angle_M8
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M1
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M2
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M3
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M4
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M5
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M6
+import VegaLite.Schema.TextEncode_angle_M8_Elem_M7
+import VegaLite.Schema.TextEncode_ellipsis_M6
+import VegaLite.Schema.TextEncode_fill_M6_value
+import VegaLite.Schema.TextEncode_fill_M9
+import VegaLite.Schema.TextEncode_fill_M9_Elem_M8
+import VegaLite.Schema.TextEncode_fill_M8_color
+import VegaLite.Schema.TextEncode_fill_M9_Elem_M9
+import VegaLite.Schema.TextEncode_text_M6
+import VegaLite.Schema.TextEncode_text_M6_Elem_M1
+import VegaLite.Schema.TextEncode_text_M6_Elem_M2
+import VegaLite.Schema.TextEncode_text_M6_Elem_M3
+import VegaLite.Schema.TextEncode_text_M6_Elem_M4
+import VegaLite.Schema.TextEncode_text_M6_Elem_M5
+import VegaLite.Schema.TextEncode_Val_M18_Elem
+import VegaLite.Schema.TextEncode_Val_M5
+import VegaLite.Schema.TextEncode_ellipsis_M5
+import VegaLite.Schema.TextEncode_fill_M6
+import VegaLite.Schema.TextEncode_fill_M7
+import VegaLite.Schema.TextEncode_fill_M8
+import VegaLite.Schema.TextEncode_text_M0
+import VegaLite.Schema.TextEncode_text_M1
+import VegaLite.Schema.TextEncode_text_M2
+import VegaLite.Schema.TextEncode_text_M3
+import VegaLite.Schema.TextEncode_text_M4
+import VegaLite.Schema.TextEncode_Val
+import VegaLite.Schema.TextEncode_align_M5
+import VegaLite.Schema.TextEncode_align_M6
+import VegaLite.Schema.TextEncode_align_M6_Elem
+import VegaLite.Schema.TextEncode_align
+import VegaLite.Schema.TextEncode_angle_M8_Elem
+import VegaLite.Schema.TextEncode_angle
+import VegaLite.Schema.TextEncode_aria_M5
+import VegaLite.Schema.TextEncode_aria_M6
+import VegaLite.Schema.TextEncode_aria_M6_Elem
+import VegaLite.Schema.TextEncode_aria
+import VegaLite.Schema.TextEncode_baseline_M5
+import VegaLite.Schema.TextEncode_baseline_M6
+import VegaLite.Schema.TextEncode_baseline_M6_Elem
+import VegaLite.Schema.TextEncode_baseline
+import VegaLite.Schema.TextEncode_blend_M5
+import VegaLite.Schema.TextEncode_blend_M6
+import VegaLite.Schema.TextEncode_blend_M6_Elem
+import VegaLite.Schema.TextEncode_blend
+import VegaLite.Schema.TextEncode_cursor_M5
+import VegaLite.Schema.TextEncode_cursor_M6
+import VegaLite.Schema.TextEncode_cursor_M6_Elem
+import VegaLite.Schema.TextEncode_cursor
+import VegaLite.Schema.TextEncode_dir_M5
+import VegaLite.Schema.TextEncode_dir_M6
+import VegaLite.Schema.TextEncode_dir_M6_Elem
+import VegaLite.Schema.TextEncode_dir
+import VegaLite.Schema.TextEncode_ellipsis_M6_Elem
+import VegaLite.Schema.TextEncode_ellipsis
+import VegaLite.Schema.TextEncode_fill_M9_Elem
+import VegaLite.Schema.TextEncode_fill
+import VegaLite.Schema.TextEncode_fontWeight_M5
+import VegaLite.Schema.TextEncode_fontWeight_M6
+import VegaLite.Schema.TextEncode_fontWeight_M6_Elem
+import VegaLite.Schema.TextEncode_fontWeight
+import VegaLite.Schema.TextEncode_strokeCap_M5
+import VegaLite.Schema.TextEncode_strokeCap_M6
+import VegaLite.Schema.TextEncode_strokeCap_M6_Elem
+import VegaLite.Schema.TextEncode_strokeCap
+import VegaLite.Schema.TextEncode_strokeDash_M5
+import VegaLite.Schema.TextEncode_strokeDash_M6
+import VegaLite.Schema.TextEncode_strokeDash_M6_Elem
+import VegaLite.Schema.TextEncode_strokeDash
+import VegaLite.Schema.TextEncode_strokeJoin_M5
+import VegaLite.Schema.TextEncode_strokeJoin_M6
+import VegaLite.Schema.TextEncode_strokeJoin_M6_Elem
+import VegaLite.Schema.TextEncode_strokeJoin
+import VegaLite.Schema.TextEncode_text_M5
+import VegaLite.Schema.TextEncode_text_M6_Elem_M6
+import VegaLite.Schema.TextEncode_text_M6_Elem
+import VegaLite.Schema.TextEncode_text
+import VegaLite.Schema.TextEncode
 import VegaLite.Schema.TitleParams_orient
 import VegaLite.Schema.TitleParams
 import VegaLite.Schema.ParseValue
@@ -1220,18 +1220,18 @@ import VegaLite.Schema.AutoSizeParams_contains
 import VegaLite.Schema.AutoSizeParams_type
 import VegaLite.Schema.AutoSizeParams
 import VegaLite.Schema.RangeConfig_category_M10
-import VegaLite.Schema.RangeConfig_category_M9_Elem
+import VegaLite.Schema.RangeConfig_category_M9
 import VegaLite.Schema.RangeConfig_Val
 import VegaLite.Schema.RangeConfig_category
 import VegaLite.Schema.RangeConfig
-import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_gradientLength
+import VegaLite.Schema.LegendConfig_ExprRef
 import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient_M10
 import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient_M9
 import VegaLite.Schema.LegendConfig_ExprRef_SignalRef_orient
 import VegaLite.Schema.LegendConfig_ExprRef_SignalRef
-import VegaLite.Schema.TitleConfig_ExprRef_SignalRef
+import VegaLite.Schema.TitleConfig_ExprRef
 import VegaLite.Schema.ProjectionConfig
-import VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef_Val
+import VegaLite.Schema.StyleConfigIndex_ExprRef
 import VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef
 import VegaLite.Schema.NumberLocale
 import VegaLite.Schema.TimeLocale
@@ -1251,24 +1251,24 @@ import VegaLite.Schema.FormatConfig
 import VegaLite.Schema.ViewConfig_discreteWidth_M1
 import VegaLite.Schema.ViewConfig_discreteWidth
 import VegaLite.Schema.ViewConfig
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_fill_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_stroke_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_opacity_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_shape_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_size_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_angle_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_radius_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_theta_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_x_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_y_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_time_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_color_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_xOffset_
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_yOffset_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_fill
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_stroke
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_opacity
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_fillOpacity
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeWidth
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeDash
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_shape
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_size
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_angle
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_radius
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_theta
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_x
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_y
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_time
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_color
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_xOffset
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_yOffset
 import VegaLite.Schema.ScaleInvalidDataConfig_angle
 import VegaLite.Schema.ScaleInvalidDataConfig_color
 import VegaLite.Schema.ScaleInvalidDataConfig_fill
@@ -1295,7 +1295,7 @@ import VegaLite.Schema.SelectionConfig
 import VegaLite.Schema.BoxPlotConfig
 import VegaLite.Schema.ErrorBarConfig
 import VegaLite.Schema.ErrorBandConfig
-import VegaLite.Schema.AxisConfig_ExprRef_SignalRef
+import VegaLite.Schema.AxisConfig_ExprRef
 import VegaLite.Schema.HeaderConfig
 import VegaLite.Schema.CompositionConfig
 import VegaLite.Schema.Config_autosize
@@ -1304,7 +1304,7 @@ import VegaLite.Schema.Config_fieldTitle
 import VegaLite.Schema.Config_fontSize
 import VegaLite.Schema.Config_padding_M1
 import VegaLite.Schema.Config_padding
-import VegaLite.Schema.Config_signals_Elem
+import VegaLite.Schema.Config_signals
 import VegaLite.Schema.Config
 import VegaLite.Schema.Datasets
 import VegaLite.Schema.TopLevelUnitSpec_data_M10
@@ -1343,54 +1343,54 @@ import VegaLite.Schema.TopLevelUnitSpec_width
 import VegaLite.Schema.TopLevelUnitSpec
 import VegaLite.Schema.FacetFieldDef
 import VegaLite.Schema.FacetMapping
-import VegaLite.Schema.CompositeEncoding_Field
+import VegaLite.Schema.Encoding_Field
 import VegaLite.Schema.SelectionParameter
 import VegaLite.Schema.UnitSpecWithFrame_Field_data
 import VegaLite.Schema.UnitSpecWithFrame_Field
 import VegaLite.Schema.UnitSpec_Field
-import VegaLite.Schema.SharedCompositeEncoding_Field_description_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_description_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_description
-import VegaLite.Schema.SharedCompositeEncoding_Field_fill_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_fill_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_fill_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_fill
-import VegaLite.Schema.SharedCompositeEncoding_Field_key
-import VegaLite.Schema.SharedCompositeEncoding_Field_longitude_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_x2_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_longitude
-import VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_opacity_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_opacity
-import VegaLite.Schema.SharedCompositeEncoding_Field_radius_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_radius_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_radius_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_radius
-import VegaLite.Schema.SharedCompositeEncoding_Field_shape_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_shape_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_shape_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_shape
-import VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_strokeDash
-import VegaLite.Schema.SharedCompositeEncoding_Field_text_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_text_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_text_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_text
-import VegaLite.Schema.SharedCompositeEncoding_Field_time
-import VegaLite.Schema.SharedCompositeEncoding_Field_x_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_x_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_x
-import VegaLite.Schema.SharedCompositeEncoding_Field_x2_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_x2
-import VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M0
-import VegaLite.Schema.SharedCompositeEncoding_Field_xError
-import VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M1
-import VegaLite.Schema.SharedCompositeEncoding_Field_xOffset_M2
-import VegaLite.Schema.SharedCompositeEncoding_Field_xOffset
-import VegaLite.Schema.SharedCompositeEncoding_Field
+import VegaLite.Schema.SharedEnc_Field_description_M0
+import VegaLite.Schema.SharedEnc_Field_description_M1
+import VegaLite.Schema.SharedEnc_Field_description
+import VegaLite.Schema.SharedEnc_Field_fill_M0
+import VegaLite.Schema.SharedEnc_Field_fill_M1
+import VegaLite.Schema.SharedEnc_Field_fill_M2
+import VegaLite.Schema.SharedEnc_Field_fill
+import VegaLite.Schema.SharedEnc_Field_key
+import VegaLite.Schema.SharedEnc_Field_longitude_M0
+import VegaLite.Schema.SharedEnc_Field_x2_M2
+import VegaLite.Schema.SharedEnc_Field_longitude
+import VegaLite.Schema.SharedEnc_Field_opacity_M0
+import VegaLite.Schema.SharedEnc_Field_opacity_M1
+import VegaLite.Schema.SharedEnc_Field_opacity_M2
+import VegaLite.Schema.SharedEnc_Field_opacity
+import VegaLite.Schema.SharedEnc_Field_radius_M0
+import VegaLite.Schema.SharedEnc_Field_radius_M1
+import VegaLite.Schema.SharedEnc_Field_radius_M2
+import VegaLite.Schema.SharedEnc_Field_radius
+import VegaLite.Schema.SharedEnc_Field_shape_M0
+import VegaLite.Schema.SharedEnc_Field_shape_M1
+import VegaLite.Schema.SharedEnc_Field_shape_M2
+import VegaLite.Schema.SharedEnc_Field_shape
+import VegaLite.Schema.SharedEnc_Field_strokeDash_M0
+import VegaLite.Schema.SharedEnc_Field_strokeDash_M1
+import VegaLite.Schema.SharedEnc_Field_strokeDash_M2
+import VegaLite.Schema.SharedEnc_Field_strokeDash
+import VegaLite.Schema.SharedEnc_Field_text_M0
+import VegaLite.Schema.SharedEnc_Field_text_M1
+import VegaLite.Schema.SharedEnc_Field_text_M2
+import VegaLite.Schema.SharedEnc_Field_text
+import VegaLite.Schema.SharedEnc_Field_time
+import VegaLite.Schema.SharedEnc_Field_x_M1
+import VegaLite.Schema.SharedEnc_Field_x_M2
+import VegaLite.Schema.SharedEnc_Field_x
+import VegaLite.Schema.SharedEnc_Field_x2_M1
+import VegaLite.Schema.SharedEnc_Field_x2
+import VegaLite.Schema.SharedEnc_Field_xOffset_M0
+import VegaLite.Schema.SharedEnc_Field_xError
+import VegaLite.Schema.SharedEnc_Field_xOffset_M1
+import VegaLite.Schema.SharedEnc_Field_xOffset_M2
+import VegaLite.Schema.SharedEnc_Field_xOffset
+import VegaLite.Schema.SharedEnc_Field
 import VegaLite.Schema.LayerSpec
 import VegaLite.Schema.TopLevelFacetSpec_facet
 import VegaLite.Schema.TopLevelFacetSpec_spec

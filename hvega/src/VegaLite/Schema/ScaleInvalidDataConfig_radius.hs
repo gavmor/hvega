@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_radius where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_radius_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_radius
 
 data ScaleInvalidDataConfig_radius
   = ScaleInvalidDataConfig_radiusZeroOrMin
-  | ScaleInvalidDataConfig_radiusScaleInvalidDataShowAsValue_radius_ ScaleInvalidDataShowAsValue_radius_
+  | ScaleInvalidDataConfig_radiusScaleInvalidDataShowAsValue_radius ScaleInvalidDataShowAsValue_radius
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_radius where
   toJSON ScaleInvalidDataConfig_radiusZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_radiusScaleInvalidDataShowAsValue_radius_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_radiusScaleInvalidDataShowAsValue_radius v) = toJSON v

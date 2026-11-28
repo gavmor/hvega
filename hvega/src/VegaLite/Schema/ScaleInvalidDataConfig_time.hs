@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_time where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_time_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_time
 
 data ScaleInvalidDataConfig_time
   = ScaleInvalidDataConfig_timeZeroOrMin
-  | ScaleInvalidDataConfig_timeScaleInvalidDataShowAsValue_time_ ScaleInvalidDataShowAsValue_time_
+  | ScaleInvalidDataConfig_timeScaleInvalidDataShowAsValue_time ScaleInvalidDataShowAsValue_time
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_time where
   toJSON ScaleInvalidDataConfig_timeZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_timeScaleInvalidDataShowAsValue_time_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_timeScaleInvalidDataShowAsValue_time v) = toJSON v

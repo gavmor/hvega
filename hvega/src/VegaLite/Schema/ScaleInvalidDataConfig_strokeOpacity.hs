@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_strokeOpacity where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_strokeOpacity
 
 data ScaleInvalidDataConfig_strokeOpacity
   = ScaleInvalidDataConfig_strokeOpacityZeroOrMin
-  | ScaleInvalidDataConfig_strokeOpacityScaleInvalidDataShowAsValue_strokeOpacity_ ScaleInvalidDataShowAsValue_strokeOpacity_
+  | ScaleInvalidDataConfig_strokeOpacityScaleInvalidDataShowAsValue_strokeOpacity ScaleInvalidDataShowAsValue_strokeOpacity
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_strokeOpacity where
   toJSON ScaleInvalidDataConfig_strokeOpacityZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_strokeOpacityScaleInvalidDataShowAsValue_strokeOpacity_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_strokeOpacityScaleInvalidDataShowAsValue_strokeOpacity v) = toJSON v

@@ -11,10 +11,10 @@ import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Nullable (..), OrExpr (..), OrSignal (..))
 import VegaLite.Schema.GuideEncodingConditionalValueDef_condition
-import VegaLite.Schema.Value_ExprRef_SignalRef
+import VegaLite.Schema.Value_ExprRef
 
 data GuideEncodingConditionalValueDef = GuideEncodingConditionalValueDef
-  { value :: Nullable (OrSignal (OrExpr Value_ExprRef_SignalRef)) -- ^ A constant value in visual domain (e.g., `"red"` / `"#0099ff"` / [gradient definition](https://vega.github.io/vega-lite/docs/types.html#gradient) for color, values between `0` to `1` for opacity).
+  { value :: Nullable (OrSignal (OrExpr Value_ExprRef)) -- ^ A constant value in visual domain (e.g., `"red"` / `"#0099ff"` / [gradient definition](https://vega.github.io/vega-lite/docs/types.html#gradient) for color, values between `0` to `1` for opacity).
   , condition :: Maybe GuideEncodingConditionalValueDef_condition -- ^ One or more value definition(s) with [a parameter or a test predicate](https://vega.github.io/vega-lite/docs/condition.html). __Note:__ A field definition's `condition` property can only contain [conditional value definitions](https://vega.github.io/vega-lite/docs/condition.html#value) since Vega-Lite only allows at most one encoded field per encoding channel.
   } deriving (Show, Eq)
 

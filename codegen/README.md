@@ -33,11 +33,15 @@
 #   records (VegaLite.Runtime defines Default, so no new package dep).
 #
 # Known warts (faithful to the checker, not bugs in the emitter):
-# - The NumericValueRef alternatives hoist under long chain names
-#   (TextEncodeEntry_angle_M1_exponent_M3_..._M9).
-# - Instantiated generics keep long joined names (Conditional_*,
-#   FieldOrDatumDefWithCondition_*); only the top-level spec aliases
-#   are shortened (see OVERRIDES in emit.ts).
+# - Names are shortened in emit.ts (segment abbreviations +
+#   greedy tail-trim, collision-checked; mapping in codegen/names.json):
+#   265 of 726 decls renamed, longest final name 64 chars. The colour
+#   channel's constructor went from 135 chars to 49:
+#   FacetedEnc_Field_colorCondFieldDef_MarkPropField.
+# - The NumericValueRef encode chain keeps path-like names
+#   (TextEncode_angle_M1_exponent_M3_...): the tail-trim gives each
+#   level its shortest distinguishing prefix, but the levels differ
+#   only by nesting depth, so they stay long.
 # - TopLevelUnitSpec_data has 36 constructors: the checker distributes
 #   intersections, so the `data` union includes UrlData & InlineData
 #   style combinations alongside the 6 named variants.

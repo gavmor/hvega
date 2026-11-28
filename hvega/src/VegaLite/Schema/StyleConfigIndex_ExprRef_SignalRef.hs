@@ -14,18 +14,18 @@ import qualified Data.Map.Strict as Map
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..))
 import VegaLite.Schema.AreaConfig
-import VegaLite.Schema.BarConfig_ExprRef_SignalRef
+import VegaLite.Schema.BarConfig_ExprRef
 import VegaLite.Schema.LineConfig
 import VegaLite.Schema.MarkConfig
 import VegaLite.Schema.RectConfig
-import VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef_Val
+import VegaLite.Schema.StyleConfigIndex_ExprRef
 import VegaLite.Schema.TickConfig
 
 data StyleConfigIndex_ExprRef_SignalRef = StyleConfigIndex_ExprRef_SignalRef
   { mark :: Maybe MarkConfig -- ^ Mark Config
   , arc :: Maybe RectConfig -- ^ Arc-specific Config
   , area :: Maybe AreaConfig -- ^ Area-Specific Config
-  , bar :: Maybe BarConfig_ExprRef_SignalRef -- ^ Bar-Specific Config
+  , bar :: Maybe BarConfig_ExprRef -- ^ Bar-Specific Config
   , circle :: Maybe MarkConfig -- ^ Circle-Specific Config
   , image :: Maybe RectConfig -- ^ Image-specific Config
   , line :: Maybe LineConfig -- ^ Line-Specific Config
@@ -41,7 +41,7 @@ data StyleConfigIndex_ExprRef_SignalRef = StyleConfigIndex_ExprRef_SignalRef
   , guide_label :: Maybe MarkConfig -- ^ Default style for axis, legend, and header labels.
   , group_title :: Maybe MarkConfig -- ^ Default style for chart titles
   , group_subtitle :: Maybe MarkConfig -- ^ Default style for chart subtitles
-  , extraProps :: Map.Map Text StyleConfigIndex_ExprRef_SignalRef_Val
+  , extraProps :: Map.Map Text StyleConfigIndex_ExprRef
   } deriving (Show, Eq)
 
 instance Default StyleConfigIndex_ExprRef_SignalRef where

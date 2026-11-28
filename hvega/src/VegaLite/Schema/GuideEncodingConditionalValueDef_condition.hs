@@ -8,17 +8,17 @@
 module VegaLite.Schema.GuideEncodingConditionalValueDef_condition where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.ConditionalParameter_ValueDef_Value_ExprRef_SignalRef_
-import VegaLite.Schema.ConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_
-import VegaLite.Schema.Conditional_ValueDef_Value_ExprRef_SignalRef_
+import VegaLite.Schema.CondParam_ValueDef_Value
+import VegaLite.Schema.CondPred_ValueDef_Value
+import VegaLite.Schema.Conditional_ValueDef_Value
 
 data GuideEncodingConditionalValueDef_condition
-  = GuideEncodingConditionalValueDef_conditionConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_ ConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_
-  | GuideEncodingConditionalValueDef_conditionConditionalParameter_ValueDef_Value_ExprRef_SignalRef_ ConditionalParameter_ValueDef_Value_ExprRef_SignalRef_
-  | GuideEncodingConditionalValueDef_conditionList [Conditional_ValueDef_Value_ExprRef_SignalRef_]
+  = GuideEncodingConditionalValueDef_conditionCondPred_ValueDef_Value CondPred_ValueDef_Value
+  | GuideEncodingConditionalValueDef_conditionCondParam_ValueDef_Value CondParam_ValueDef_Value
+  | GuideEncodingConditionalValueDef_conditionList [Conditional_ValueDef_Value]
   deriving (Show, Eq)
 
 instance ToJSON GuideEncodingConditionalValueDef_condition where
-  toJSON (GuideEncodingConditionalValueDef_conditionConditionalPredicate_ValueDef_Value_ExprRef_SignalRef_ v) = toJSON v
-  toJSON (GuideEncodingConditionalValueDef_conditionConditionalParameter_ValueDef_Value_ExprRef_SignalRef_ v) = toJSON v
+  toJSON (GuideEncodingConditionalValueDef_conditionCondPred_ValueDef_Value v) = toJSON v
+  toJSON (GuideEncodingConditionalValueDef_conditionCondParam_ValueDef_Value v) = toJSON v
   toJSON (GuideEncodingConditionalValueDef_conditionList v) = toJSON v

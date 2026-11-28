@@ -9,11 +9,11 @@ module VegaLite.Schema.TooltipPredicate_FieldEqualPredicate where
 
 import Data.Aeson (ToJSON (..), object, (.=))
 import VegaLite.Runtime (OrExpr (..), OrSignal (..))
-import VegaLite.Schema.DomainUnionWith_unionWith_Elem
+import VegaLite.Schema.DomainUnionWith_unionWith
 
 -- | A field predicate without `field` and `timeUnit`, which are implied by the tooltip field definition that the filter is defined on and must not be specified.
 data TooltipPredicate_FieldEqualPredicate = TooltipPredicate_FieldEqualPredicate
-  { equal :: OrSignal (OrExpr DomainUnionWith_unionWith_Elem) -- ^ The value that the field should be equal to.
+  { equal :: OrSignal (OrExpr DomainUnionWith_unionWith) -- ^ The value that the field should be equal to.
   } deriving (Show, Eq)
 
 instance ToJSON TooltipPredicate_FieldEqualPredicate where

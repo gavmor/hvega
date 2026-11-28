@@ -19,7 +19,7 @@ import VegaLite.Schema.Dict_unknown
 import VegaLite.Schema.LayerSpec
 import VegaLite.Schema.Projection
 import VegaLite.Schema.Resolve
-import VegaLite.Schema.SharedCompositeEncoding_Field
+import VegaLite.Schema.SharedEnc_Field
 import VegaLite.Schema.TopLevelParameter
 import VegaLite.Schema.TopLevelUnitSpec_title
 import VegaLite.Schema.TopLevelUnitSpec_width
@@ -28,8 +28,8 @@ import VegaLite.Schema.UnitSpecWithFrame_Field_data
 import VegaLite.Schema.ViewBackground
 
 data TopLevelLayerSpec = TopLevelLayerSpec
-  { layer :: [LayerSpec_layer_Elem] -- ^ Layer or single view specifications to be layered. __Note__: Specifications inside `layer` cannot use `row` and `column` channels as layering facet specifications is not allowed. Instead, use the [facet operator](https://vega.github.io/vega-lite/docs/facet.html) and place a layer inside a facet.
-  , encoding :: Maybe SharedCompositeEncoding_Field -- ^ A shared key-value mapping between encoding channels and definition of fields in the underlying layers.
+  { layer :: [LayerSpec_layer] -- ^ Layer or single view specifications to be layered. __Note__: Specifications inside `layer` cannot use `row` and `column` channels as layering facet specifications is not allowed. Instead, use the [facet operator](https://vega.github.io/vega-lite/docs/facet.html) and place a layer inside a facet.
+  , encoding :: Maybe SharedEnc_Field -- ^ A shared key-value mapping between encoding channels and definition of fields in the underlying layers.
   , projection :: Maybe Projection -- ^ An object defining properties of the geographic projection shared by underlying layers.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.

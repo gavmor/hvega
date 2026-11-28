@@ -9,7 +9,7 @@ module VegaLite.Schema.BoxPlotDef_rule where
 
 import Data.Aeson (ToJSON (..))
 import VegaLite.Schema.AreaConfig
-import VegaLite.Schema.BarConfig_ExprRef_SignalRef
+import VegaLite.Schema.BarConfig_ExprRef
 import VegaLite.Schema.LineConfig
 import VegaLite.Schema.MarkConfig
 import VegaLite.Schema.RectConfig
@@ -19,7 +19,7 @@ data BoxPlotDef_rule
   = BoxPlotDef_ruleMarkConfig MarkConfig
   | BoxPlotDef_ruleAreaConfig AreaConfig
   | BoxPlotDef_ruleRectConfig RectConfig
-  | BoxPlotDef_ruleBarConfig_ExprRef_SignalRef BarConfig_ExprRef_SignalRef
+  | BoxPlotDef_ruleBarConfig_ExprRef BarConfig_ExprRef
   | BoxPlotDef_ruleLineConfig LineConfig
   | BoxPlotDef_ruleTickConfig TickConfig
   | BoxPlotDef_ruleBool Bool
@@ -29,7 +29,7 @@ instance ToJSON BoxPlotDef_rule where
   toJSON (BoxPlotDef_ruleMarkConfig v) = toJSON v
   toJSON (BoxPlotDef_ruleAreaConfig v) = toJSON v
   toJSON (BoxPlotDef_ruleRectConfig v) = toJSON v
-  toJSON (BoxPlotDef_ruleBarConfig_ExprRef_SignalRef v) = toJSON v
+  toJSON (BoxPlotDef_ruleBarConfig_ExprRef v) = toJSON v
   toJSON (BoxPlotDef_ruleLineConfig v) = toJSON v
   toJSON (BoxPlotDef_ruleTickConfig v) = toJSON v
   toJSON (BoxPlotDef_ruleBool v) = toJSON v

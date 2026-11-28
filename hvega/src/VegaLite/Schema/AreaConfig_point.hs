@@ -9,15 +9,15 @@ module VegaLite.Schema.AreaConfig_point where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.OverlayMarkDef_ExprRef_SignalRef
+import VegaLite.Schema.OverlayMarkDef_ExprRef
 
 data AreaConfig_point
   = AreaConfig_pointTransparent
-  | AreaConfig_pointOverlayMarkDef_ExprRef_SignalRef OverlayMarkDef_ExprRef_SignalRef
+  | AreaConfig_pointOverlayMarkDef_ExprRef OverlayMarkDef_ExprRef
   | AreaConfig_pointBool Bool
   deriving (Show, Eq)
 
 instance ToJSON AreaConfig_point where
   toJSON AreaConfig_pointTransparent = toJSON ("transparent" :: Text)
-  toJSON (AreaConfig_pointOverlayMarkDef_ExprRef_SignalRef v) = toJSON v
+  toJSON (AreaConfig_pointOverlayMarkDef_ExprRef v) = toJSON v
   toJSON (AreaConfig_pointBool v) = toJSON v

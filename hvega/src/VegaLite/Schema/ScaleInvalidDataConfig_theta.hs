@@ -9,13 +9,13 @@ module VegaLite.Schema.ScaleInvalidDataConfig_theta where
 
 import Data.Aeson (ToJSON (..))
 import Data.Text (Text)
-import VegaLite.Schema.ScaleInvalidDataShowAsValue_theta_
+import VegaLite.Schema.ScaleInvalidDataShowAsValue_theta
 
 data ScaleInvalidDataConfig_theta
   = ScaleInvalidDataConfig_thetaZeroOrMin
-  | ScaleInvalidDataConfig_thetaScaleInvalidDataShowAsValue_theta_ ScaleInvalidDataShowAsValue_theta_
+  | ScaleInvalidDataConfig_thetaScaleInvalidDataShowAsValue_theta ScaleInvalidDataShowAsValue_theta
   deriving (Show, Eq)
 
 instance ToJSON ScaleInvalidDataConfig_theta where
   toJSON ScaleInvalidDataConfig_thetaZeroOrMin = toJSON ("zero-or-min" :: Text)
-  toJSON (ScaleInvalidDataConfig_thetaScaleInvalidDataShowAsValue_theta_ v) = toJSON v
+  toJSON (ScaleInvalidDataConfig_thetaScaleInvalidDataShowAsValue_theta v) = toJSON v

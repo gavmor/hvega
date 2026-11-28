@@ -12,8 +12,8 @@ import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..), OrExpr (..), OrSignal (..))
 import VegaLite.Schema.AreaConfig
-import VegaLite.Schema.AxisConfig_ExprRef_SignalRef
-import VegaLite.Schema.BarConfig_ExprRef_SignalRef
+import VegaLite.Schema.AxisConfig_ExprRef
+import VegaLite.Schema.BarConfig_ExprRef
 import VegaLite.Schema.BoxPlotConfig
 import VegaLite.Schema.CompositionConfig
 import VegaLite.Schema.Config_autosize
@@ -21,7 +21,7 @@ import VegaLite.Schema.Config_color
 import VegaLite.Schema.Config_fieldTitle
 import VegaLite.Schema.Config_fontSize
 import VegaLite.Schema.Config_padding
-import VegaLite.Schema.Config_signals_Elem
+import VegaLite.Schema.Config_signals
 import VegaLite.Schema.ErrorBandConfig
 import VegaLite.Schema.ErrorBarConfig
 import VegaLite.Schema.FormatConfig
@@ -37,20 +37,20 @@ import VegaLite.Schema.ScaleConfig
 import VegaLite.Schema.SelectionConfig
 import VegaLite.Schema.StyleConfigIndex_ExprRef_SignalRef
 import VegaLite.Schema.TickConfig
-import VegaLite.Schema.TitleConfig_ExprRef_SignalRef
+import VegaLite.Schema.TitleConfig_ExprRef
 import VegaLite.Schema.TopLevelParameter
 import VegaLite.Schema.ViewConfig
 
 data Config = Config
   { range :: Maybe RangeConfig -- ^ An object hash that defines default range arrays or schemes for using with scales. For a full list of scale range configuration options, please see the [corresponding section of the scale documentation](https://vega.github.io/vega-lite/docs/scale.html#config).
   , legend :: Maybe LegendConfig_ExprRef_SignalRef -- ^ Legend configuration, which determines default properties for all [legends](https://vega.github.io/vega-lite/docs/legend.html). For a full list of legend configuration options, please see the [corresponding section of in the legend documentation](https://vega.github.io/vega-lite/docs/legend.html#config).
-  , title :: Maybe TitleConfig_ExprRef_SignalRef -- ^ Title configuration, which determines default properties for all [titles](https://vega.github.io/vega-lite/docs/title.html). For a full list of title configuration options, please see the [corresponding section of the title documentation](https://vega.github.io/vega-lite/docs/title.html#config).
+  , title :: Maybe TitleConfig_ExprRef -- ^ Title configuration, which determines default properties for all [titles](https://vega.github.io/vega-lite/docs/title.html). For a full list of title configuration options, please see the [corresponding section of the title documentation](https://vega.github.io/vega-lite/docs/title.html#config).
   , projection :: Maybe ProjectionConfig -- ^ Projection configuration, which determines default properties for all [projections](https://vega.github.io/vega-lite/docs/projection.html). For a full list of projection configuration options, please see the [corresponding section of the projection documentation](https://vega.github.io/vega-lite/docs/projection.html#config).
   , style :: Maybe StyleConfigIndex_ExprRef_SignalRef -- ^ An object hash that defines key-value mappings to determine default properties for marks with a given [style](https://vega.github.io/vega-lite/docs/mark.html#mark-def). The keys represent styles names; the values have to be valid [mark configuration objects](https://vega.github.io/vega-lite/docs/mark.html#config).
   , lineBreak :: Maybe (OrSignal (OrExpr Text)) -- ^ A delimiter, such as a newline character, upon which to break text strings into multiple lines. This property provides a global default for text marks, which is overridden by mark or style config settings, and by the lineBreak mark encoding channel. If signal-valued, either string or regular expression (regexp) values are valid.
   , aria :: Maybe Bool -- ^ A boolean flag indicating if ARIA default attributes should be included for marks and guides (SVG output only). If false, the `"aria-hidden"` attribute will be set for all guides, removing them from the ARIA accessibility tree and Vega-Lite will not generate default descriptions for marks. __Default value:__ `true`.
   , locale :: Maybe Locale -- ^ Locale definitions for string parsing and formatting of number and date values. The locale object should contain `number` and/or `time` properties with [locale definitions](https://vega.github.io/vega/docs/api/locale/). Locale definitions provided in the config block may be overridden by the View constructor locale option.
-  , signals :: Maybe [Config_signals_Elem]
+  , signals :: Maybe [Config_signals]
   , background :: Maybe (OrSignal (OrExpr Text)) -- ^ CSS color property to use as the background of the entire view. __Default value:__ `"white"`
   , padding :: Maybe (OrSignal (OrExpr Config_padding)) -- ^ The default visualization padding, in pixels, from the edge of the visualization canvas to the data rectangle. If a number, specifies padding for all sides. If an object, the value should have the format `{"left": 5, "top": 5, "right": 5, "bottom": 5}` to specify padding for each side of the visualization. __Default value__: `5`
   , autosize :: Maybe Config_autosize -- ^ How the visualization size should be determined. If a string, should be one of `"pad"`, `"fit"` or `"none"`. Object values can additionally specify parameters for content sizing and automatic resizing. __Default value__: `pad`
@@ -74,7 +74,7 @@ data Config = Config
   , mark :: Maybe MarkConfig -- ^ Mark Config
   , arc :: Maybe RectConfig -- ^ Arc-specific Config
   , area :: Maybe AreaConfig -- ^ Area-Specific Config
-  , bar :: Maybe BarConfig_ExprRef_SignalRef -- ^ Bar-Specific Config
+  , bar :: Maybe BarConfig_ExprRef -- ^ Bar-Specific Config
   , circle :: Maybe MarkConfig -- ^ Circle-Specific Config
   , image :: Maybe RectConfig -- ^ Image-specific Config
   , line :: Maybe LineConfig -- ^ Line-Specific Config
@@ -89,28 +89,28 @@ data Config = Config
   , boxplot :: Maybe BoxPlotConfig -- ^ Box Config
   , errorbar :: Maybe ErrorBarConfig -- ^ ErrorBar Config
   , errorband :: Maybe ErrorBandConfig -- ^ ErrorBand Config
-  , axis :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Axis configuration, which determines default properties for all `x` and `y` [axes](https://vega.github.io/vega-lite/docs/axis.html). For a full list of axis configuration options, please see the [corresponding section of the axis documentation](https://vega.github.io/vega-lite/docs/axis.html#config).
-  , axisX :: Maybe AxisConfig_ExprRef_SignalRef -- ^ X-axis specific config.
-  , axisY :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Y-axis specific config.
-  , axisLeft :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-axis along the left edge of the chart.
-  , axisRight :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-axis along the right edge of the chart.
-  , axisTop :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-axis along the top edge of the chart.
-  , axisBottom :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-axis along the bottom edge of the chart.
-  , axisBand :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for axes with "band" scales.
-  , axisPoint :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for axes with "point" scales.
-  , axisDiscrete :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for axes with "point" or "band" scales.
-  , axisQuantitative :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for quantitative axes.
-  , axisTemporal :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for temporal axes.
-  , axisXBand :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-axes with "band" scales.
-  , axisXPoint :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-axes with "point" scales.
-  , axisXDiscrete :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-axes with "point" or "band" scales.
-  , axisXQuantitative :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-quantitative axes.
-  , axisXTemporal :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for x-temporal axes.
-  , axisYBand :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-axes with "band" scales.
-  , axisYPoint :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-axes with "point" scales.
-  , axisYDiscrete :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-axes with "point" or "band" scales.
-  , axisYQuantitative :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-quantitative axes.
-  , axisYTemporal :: Maybe AxisConfig_ExprRef_SignalRef -- ^ Config for y-temporal axes.
+  , axis :: Maybe AxisConfig_ExprRef -- ^ Axis configuration, which determines default properties for all `x` and `y` [axes](https://vega.github.io/vega-lite/docs/axis.html). For a full list of axis configuration options, please see the [corresponding section of the axis documentation](https://vega.github.io/vega-lite/docs/axis.html#config).
+  , axisX :: Maybe AxisConfig_ExprRef -- ^ X-axis specific config.
+  , axisY :: Maybe AxisConfig_ExprRef -- ^ Y-axis specific config.
+  , axisLeft :: Maybe AxisConfig_ExprRef -- ^ Config for y-axis along the left edge of the chart.
+  , axisRight :: Maybe AxisConfig_ExprRef -- ^ Config for y-axis along the right edge of the chart.
+  , axisTop :: Maybe AxisConfig_ExprRef -- ^ Config for x-axis along the top edge of the chart.
+  , axisBottom :: Maybe AxisConfig_ExprRef -- ^ Config for x-axis along the bottom edge of the chart.
+  , axisBand :: Maybe AxisConfig_ExprRef -- ^ Config for axes with "band" scales.
+  , axisPoint :: Maybe AxisConfig_ExprRef -- ^ Config for axes with "point" scales.
+  , axisDiscrete :: Maybe AxisConfig_ExprRef -- ^ Config for axes with "point" or "band" scales.
+  , axisQuantitative :: Maybe AxisConfig_ExprRef -- ^ Config for quantitative axes.
+  , axisTemporal :: Maybe AxisConfig_ExprRef -- ^ Config for temporal axes.
+  , axisXBand :: Maybe AxisConfig_ExprRef -- ^ Config for x-axes with "band" scales.
+  , axisXPoint :: Maybe AxisConfig_ExprRef -- ^ Config for x-axes with "point" scales.
+  , axisXDiscrete :: Maybe AxisConfig_ExprRef -- ^ Config for x-axes with "point" or "band" scales.
+  , axisXQuantitative :: Maybe AxisConfig_ExprRef -- ^ Config for x-quantitative axes.
+  , axisXTemporal :: Maybe AxisConfig_ExprRef -- ^ Config for x-temporal axes.
+  , axisYBand :: Maybe AxisConfig_ExprRef -- ^ Config for y-axes with "band" scales.
+  , axisYPoint :: Maybe AxisConfig_ExprRef -- ^ Config for y-axes with "point" scales.
+  , axisYDiscrete :: Maybe AxisConfig_ExprRef -- ^ Config for y-axes with "point" or "band" scales.
+  , axisYQuantitative :: Maybe AxisConfig_ExprRef -- ^ Config for y-quantitative axes.
+  , axisYTemporal :: Maybe AxisConfig_ExprRef -- ^ Config for y-temporal axes.
   , header :: Maybe HeaderConfig -- ^ Header configuration, which determines default properties for all [headers](https://vega.github.io/vega-lite/docs/header.html). For a full list of header configuration options, please see the [corresponding section of in the header documentation](https://vega.github.io/vega-lite/docs/header.html#config).
   , headerRow :: Maybe HeaderConfig -- ^ Header configuration, which determines default properties for row [headers](https://vega.github.io/vega-lite/docs/header.html). For a full list of header configuration options, please see the [corresponding section of in the header documentation](https://vega.github.io/vega-lite/docs/header.html#config).
   , headerColumn :: Maybe HeaderConfig -- ^ Header configuration, which determines default properties for column [headers](https://vega.github.io/vega-lite/docs/header.html). For a full list of header configuration options, please see the [corresponding section of in the header documentation](https://vega.github.io/vega-lite/docs/header.html#config).

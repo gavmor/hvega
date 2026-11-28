@@ -13,7 +13,7 @@ import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Nullable (..))
 import VegaLite.Schema.Projection
 import VegaLite.Schema.Resolve
-import VegaLite.Schema.SharedCompositeEncoding_Field
+import VegaLite.Schema.SharedEnc_Field
 import VegaLite.Schema.TopLevelUnitSpec_title
 import VegaLite.Schema.TopLevelUnitSpec_width
 import VegaLite.Schema.Transform
@@ -23,8 +23,8 @@ import VegaLite.Schema.ViewBackground
 
 -- | A full layered plot specification, which may contains `encoding` and `projection` properties that will be applied to underlying unit (single-view) specifications.
 data LayerSpec = LayerSpec
-  { layer :: [LayerSpec_layer_Elem] -- ^ Layer or single view specifications to be layered. __Note__: Specifications inside `layer` cannot use `row` and `column` channels as layering facet specifications is not allowed. Instead, use the [facet operator](https://vega.github.io/vega-lite/docs/facet.html) and place a layer inside a facet.
-  , encoding :: Maybe SharedCompositeEncoding_Field -- ^ A shared key-value mapping between encoding channels and definition of fields in the underlying layers.
+  { layer :: [LayerSpec_layer] -- ^ Layer or single view specifications to be layered. __Note__: Specifications inside `layer` cannot use `row` and `column` channels as layering facet specifications is not allowed. Instead, use the [facet operator](https://vega.github.io/vega-lite/docs/facet.html) and place a layer inside a facet.
+  , encoding :: Maybe SharedEnc_Field -- ^ A shared key-value mapping between encoding channels and definition of fields in the underlying layers.
   , projection :: Maybe Projection -- ^ An object defining properties of the geographic projection shared by underlying layers.
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
@@ -52,11 +52,11 @@ instance ToJSON LayerSpec where
     , ("height" .=) <$> x.height
     , ("resolve" .=) <$> x.resolve ]
 
-data LayerSpec_layer_Elem
-  = LayerSpec_layer_ElemLayerSpec LayerSpec
-  | LayerSpec_layer_ElemUnitSpec_Field UnitSpec_Field
+data LayerSpec_layer
+  = LayerSpec_layerLayerSpec LayerSpec
+  | LayerSpec_layerUnitSpec_Field UnitSpec_Field
   deriving (Show, Eq)
 
-instance ToJSON LayerSpec_layer_Elem where
-  toJSON (LayerSpec_layer_ElemLayerSpec v) = toJSON v
-  toJSON (LayerSpec_layer_ElemUnitSpec_Field v) = toJSON v
+instance ToJSON LayerSpec_layer where
+  toJSON (LayerSpec_layerLayerSpec v) = toJSON v
+  toJSON (LayerSpec_layerUnitSpec_Field v) = toJSON v
