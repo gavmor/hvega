@@ -9,3 +9,4 @@ ghc -ihvega/src -icodegen/smoke --make -O0 -outputdir /tmp/vlgen-build -o /tmp/v
 cd codegen/smoke
 /tmp/vlgen-smoke
 bun run validate.mjs
+bun run render.mjs

@@ -120,9 +120,63 @@ seats =
             }))
       }))
 
+prices :: TopLevelSpec
+prices =
+  unitSpec
+    AnyMarkLine
+    (inlineRows
+      [ row [("date", String "2026-11-02"), ("price", Number 41.2), ("symbol", String "ACME")]
+      , row [("date", String "2026-11-03"), ("price", Number 43.8), ("symbol", String "ACME")]
+      , row [("date", String "2026-11-04"), ("price", Number 42.1), ("symbol", String "ACME")]
+      , row [("date", String "2026-11-05"), ("price", Number 46.5), ("symbol", String "ACME")]
+      , row [("date", String "2026-11-06"), ("price", Number 45.0), ("symbol", String "ACME")]
+      , row [("date", String "2026-11-02"), ("price", Number 88.4), ("symbol", String "GLOBEX")]
+      , row [("date", String "2026-11-03"), ("price", Number 86.1), ("symbol", String "GLOBEX")]
+      , row [("date", String "2026-11-04"), ("price", Number 90.3), ("symbol", String "GLOBEX")]
+      , row [("date", String "2026-11-05"), ("price", Number 89.7), ("symbol", String "GLOBEX")]
+      , row [("date", String "2026-11-06"), ("price", Number 93.2), ("symbol", String "GLOBEX")]
+      ])
+    (Just ((def :: FacetedCompositeEncoding_Field)
+      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "date" PositionFieldDef_Field_typeTemporal))
+      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "price" PositionFieldDef_Field_typeQuantitative))
+      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
+          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+            { field = Just (EncodingSortField_fieldText "symbol")
+            , type_ = Just PositionFieldDef_Field_typeNominal
+            }))
+      }))
+
+cars :: TopLevelSpec
+cars =
+  unitSpec
+    AnyMarkPoint
+    (inlineRows
+      [ row [("horsepower", Number 130), ("mpg", Number 18), ("origin", String "USA")]
+      , row [("horsepower", Number 165), ("mpg", Number 15), ("origin", String "USA")]
+      , row [("horsepower", Number 150), ("mpg", Number 18), ("origin", String "USA")]
+      , row [("horsepower", Number 140), ("mpg", Number 16), ("origin", String "USA")]
+      , row [("horsepower", Number 95), ("mpg", Number 24), ("origin", String "Europe")]
+      , row [("horsepower", Number 113), ("mpg", Number 22), ("origin", String "Europe")]
+      , row [("horsepower", Number 88), ("mpg", Number 27), ("origin", String "Europe")]
+      , row [("horsepower", Number 97), ("mpg", Number 26), ("origin", String "Japan")]
+      , row [("horsepower", Number 78), ("mpg", Number 30), ("origin", String "Japan")]
+      , row [("horsepower", Number 110), ("mpg", Number 28), ("origin", String "Japan")]
+      ])
+    (Just ((def :: FacetedCompositeEncoding_Field)
+      { x = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "horsepower" PositionFieldDef_Field_typeQuantitative))
+      , y = Just (FacetedCompositeEncoding_Field_xPositionFieldDef_Field (posField "mpg" PositionFieldDef_Field_typeQuantitative))
+      , color = Just (FacetedCompositeEncoding_Field_colorFieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null
+          ((def :: FieldOrDatumDefWithCondition_MarkPropFieldDef_Field_StandardType_string_Gradient_null)
+            { field = Just (EncodingSortField_fieldText "origin")
+            , type_ = Just PositionFieldDef_Field_typeNominal
+            }))
+      }))
+
 main :: IO ()
 main = do
   BL.writeFile "out/stacked.json" (encode stacked)
   BL.writeFile "out/progress.json" (encode progress)
   BL.writeFile "out/seats.json" (encode seats)
-  putStrLn "wrote out/stacked.json, out/progress.json, out/seats.json"
+  BL.writeFile "out/prices.json" (encode prices)
+  BL.writeFile "out/cars.json" (encode cars)
+  putStrLn "wrote out/stacked.json, out/progress.json, out/seats.json, out/prices.json, out/cars.json"

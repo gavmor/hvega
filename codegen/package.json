@@ -11,5 +11,8 @@
     "ajv": "^8.20.0",
     "typescript": "5.9.3",
     "vega-lite": "6.5.0"
+  },
+  "dependencies": {
+    "vega": "^6.4.0"
   }
 }
