@@ -27,6 +27,7 @@ testSpecs = [ ("blendmode", blendMode)
             , ("radialChart", radialChart)
             , ("pyramidChart", pyramidChart)
             , ("histogram_binned_no_x2", histogramBinnedNoX2)
+            , ("timeUnitBandSize", timeUnitBandSize)
             ]
 
 
@@ -290,5 +291,23 @@ histogramBinnedNoX2 =
                                , PBin [AlreadyBinned True, Step 2]
                                ]
                   . position Y [PName "count", PmType Quantitative]
+                  $ []
+                ]
+
+
+-- The mark property was renamed from "timeUnitBand" to
+-- "timeUnitBandSize" in Vega-Lite 6.
+timeUnitBandSize :: VegaLite
+timeUnitBandSize =
+  let dvals = dataFromColumns []
+              . dataColumn "date" (Strings ["2020-01-01", "2020-02-01", "2020-03-01"])
+              . dataColumn "value" (Numbers [1, 2, 3])
+              $ []
+
+  in toVegaLite [ dvals
+                , mark Bar [MTimeUnitBand 0.8, MTimeUnitBandPosition 0.5]
+                , encoding
+                  . position X [ PName "date", PmType Temporal, PTimeUnit (TU Month) ]
+                  . position Y [PName "value", PmType Quantitative]
                   $ []
                 ]

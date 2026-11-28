@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "axis": {
             "domain": false
@@ -73,14 +73,14 @@
         },
         "opacity": {
             "condition": {
-                "selection": "highlight",
+                "param": "highlight",
                 "value": 1
             },
             "value": 0.5
         },
         "order": {
             "condition": {
-                "selection": "highlight",
+                "param": "highlight",
                 "value": 1
             },
             "value": 0
@@ -90,7 +90,7 @@
                 "test": {
                     "and": [
                         {
-                            "selection": "highlight"
+                            "param": "highlight"
                         },
                         "length(data(\"highlight_store\"))"
                     ]
@@ -112,9 +112,12 @@
         "strokeWidth": 2,
         "type": "rect"
     },
-    "selection": {
-        "highlight": {
-            "type": "single"
+    "params": [
+        {
+            "name": "highlight",
+            "select": {
+                "type": "point"
+            }
         }
-    }
+    ]
 }

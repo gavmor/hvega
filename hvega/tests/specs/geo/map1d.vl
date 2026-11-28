@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "height": 400,
     "layer": [
         {
@@ -38,7 +38,7 @@
             },
             "encoding": {
                 "latitude": {
-                    "value": 51.28
+                    "datum": 51.28
                 },
                 "longitude": {
                     "field": "cx",
@@ -57,7 +57,7 @@
                     "type": "quantitative"
                 },
                 "longitude": {
-                    "value": -0.52
+                    "datum": -0.52
                 }
             },
             "mark": "circle"

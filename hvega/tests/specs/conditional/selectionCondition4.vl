@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -8,7 +8,7 @@
             "condition": {
                 "aggregate": "count",
                 "field": "*",
-                "selection": "mySelection",
+                "param": "mySelection",
                 "type": "quantitative"
             },
             "value": "gray"
@@ -26,12 +26,15 @@
         "cursor": "grab",
         "type": "rect"
     },
-    "selection": {
-        "mySelection": {
-            "clear": false,
-            "on": "[mousedown[!event.shiftKey], mouseup] > mousemove",
-            "translate": "[mousedown[!event.shiftKey], mouseup] > mousemove",
-            "type": "interval"
+    "params": [
+        {
+            "name": "mySelection",
+            "select": {
+                "clear": false,
+                "on": "[mousedown[!event.shiftKey], mouseup] > mousemove",
+                "translate": "[mousedown[!event.shiftKey], mouseup] > mousemove",
+                "type": "interval"
+            }
         }
-    }
+    ]
 }

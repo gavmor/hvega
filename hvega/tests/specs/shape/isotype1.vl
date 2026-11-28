@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "axis": {
             "disable": true
@@ -315,7 +315,7 @@
     "encoding": {
         "color": {
             "condition": {
-                "selection": "highlight",
+                "param": "highlight",
                 "value": "rgb(194,81,64)"
             },
             "value": "rgb(167,165,156)"
@@ -340,11 +340,14 @@
         "filled": true,
         "type": "point"
     },
-    "selection": {
-        "highlight": {
-            "type": "interval"
+    "params": [
+        {
+            "name": "highlight",
+            "select": {
+                "type": "interval"
+            }
         }
-    },
+    ],
     "transform": [
         {
             "as": "col",

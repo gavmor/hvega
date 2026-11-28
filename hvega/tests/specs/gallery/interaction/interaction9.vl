@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "format": {
             "parse": {
@@ -34,24 +34,26 @@
                     "encoding": {
                         "opacity": {
                             "condition": {
-                                "selection": "myTooltip",
+                                "test": "myTooltip",
                                 "value": 1
                             },
                             "value": 0
                         }
                     },
                     "mark": "point",
-                    "selection": {
-                        "myTooltip": {
-                            "empty": "none",
-                            "encodings": [
-                                "x"
-                            ],
-                            "nearest": true,
-                            "on": "mouseover",
-                            "type": "single"
+                    "params": [
+                        {
+                            "name": "myTooltip",
+                            "select": {
+                                "encodings": [
+                                    "x"
+                                ],
+                                "nearest": true,
+                                "on": "mouseover",
+                                "type": "point"
+                            }
                         }
-                    }
+                    ]
                 }
             ]
         },
@@ -99,7 +101,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "myTooltip"
+                        "param": "myTooltip"
                     }
                 }
             ]

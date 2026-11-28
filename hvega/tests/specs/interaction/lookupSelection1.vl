@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "format": {
             "parse": {
@@ -23,23 +23,28 @@
                 }
             },
             "mark": "point",
-            "selection": {
-                "index": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "init": {
-                        "x": {
-                            "date": 1,
-                            "month": 1,
-                            "year": 2005
-                        }
+            "params": [
+                {
+                    "name": "index",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "nearest": true,
+                        "on": "mouseover",
+                        "type": "point"
                     },
-                    "nearest": true,
-                    "on": "mouseover",
-                    "type": "single"
+                    "value": [
+                        {
+                            "x": {
+                                "date": 1,
+                                "month": 1,
+                                "year": 2005
+                            }
+                        }
+                    ]
                 }
-            }
+            ]
         },
         {
             "encoding": {
@@ -65,7 +70,7 @@
                 {
                     "from": {
                         "key": "symbol",
-                        "selection": "index"
+                        "param": "index"
                     },
                     "lookup": "symbol"
                 },
@@ -114,7 +119,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "index"
+                        "param": "index"
                     }
                 }
             ]

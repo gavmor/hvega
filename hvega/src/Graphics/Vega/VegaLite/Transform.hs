@@ -130,6 +130,22 @@ data Operation
       -- ^ Total count of data objects to be used in an aggregation operation.
     | Distinct
       -- ^ Count of distinct data objects to be used in an aggregation operation.
+    | Exponential
+      -- ^ Exponential moving average of field values to be used in an aggregate operation.
+      --
+      --   This was added in Vega-Lite 6.5.0. Note the 6.5.0 schema carries
+      --   this as a plain operation name only; there is no way to supply
+      --   the smoothing weight.
+      --
+      --   @since 0.13.0.0
+    | ExponentialB
+      -- ^ Exponential moving average of field values, with bias adjustment,
+      --   to be used in an aggregate operation.
+      --
+      --   This was added in Vega-Lite 6.5.0; see 'Exponential' for the
+      --   note about the smoothing weight.
+      --
+      --   @since 0.13.0.0
     | Max
       -- ^ Maximum field value to be used in an aggregation operation.
     | Mean
@@ -178,6 +194,8 @@ operationSpec CI0 = "ci0"
 operationSpec CI1 = "ci1"
 operationSpec Count = "count"
 operationSpec Distinct = "distinct"
+operationSpec Exponential = "exponential"
+operationSpec ExponentialB = "exponentialb"
 operationSpec Max = "max"
 operationSpec Mean = "mean"
 operationSpec Median = "median"
@@ -346,7 +364,7 @@ binProperty (BinAnchor x) = "anchor" .= x
 binProperty (Base x) = "base" .= x
 binProperty (Divide xs) = "divide" .= xs
 binProperty (Extent mn mx) = "extent" .= [ mn, mx ]
-binProperty (SelectionExtent s) = "extent" .= object [ "selection" .= s ]
+binProperty (SelectionExtent s) = "extent" .= object [ "param" .= s ]
 binProperty (MaxBins n) = "maxbins" .= n
 binProperty (MinStep x) = "minstep" .= x
 binProperty (Nice b) = "nice" .= b

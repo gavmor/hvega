@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "repeat": {
         "column": [
             "distance",
@@ -35,14 +35,17 @@
         "layer": [
             {
                 "mark": "bar",
-                "selection": {
-                    "myBrush": {
-                        "encodings": [
-                            "x"
-                        ],
-                        "type": "interval"
+                "params": [
+                    {
+                        "name": "myBrush",
+                        "select": {
+                            "encodings": [
+                                "x"
+                            ],
+                            "type": "interval"
+                        }
                     }
-                }
+                ]
             },
             {
                 "encoding": {
@@ -54,7 +57,7 @@
                 "transform": [
                     {
                         "filter": {
-                            "selection": "myBrush"
+                            "param": "myBrush"
                         }
                     }
                 ]

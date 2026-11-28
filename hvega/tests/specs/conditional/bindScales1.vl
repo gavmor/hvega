@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -15,11 +15,14 @@
     },
     "height": 300,
     "mark": "circle",
-    "selection": {
-        "myZoomPan": {
+    "params": [
+        {
             "bind": "scales",
-            "type": "interval"
+            "name": "myZoomPan",
+            "select": {
+                "type": "interval"
+            }
         }
-    },
+    ],
     "width": 300
 }

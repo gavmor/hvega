@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "range": {
             "heatmap": {
@@ -67,7 +67,7 @@
                     "transform": [
                         {
                             "filter": {
-                                "selection": "myPts"
+                                "param": "myPts"
                             }
                         }
                     ]
@@ -78,7 +78,7 @@
             "encoding": {
                 "color": {
                     "condition": {
-                        "selection": "myPts",
+                        "param": "myPts",
                         "value": "steelblue"
                     },
                     "value": "grey"
@@ -97,14 +97,17 @@
             },
             "height": 120,
             "mark": "bar",
-            "selection": {
-                "myPts": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "type": "single"
+            "params": [
+                {
+                    "name": "myPts",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "point"
+                    }
                 }
-            },
+            ],
             "width": 330
         }
     ]

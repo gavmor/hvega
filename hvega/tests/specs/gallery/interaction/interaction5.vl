@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -7,7 +7,7 @@
     "encoding": {
         "size": {
             "condition": {
-                "selection": "myPaintbrush",
+                "param": "myPaintbrush",
                 "value": 300
             },
             "value": 50
@@ -22,11 +22,14 @@
         }
     },
     "mark": "point",
-    "selection": {
-        "myPaintbrush": {
-            "nearest": true,
-            "on": "mouseover",
-            "type": "multi"
+    "params": [
+        {
+            "name": "myPaintbrush",
+            "select": {
+                "nearest": true,
+                "on": "mouseover",
+                "type": "point"
+            }
         }
-    }
+    ]
 }

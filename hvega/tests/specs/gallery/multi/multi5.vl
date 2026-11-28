@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/seattle-weather.csv"
     },
@@ -11,6 +11,7 @@
                 "color": {
                     "condition": {
                         "field": "weather",
+                        "param": "myBrush",
                         "scale": {
                             "domain": [
                                 "sun",
@@ -27,7 +28,6 @@
                                 "#9467bd"
                             ]
                         },
-                        "selection": "myBrush",
                         "title": "Weather",
                         "type": "nominal"
                     },
@@ -68,18 +68,21 @@
             },
             "height": 300,
             "mark": "point",
-            "selection": {
-                "myBrush": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "type": "interval"
+            "params": [
+                {
+                    "name": "myBrush",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "interval"
+                    }
                 }
-            },
+            ],
             "transform": [
                 {
                     "filter": {
-                        "selection": "myClick"
+                        "param": "myClick"
                     }
                 }
             ],
@@ -90,6 +93,7 @@
                 "color": {
                     "condition": {
                         "field": "weather",
+                        "param": "myClick",
                         "scale": {
                             "domain": [
                                 "sun",
@@ -106,7 +110,6 @@
                                 "#9467bd"
                             ]
                         },
-                        "selection": "myClick",
                         "type": "nominal"
                     },
                     "value": "#acbf98"
@@ -121,18 +124,21 @@
                 }
             },
             "mark": "bar",
-            "selection": {
-                "myClick": {
-                    "encodings": [
-                        "color"
-                    ],
-                    "type": "multi"
+            "params": [
+                {
+                    "name": "myClick",
+                    "select": {
+                        "encodings": [
+                            "color"
+                        ],
+                        "type": "point"
+                    }
                 }
-            },
+            ],
             "transform": [
                 {
                     "filter": {
-                        "selection": "myBrush"
+                        "param": "myBrush"
                     }
                 }
             ],

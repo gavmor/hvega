@@ -111,34 +111,50 @@ def process(schema):
             # was invalid. This is not 100% watertight but should be
             # okay for our needs.
             #
-            allowed = None
+            # The whitelist is a set of error paths at which a known
+            # failure may surface. Vega-Lite 6 reports a bad projection
+            # type at the top level -- the specification is an anyOf over
+            # spec types, so the failure has an empty path -- rather than
+            # at ['projection', 'type'] as earlier versions did. The empty
+            # path is only accepted when the file's projection type really
+            # is unsupported by the schema, so no other defect in those
+            # files can hide behind it.
+            #
+            fullname = os.path.join(root, infile)
+            js = read_json(fullname)
+            nfound += 1
+
+            allowed = set()
             if (root == 'tests/specs/projection') and \
                 (infile in projectionFails):
-                allowed = deque(['projection', 'type'])
+                allowed.add(('projection', 'type'))
+                proj = js.get('projection', {})
+                if isinstance(proj, dict):
+                    ptype = proj.get('type')
+                    supported = schema.get('definitions', {}).get(
+                        'ProjectionType', {}).get('enum', [])
+                    if ptype is not None and ptype not in supported:
+                        allowed.add(())
             elif (root == 'tests/specs/color') and \
                 (infile in colorFails):
-                allowed = deque(['encoding', 'color', 'scale', 'interpolate', 'type'])
+                allowed.add(('encoding', 'color', 'scale', 'interpolate', 'type'))
             elif root == 'tests/specs/fillstroke':
                 if infile in ['combined1.vl', 'fill1.vl']:
-                    allowed = deque(['encoding', 'fill'])
+                    allowed.add(('encoding', 'fill'))
                 elif infile == 'stroke1.vl':
-                    allowed = deque(['encoding', 'stroke'])
+                    allowed.add(('encoding', 'stroke'))
 
             elif root == 'tests/specs/axis':
                 # Should be fixed in next release after 4.0.0
                 if infile in labelOffsetFails:
-                    allowed = deque(['config', 'axisQuantitative', 'labelOffset'])
-
-            fullname = os.path.join(root, infile)
-            js = read_json(fullname)
-            nfound += 1
+                    allowed.add(('config', 'axisQuantitative', 'labelOffset'))
 
             try:
                 validate(instance=js, schema=schema)
             except ValidationError as ve:
                 nfailed += 1
 
-                if ve.absolute_path == allowed:
+                if tuple(ve.absolute_path) in allowed:
                     nexpected += 1
                     continue
 

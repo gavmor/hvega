@@ -160,10 +160,10 @@ scaleDomainProperty (DMin x) = "domainMin" .= x
 scaleDomainProperty (DMinTime dts) = "domainMin" .= dateTimeSpec dts
 
 
-scaleDomainProperty (DSelection selName) = "domain" .= object ["selection" .= selName]
-scaleDomainProperty (DSelectionField selName field) = "domain" .= object [ "selection" .= selName
+scaleDomainProperty (DSelection selName) = "domain" .= object ["param" .= selName]
+scaleDomainProperty (DSelectionField selName field) = "domain" .= object [ "param" .= selName
                                                                          , "field" .= field ]
-scaleDomainProperty (DSelectionChannel selName ch) = "domain" .= object [ "selection" .= selName
+scaleDomainProperty (DSelectionChannel selName ch) = "domain" .= object [ "param" .= selName
                                                                         , "encoding" .= channelLabel ch ]
 scaleDomainProperty (DUnionWith sd) = "domain" .= object ["unionWith" .= domainLimitsSpec sd]
 scaleDomainProperty Unaggregated = "domain" .= fromT "unaggregated"

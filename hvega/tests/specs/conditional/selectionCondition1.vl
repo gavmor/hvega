@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -22,21 +22,27 @@
         "cursor": "grab",
         "type": "rect"
     },
-    "selection": {
-        "alex": {
-            "on": "[mousedown[!event.shiftKey], mouseup] > mousemove",
-            "translate": "[mousedown[!event.shiftKey], mouseup] > mousemove",
-            "type": "interval"
+    "params": [
+        {
+            "name": "alex",
+            "select": {
+                "on": "[mousedown[!event.shiftKey], mouseup] > mousemove",
+                "translate": "[mousedown[!event.shiftKey], mouseup] > mousemove",
+                "type": "interval"
+            }
         },
-        "morgan": {
-            "mark": {
-                "fill": "#fdbb84",
-                "fillOpacity": 0.5,
-                "stroke": "#e34a33"
-            },
-            "on": "[mousedown[event.shiftKey], mouseup] > mousemove",
-            "translate": "[mousedown[event.shiftKey], mouseup] > mousemove",
-            "type": "interval"
+        {
+            "name": "morgan",
+            "select": {
+                "mark": {
+                    "fill": "#fdbb84",
+                    "fillOpacity": 0.5,
+                    "stroke": "#e34a33"
+                },
+                "on": "[mousedown[event.shiftKey], mouseup] > mousemove",
+                "translate": "[mousedown[event.shiftKey], mouseup] > mousemove",
+                "type": "interval"
+            }
         }
-    }
+    ]
 }

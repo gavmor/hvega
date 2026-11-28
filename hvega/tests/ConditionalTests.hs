@@ -287,7 +287,6 @@ selectionCondition5 =
                 . select "mySelection"
                     Interval
                     [ Clear "mouseup"
-                    , Empty
                     , On "[mousedown[!event.shiftKey], mouseup] > mousemove"
                     , Translate "[mousedown[!event.shiftKey], mouseup] > mousemove"
                     ]

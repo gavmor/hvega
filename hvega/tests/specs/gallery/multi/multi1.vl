@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/sp500.csv"
     },
@@ -14,7 +14,7 @@
                     "field": "date",
                     "scale": {
                         "domain": {
-                            "selection": "myBrush"
+                            "param": "myBrush"
                         }
                     },
                     "type": "temporal"
@@ -47,14 +47,17 @@
             },
             "height": 60,
             "mark": "area",
-            "selection": {
-                "myBrush": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "type": "interval"
+            "params": [
+                {
+                    "name": "myBrush",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "interval"
+                    }
                 }
-            },
+            ],
             "width": 480
         }
     ]

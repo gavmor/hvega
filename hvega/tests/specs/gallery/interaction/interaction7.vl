@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -20,15 +20,15 @@
                 "color": {
                     "condition": {
                         "field": "Origin",
-                        "selection": "CylYr",
+                        "param": "CylYr",
                         "type": "nominal"
                     },
                     "value": "grey"
                 }
             },
             "mark": "circle",
-            "selection": {
-                "CylYr": {
+            "params": [
+                {
                     "bind": {
                         "Cylinders": {
                             "input": "range",
@@ -45,17 +45,22 @@
                             "step": 1
                         }
                     },
-                    "fields": [
-                        "Cylinders",
-                        "Year"
-                    ],
-                    "init": {
-                        "Cylinders": 4,
-                        "Year": 1977
+                    "name": "CylYr",
+                    "select": {
+                        "fields": [
+                            "Cylinders",
+                            "Year"
+                        ],
+                        "type": "point"
                     },
-                    "type": "single"
+                    "value": [
+                        {
+                            "Cylinders": 4,
+                            "Year": 1977
+                        }
+                    ]
                 }
-            }
+            ]
         },
         {
             "encoding": {
@@ -71,7 +76,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "CylYr"
+                        "param": "CylYr"
                     }
                 }
             ]

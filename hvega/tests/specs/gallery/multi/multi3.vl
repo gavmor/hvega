@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "description": "Scatterplot matrix",
     "repeat": {
         "column": [
@@ -21,7 +21,7 @@
             "color": {
                 "condition": {
                     "field": "Origin",
-                    "selection": "myBrush",
+                    "param": "myBrush",
                     "type": "nominal"
                 },
                 "value": "grey"
@@ -40,21 +40,27 @@
             }
         },
         "mark": "point",
-        "selection": {
-            "grid": {
-                "bind": "scales",
-                "resolve": "global",
-                "translate": "[mousedown[!event.shiftKey], window:mouseup] > window:mousemove!",
-                "type": "interval",
-                "zoom": "wheel![event.shiftKey]"
+        "params": [
+            {
+                "name": "myBrush",
+                "select": {
+                    "on": "[mousedown[event.shiftKey], window:mouseup] > window:mousemove!",
+                    "resolve": "union",
+                    "translate": "[mousedown[event.shiftKey], window:mouseup] > window:mousemove!",
+                    "type": "interval",
+                    "zoom": "wheel![event.shiftKey]"
+                }
             },
-            "myBrush": {
-                "on": "[mousedown[event.shiftKey], window:mouseup] > window:mousemove!",
-                "resolve": "union",
-                "translate": "[mousedown[event.shiftKey], window:mouseup] > window:mousemove!",
-                "type": "interval",
-                "zoom": "wheel![event.shiftKey]"
+            {
+                "bind": "scales",
+                "name": "grid",
+                "select": {
+                    "resolve": "global",
+                    "translate": "[mousedown[!event.shiftKey], window:mouseup] > window:mousemove!",
+                    "type": "interval",
+                    "zoom": "wheel![event.shiftKey]"
+                }
             }
-        }
+        ]
     }
 }

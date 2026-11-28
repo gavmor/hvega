@@ -661,6 +661,9 @@ data MarkProperty
       --   If set to 1 the bandwidth of the marks will be equal to the time unit band step,
       --   and if set to 0.5 they will be half that.
       --
+      --   The JSON property was renamed from @timeUnitBand@ to
+      --   @timeUnitBandSize@ in Vega-Lite 6.
+      --
       --   @since 0.5.0.0
     | MTimeUnitBandPosition Double
       -- ^ The default relative band position for a time unit.
@@ -857,7 +860,7 @@ markProperty (MThickness x) = "thickness" .= x
 markProperty MNoTicks = "ticks" .= False
 markProperty (MTicks mps) = mprops_ "ticks" mps
 
-markProperty (MTimeUnitBand x) = "timeUnitBand" .= x
+markProperty (MTimeUnitBand x) = "timeUnitBandSize" .= x
 markProperty (MTimeUnitBandPosition x) = "timeUnitBandPosition" .= x
 markProperty (MTooltip TTNone) = "tooltip" .= A.Null
 markProperty (MTooltip tc) = "tooltip" .= object ["content" .= ttContentLabel tc]

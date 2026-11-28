@@ -635,11 +635,11 @@ map1d =
         hEnc =
             encoding
                 . position Longitude [ PName "cx", PmType Quantitative ]
-                . position Latitude [ PNumber 51.28 ]
+                . position Latitude [ PDatum (Number 51.28) ]
 
         vEnc =
             encoding
-                . position Longitude [ PNumber (-0.52) ]
+                . position Longitude [ PDatum (Number (-0.52)) ]
                 . position Latitude [ PName "cy", PmType Quantitative ]
 
         cSpec =

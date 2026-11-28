@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "values": [
             {
@@ -109,6 +109,38 @@
             "mark": {
                 "color": "cyan",
                 "type": "square"
+            }
+        },
+        {
+            "encoding": {
+                "y": {
+                    "aggregate": "exponential",
+                    "axis": {
+                        "title": "Y"
+                    },
+                    "field": "ys",
+                    "type": "quantitative"
+                }
+            },
+            "mark": {
+                "color": "green",
+                "type": "circle"
+            }
+        },
+        {
+            "encoding": {
+                "y": {
+                    "aggregate": "exponentialb",
+                    "axis": {
+                        "title": "Y"
+                    },
+                    "field": "ys",
+                    "type": "quantitative"
+                }
+            },
+            "mark": {
+                "color": "purple",
+                "type": "tick"
             }
         }
     ]

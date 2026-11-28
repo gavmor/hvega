@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -16,11 +16,14 @@
                 }
             },
             "mark": "point",
-            "selection": {
-                "brush": {
-                    "type": "interval"
+            "params": [
+                {
+                    "name": "brush",
+                    "select": {
+                        "type": "interval"
+                    }
                 }
-            }
+            ]
         },
         {
             "encoding": {
@@ -51,7 +54,7 @@
                     "filter": {
                         "and": [
                             {
-                                "selection": "brush"
+                                "param": "brush"
                             },
                             "datum.Weight_in_lbs > 3000"
                         ]

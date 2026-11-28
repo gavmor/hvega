@@ -372,7 +372,13 @@ selCond_ :: (a -> [Pair]) -> BooleanOp -> [a] -> [a] -> [Pair]
 selCond_ getProps selName ifClause elseClause =
   let h = ("condition", hkey)
       toProps = concatMap getProps
-      hkey = object (toKey ("selection", booleanOpSpec selName) : toProps ifClause)
+      -- A single named selection is referenced with "param";
+      -- a composition of selections (and/or/not) or any other
+      -- predicate is expressed with "test".
+      hkey = case selName of
+               SelectionName nme -> object (("param" .= nme) : toProps ifClause)
+               Selection nme -> object (("param" .= nme) : toProps ifClause)
+               _ -> object (("test" .= booleanOpSpec selName) : toProps ifClause)
       hs = toProps elseClause
   in (h : hs)
 
@@ -382,9 +388,9 @@ selCond_ getProps selName ifClause elseClause =
 -- the output being '[object]' and 'object' have the same meaning).
 --
 -- There is also the simplification to replace
---      test: { selection: xxx }
+--      test: { param: xxx }
 -- by
---      selection: xxx
+--      param: xxx
 -- which happens for the Selection operator.
 --
 dataCond_ :: (a -> [Pair]) -> [(BooleanOp, [a])] -> [a] -> [Pair]
@@ -395,7 +401,7 @@ dataCond_ getProps tests elseClause =
                      _ -> toJSON conds
       conds = map testClause tests
       testClause (Selection sel, ifClause) =
-        object (("selection" .= sel) : toProps ifClause)
+        object (("param" .= sel) : toProps ifClause)
       testClause (predicate, ifClause) =
         object (toKey ("test", booleanOpSpec predicate) : toProps ifClause)
       toProps = concatMap getProps
@@ -1134,7 +1140,7 @@ positionChannelProperty PWidth = value_ "width"
 positionChannelProperty (PDatum d) = "datum" .= dataValueSpec d
 positionChannelProperty (PNumber x) = "value" .= x
 positionChannelProperty (PImpute ips) = impute_ ips
-positionChannelProperty (PBand x) = "band" .= x
+positionChannelProperty (PBand x) = "bandPosition" .= x
 
 
 {-|
@@ -1954,8 +1960,8 @@ booleanOpSpec :: BooleanOp -> VLSpec
 booleanOpSpec (Expr expr) = toJSON expr
 booleanOpSpec (FilterOp f) = filterSpec f
 booleanOpSpec (FilterOpTrans tr f) = trFilterSpec tr f
-booleanOpSpec (SelectionName selName) = toJSON selName
-booleanOpSpec (Selection sel) = object ["selection" .= sel]
+booleanOpSpec (SelectionName selName) = object ["param" .= selName]
+booleanOpSpec (Selection sel) = object ["param" .= sel]
 booleanOpSpec (And operand1 operand2) = object ["and" .= [booleanOpSpec operand1, booleanOpSpec operand2]]
 booleanOpSpec (Or operand1 operand2) = object ["or" .= [booleanOpSpec operand1, booleanOpSpec operand2]]
 booleanOpSpec (Not operand) = object ["not" .= booleanOpSpec operand]
@@ -2059,7 +2065,7 @@ filterProperty (FLessThanEq field val) = fop_ field "lte" val
 filterProperty (FGreaterThan field val) = fop_ field "gt" val
 filterProperty (FGreaterThanEq field val) = fop_ field "gte" val
 
-filterProperty (FSelection selName) = ["selection" .= selName]
+filterProperty (FSelection selName) = ["param" .= selName]
 
 filterProperty (FRange field vals) =
   let ans = case vals of
@@ -2206,7 +2212,7 @@ hyperlinkChannelProperty (HName s) = ["field" .= s]
 hyperlinkChannelProperty (HRepeat arr) = ["field" .= object [repeat_ arr]]
 hyperlinkChannelProperty (HmType t) = [mtype_ t]
 hyperlinkChannelProperty (HAggregate op) = [aggregate_ op]
-hyperlinkChannelProperty (HyBand x) = ["band" .= x]
+hyperlinkChannelProperty (HyBand x) = ["bandPosition" .= x]
 hyperlinkChannelProperty (HBin bps) = [bin bps]
 hyperlinkChannelProperty HBinned = [binned_]
 hyperlinkChannelProperty (HSelectionCondition selName ifClause elseClause) =
@@ -2288,7 +2294,7 @@ ariaDescriptionChannelProperty (ADName s) = ["field" .= s]
 ariaDescriptionChannelProperty (ADRepeat arr) = ["field" .= object [repeat_ arr]]
 ariaDescriptionChannelProperty (ADmType t) = [mtype_ t]
 ariaDescriptionChannelProperty (ADAggregate op) = [aggregate_ op]
-ariaDescriptionChannelProperty (ADBand x) = ["band" .= x]
+ariaDescriptionChannelProperty (ADBand x) = ["bandPosition" .= x]
 ariaDescriptionChannelProperty (ADBin bps) = [bin bps]
 ariaDescriptionChannelProperty ADBinned = [binned_]
 ariaDescriptionChannelProperty (ADSelectionCondition selName ifClause elseClause) =
@@ -2545,7 +2551,7 @@ textChannelProperty (TRepeat arr) = ["field" .= object [repeat_ arr]]
 textChannelProperty (TRepeatDatum arr) = ["datum" .= object [repeat_ arr]]
 textChannelProperty (TmType measure) = [mtype_ measure]
 textChannelProperty (TAggregate op) = [aggregate_ op]
-textChannelProperty (TBand x) = ["band" .= x]
+textChannelProperty (TBand x) = ["bandPosition" .= x]
 textChannelProperty (TBin bps) = [bin bps]
 textChannelProperty TBinned = [binned_]
 textChannelProperty (TDataCondition tests elseClause) =
@@ -2639,7 +2645,7 @@ data OrderChannel
 
 orderChannelProperty :: OrderChannel -> [Pair]
 orderChannelProperty (OAggregate op) = [aggregate_ op]
-orderChannelProperty (OBand x) = ["band" .= x]
+orderChannelProperty (OBand x) = ["bandPosition" .= x]
 orderChannelProperty (OBin bps) = [bin bps]
 orderChannelProperty (OName s) = ["field" .= s]
 orderChannelProperty (ORepeat arr) = ["field" .= object [repeat_ arr]]
@@ -4606,7 +4612,7 @@ lookupSelection ::
   -> BuildTransformSpecs
 lookupSelection key1 selName key2 ols =
   let ofields = [ "lookup" .= key1
-                , "from" .= object [ "selection" .= selName
+                , "from" .= object [ "param" .= selName
                                    , "key" .= key2 ]
                 ]
 

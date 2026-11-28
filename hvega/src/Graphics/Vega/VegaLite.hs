@@ -12,9 +12,9 @@ This is a port of the
 written by Jo Wood of the giCentre at the City
 University of London. It was originally based on version @2.2.1@ but
 it has been updated to match later versions.  This module allows users
-to create a Vega-Lite specification, targeting __version 4__ of the
-<https://vega.github.io/schema/vega-lite/v4.json JSON schema>.
-Version 0.12 of @hvega@ supports version 4.15 of the Vega-Lite specification.
+to create a Vega-Lite specification, targeting __version 6__ of the
+<https://vega.github.io/schema/vega-lite/v6.json JSON schema>.
+Version 0.13 of @hvega@ supports version 6.5 of the Vega-Lite specification.
 
 Although this was based on the Elm module, there have been a number of
 changes - on both sides.

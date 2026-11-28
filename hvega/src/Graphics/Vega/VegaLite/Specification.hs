@@ -17,7 +17,7 @@ The structure of the Vega-Lite specification.
 module Graphics.Vega.VegaLite.Specification
        ( toVegaLite
        , toVegaLiteSchema
-       , vlSchema2, vlSchema3, vlSchema4, vlSchema
+       , vlSchema2, vlSchema3, vlSchema4, vlSchema5, vlSchema6, vlSchema
        , fromVL
        , VLProperty(..)
        , VLSpec
@@ -105,6 +105,16 @@ vlSchema3 = vlSchema 3 Nothing Nothing Nothing
 vlSchema4 :: T.Text
 vlSchema4 = vlSchema 4 Nothing Nothing Nothing
 
+-- | The latest version 5 Vega-Lite schema (equivalent to
+--   @'vlSchema' 5 Nothing Nothing Nothing@).
+vlSchema5 :: T.Text
+vlSchema5 = vlSchema 5 Nothing Nothing Nothing
+
+-- | The latest version 6 Vega-Lite schema (equivalent to
+--   @'vlSchema' 6 Nothing Nothing Nothing@).
+vlSchema6 :: T.Text
+vlSchema6 = vlSchema 6 Nothing Nothing Nothing
+
 -- | Create the Vega-Lite schema for an arbitrary version. See
 --   <https://github.com/vega/schema> for more information on naming
 --   and availability.
@@ -175,7 +185,7 @@ let dat = 'Graphics.Vega.VegaLite.dataFromColumns' []
 in 'toVegaLite' [ dat [], 'Graphics.Vega.VegaLite.mark' 'Graphics.Vega.VegaLite.Bar' [], enc [] ]
 @
 
-The schema used is <https://github.com/vega/schema version 4 of Vega-Lite>,
+The schema used is <https://github.com/vega/schema version 6 of Vega-Lite>,
 and please [report an issue](https://github.com/DougBurke/hvega/issues) if
 you find a problem with the output of @hvega@. Use 'toVegaLiteSchema' if you
 need to create a Vega-Lite specification which uses a different version of
@@ -184,7 +194,7 @@ the schema.
 -}
 
 toVegaLite :: [PropertySpec] -> VegaLite
-toVegaLite = toVegaLiteSchema vlSchema4
+toVegaLite = toVegaLiteSchema vlSchema6
 
 
 {-|
@@ -203,7 +213,7 @@ encoding of the visualization.
 
 toVegaLiteSchema ::
   T.Text
-  -- ^ The schema to use (e.g. 'vlSchema4' or created with 'vlSchema').
+  -- ^ The schema to use (e.g. 'vlSchema6' or created with 'vlSchema').
   --
   --   There is __no check__ that this schema represents Vega-Lite,
   --   and is just treated as a value added to the output JSON.
@@ -786,7 +796,7 @@ data VLProperty
       -- ^ See 'Graphics.Vega.VegaLite.repeat' and 'Graphics.Vega.VegaLite.repeatFlow'.
     | VLResolve
       -- ^ See 'Graphics.Vega.VegaLite.resolve'.
-    | VLSelection
+    | VLParams
       -- ^ See 'Graphics.Vega.VegaLite.selection'.
     | VLSpacing
       -- ^ See 'Graphics.Vega.VegaLite.alignRC', 'Graphics.Vega.VegaLite.spacing', and 'Graphics.Vega.VegaLite.spacingRC'.
@@ -836,7 +846,7 @@ vlPropertyLabel VLPadding = "padding"
 vlPropertyLabel VLProjection = "projection"
 vlPropertyLabel VLRepeat = "repeat"
 vlPropertyLabel VLResolve = "resolve"
-vlPropertyLabel VLSelection = "selection"
+vlPropertyLabel VLParams = "params"
 vlPropertyLabel VLSpacing = "spacing"
 vlPropertyLabel VLSpecification = "spec"
 vlPropertyLabel VLTitle = "title"

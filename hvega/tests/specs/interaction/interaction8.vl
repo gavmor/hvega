@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://gicentre.github.io/data/westMidlands/westMidsCrimesAggregated.tsv"
     },
@@ -38,8 +38,8 @@
         }
     },
     "mark": "circle",
-    "selection": {
-        "maxSlider": {
+    "params": [
+        {
             "bind": {
                 "maxReported": {
                     "input": "range",
@@ -48,12 +48,17 @@
                     "name": "Max"
                 }
             },
-            "init": {
-                "maxReported": 14000
+            "name": "maxSlider",
+            "select": {
+                "type": "point"
             },
-            "type": "single"
+            "value": [
+                {
+                    "maxReported": 14000
+                }
+            ]
         },
-        "minSlider": {
+        {
             "bind": {
                 "minReported": {
                     "input": "range",
@@ -61,12 +66,17 @@
                     "name": "Min"
                 }
             },
-            "init": {
-                "minReported": 0
+            "name": "minSlider",
+            "select": {
+                "type": "point"
             },
-            "type": "single"
+            "value": [
+                {
+                    "minReported": 0
+                }
+            ]
         }
-    },
+    ],
     "transform": [
         {
             "filter": "datum.reportedCrimes >= minSlider_minReported && maxSlider_maxReported >= datum.reportedCrimes"

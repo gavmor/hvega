@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "view": {
             "stroke": null
@@ -14,14 +14,14 @@
             "condition": {
                 "field": "symbol",
                 "legend": null,
-                "selection": "hover",
+                "param": "hover",
                 "type": "nominal"
             },
             "value": "grey"
         },
         "opacity": {
             "condition": {
-                "selection": "hover",
+                "param": "hover",
                 "value": 1
             },
             "value": 0.2
@@ -49,19 +49,23 @@
                         "strokeWidth": 8,
                         "type": "line"
                     },
-                    "selection": {
-                        "hover": {
-                            "empty": "none",
-                            "fields": [
-                                "symbol"
-                            ],
-                            "init": {
-                                "symbol": "AAPL"
+                    "params": [
+                        {
+                            "name": "hover",
+                            "select": {
+                                "fields": [
+                                    "symbol"
+                                ],
+                                "on": "mouseover",
+                                "type": "point"
                             },
-                            "on": "mouseover",
-                            "type": "single"
+                            "value": [
+                                {
+                                    "symbol": "AAPL"
+                                }
+                            ]
                         }
-                    }
+                    ]
                 },
                 {
                     "mark": "line"

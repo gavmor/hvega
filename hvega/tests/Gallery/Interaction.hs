@@ -52,8 +52,8 @@ interaction1 =
 
         sel =
             selection
-                . select "highlight" Single [ On "mouseover", Empty ]
-                . select "select" Multi []
+                . select "highlight" Single [ On "mouseover" ]
+                . select "select" Single []
 
         enc =
             encoding
@@ -172,7 +172,7 @@ interaction5 =
             description "Mouse over individual points or select multiple points with the shift key"
 
         sel =
-            selection . select "myPaintbrush" Multi [ On "mouseover", Nearest True ]
+            selection . select "myPaintbrush" Single [ On "mouseover", Nearest True ]
 
         enc =
             encoding
@@ -351,7 +351,6 @@ interaction9 =
                     [ Nearest True
                     , On "mouseover"
                     , Encodings [ ChX ]
-                    , Empty
                     ]
 
         spec2 =
@@ -421,7 +420,7 @@ interaction10 =
 
         sel =
             selection
-                . select "hover" Single [ On "mouseover", Empty ]
+                . select "hover" Single [ On "mouseover" ]
 
         enc3 =
             encoding
@@ -513,7 +512,6 @@ interactiveLineHover =
       lyr11 = [ description "transparent layer to make it easier to trigger selection"
               , selection
                 . select "hover" Single [ On "mouseover"
-                                        , Empty
                                         , Fields ["symbol"]
                                         , SInit [("symbol", Str "AAPL")]
                                         ]

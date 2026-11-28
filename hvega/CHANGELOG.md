@@ -1,6 +1,95 @@
 For the latest version of this document, please see
 [https://github.com/DougBurke/hvega/blob/master/hvega/CHANGELOG.md](https://github.com/DougBurke/hvega/blob/master/hvega/CHANGELOG.md).
 
+## 0.13.0.0
+
+`hvega` now targets Vega-Lite 6.5.0 (up from 4.15), skipping versions
+5. The default schema emitted by `toVegaLite` is now
+`https://vega.github.io/schema/vega-lite/v6.json`; `vlSchema5` and
+`vlSchema6` have been added alongside the existing `vlSchema4`.
+
+This is a breaking release. The changes fall out of the Vega-Lite 5
+and 6 breaking changes, which are dominated by the replacement of
+selections with parameters.
+
+### Selections are now parameters
+
+The `selection`/`select` API now emits the Vega-Lite 5+ `params`
+array: a selection becomes `{"name": ..., "select": {"type": ...}}`
+with any `value` or `bind` at the parameter level. As a consequence:
+
+- The `VLSelection` type has been renamed `VLParams` (and now
+  labels itself `"params"`).
+- The `Multi` constructor of `Selection` has been removed; use
+  `Single`, which now emits `"type": "point"`. A point selection
+  already supports selecting multiple points (shift-click toggles
+  points in and out by default), so there is no separate multi-point
+  selection in Vega-Lite 5 and later.
+- The `Empty` constructor has been removed. Vega-Lite 5 removed the
+  per-selection `empty` setting; emptiness is now controlled per
+  predicate (for example `{"param": name, "empty": false}`), which
+  `hvega` does not yet model. This is a known semantic gap, not a
+  silent change in behaviour: specifications that relied on `Empty`
+  will now use the Vega-Lite default (an empty selection matches
+  everything).
+- Initial values (`SInit`) are now emitted as `value` in the form
+  Vega-Lite 6 requires: an array containing one field-mapping object
+  for point selections, and an object of channel ranges for interval
+  selections.
+- Selection references elsewhere -- conditional encodings, filter
+  transforms, lookup transforms, scale domains, and selection
+  extents -- now use `"param"` instead of `"selection"`.
+- `config.selection` is unchanged: Vega-Lite 6 still supports
+  selection configuration, with the `point` and `interval` keys.
+
+### Other renames and removals
+
+- The channel `band` property (`PBand`, `HyBand`, `ADBand`,
+  `TBand`, `OBand`) is now emitted as `bandPosition`, which is what
+  Vega-Lite 5 and later call it.
+- The `MTimeUnitBand` mark property is now emitted as
+  `timeUnitBandSize`; the old name was removed in Vega-Lite 6.
+- The `WeeksDayHours`, `WeeksDayHoursMinutes`, and
+  `WeeksDayHoursMinutesSeconds` time units are now emitted as
+  `weekdayhours`, `weekdayhoursminutes`, and
+  `weekdayhoursminutesseconds`; the `weeksdayhours...` spellings
+  were removed in Vega-Lite 5.
+- Latitude/longitude `value` definitions are no longer emitted (see
+  the `GeoTests` `map1d` change); use `datum` instead.
+
+### New functionality
+
+- The `Operation` type has gained `Exponential` and `ExponentialB`,
+  the exponential moving average aggregate operations added in
+  Vega-Lite 6.5.0. Note the 6.5.0 schema carries these as plain
+  operation names only; there is no way to supply the smoothing
+  weight.
+- The HTML output (`toHtml`) now loads Vega 6, Vega-Lite 6, and
+  Vega-Embed 7 from the CDN.
+
+### Behaviour changes with no JSON change
+
+The following Vega-Lite changes affect the rendering of existing
+specifications without changing the JSON `hvega` emits: the default
+continuous size is now 300 (was 200); the default projection is now
+`equalEarth`; area, bar, and arc marks are stacked by default; explicit
+scale domains are no longer niced; and Vega-Lite 6.5.0 reversed the
+direction of quantitative `yOffset`.
+
+### Validation
+
+All 657 tests pass. The generated specifications validate against
+the Vega-Lite 6 schema except for the same 32 known failures as
+against the version 4 schema: five colour interpolation types
+(`hsl`, `hsl-long`, `lab`, `hcl`, `hcl-long`) and
+27 projections that use projection types Vega-Lite does not support.
+The `validation/validatetests.py` whitelist has been updated for the
+way Vega-Lite 6 reports the projection failures (at the top level,
+rather than at `['projection', 'type']`).
+
+Note that region/lasso selection is not included here: it is not part
+of any released Vega-Lite 6.x.
+
 ## 0.12.0.8
 
 Bump to support containers version 0.8 (only needed if building the

@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -8,7 +8,7 @@
         "color": {
             "condition": {
                 "field": "Cylinders",
-                "selection": "myBrush",
+                "param": "myBrush",
                 "type": "ordinal"
             },
             "value": "grey"
@@ -23,9 +23,12 @@
         }
     },
     "mark": "point",
-    "selection": {
-        "myBrush": {
-            "type": "interval"
+    "params": [
+        {
+            "name": "myBrush",
+            "select": {
+                "type": "interval"
+            }
         }
-    }
+    ]
 }

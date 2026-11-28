@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "axisY": {
             "minExtent": 30
@@ -60,21 +60,25 @@
             "encoding": {
                 "color": {
                     "condition": {
-                        "selection": {
-                            "not": "hover"
+                        "test": {
+                            "not": {
+                                "param": "hover"
+                            }
                         },
                         "value": "transparent"
                     }
                 }
             },
             "mark": "rule",
-            "selection": {
-                "hover": {
-                    "empty": "none",
-                    "on": "mouseover",
-                    "type": "single"
+            "params": [
+                {
+                    "name": "hover",
+                    "select": {
+                        "on": "mouseover",
+                        "type": "point"
+                    }
                 }
-            }
+            ]
         }
     ]
 }

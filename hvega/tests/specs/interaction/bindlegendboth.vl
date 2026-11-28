@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://gicentre.github.io/data/westMidlands/westMidsCrimesAggregated.tsv"
     },
@@ -7,6 +7,7 @@
         "color": {
             "condition": {
                 "field": "crimeType",
+                "param": "mySelection",
                 "scale": {
                     "domain": [
                         "Anti-social behaviour",
@@ -25,14 +26,13 @@
                         "rgb(213,126,190)"
                     ]
                 },
-                "selection": "mySelection",
                 "type": "nominal"
             },
             "value": "black"
         },
         "opacity": {
             "condition": {
-                "selection": "mySelection",
+                "param": "mySelection",
                 "value": 1
             },
             "value": 0.1
@@ -49,17 +49,20 @@
         }
     },
     "mark": "circle",
-    "selection": {
-        "mySelection": {
+    "params": [
+        {
             "bind": {
                 "legend": "dblclick"
             },
-            "fields": [
-                "crimeType"
-            ],
-            "on": "click",
-            "type": "multi"
+            "name": "mySelection",
+            "select": {
+                "fields": [
+                    "crimeType"
+                ],
+                "on": "click",
+                "type": "point"
+            }
         }
-    },
+    ],
     "width": 540
 }

@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "legend": {
             "symbolLimit": 2,
@@ -20,7 +20,7 @@
         },
         "size": {
             "condition": {
-                "selection": "sel",
+                "param": "sel",
                 "value": 100
             },
             "value": 20
@@ -39,17 +39,20 @@
         "filled": true,
         "type": "point"
     },
-    "selection": {
-        "sel": {
+    "params": [
+        {
             "bind": {
                 "legend": "dblclick"
             },
-            "fields": [
-                "Origin"
-            ],
-            "on": "click",
-            "type": "multi"
+            "name": "sel",
+            "select": {
+                "fields": [
+                    "Origin"
+                ],
+                "on": "click",
+                "type": "point"
+            }
         }
-    },
+    ],
     "width": 300
 }

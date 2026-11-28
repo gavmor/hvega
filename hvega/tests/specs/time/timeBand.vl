@@ -1,11 +1,11 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/seattle-temps.csv"
     },
     "encoding": {
         "x": {
-            "band": 0.5,
+            "bandPosition": 0.5,
             "field": "date",
             "timeUnit": "month",
             "type": "temporal"

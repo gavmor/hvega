@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/unemployment-across-industries.json"
     },
@@ -19,14 +19,17 @@
     "layer": [
         {
             "mark": "area",
-            "selection": {
-                "myBrush": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "type": "interval"
+            "params": [
+                {
+                    "name": "myBrush",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "interval"
+                    }
                 }
-            }
+            ]
         },
         {
             "mark": {
@@ -36,7 +39,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "myBrush"
+                        "param": "myBrush"
                     }
                 }
             ]

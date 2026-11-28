@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "format": {
             "parse": {
@@ -31,20 +31,23 @@
             },
             "height": 100,
             "mark": "bar",
-            "selection": {
-                "brush": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "init": {
+            "params": [
+                {
+                    "name": "brush",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "interval"
+                    },
+                    "value": {
                         "x": [
                             6,
                             12
                         ]
-                    },
-                    "type": "interval"
+                    }
                 }
-            },
+            ],
             "width": 963
         },
         {
@@ -52,7 +55,7 @@
                 "x": {
                     "bin": {
                         "extent": {
-                            "selection": "brush"
+                            "param": "brush"
                         },
                         "maxbins": 30
                     },

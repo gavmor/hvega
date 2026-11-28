@@ -398,12 +398,14 @@ aggregates =
       lyr2 = asSpec [ enc Product, mark Line [MColor "brown"] ]
       lyr3 = asSpec [ enc Max, mark Point [MColor "orange"] ]
       lyr4 = asSpec [ enc Distinct, mark Square [MColor "cyan"] ]
+      lyr5 = asSpec [ enc Exponential, mark Circle [MColor "green"] ]
+      lyr6 = asSpec [ enc ExponentialB, mark Tick [MColor "purple"] ]
 
       axOpts = PAxis [AxTitle "X", AxLabelAngle 0]
 
   in toVegaLite [ dvals []
                 , encoding (position X [PName "xs", axOpts, PmType Ordinal] [])
-                , layer [lyr1, lyr2, lyr3, lyr4]
+                , layer [lyr1, lyr2, lyr3, lyr4, lyr5, lyr6]
                 ]
 
 

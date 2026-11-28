@@ -223,7 +223,7 @@ limits n =
   in toVegaLite [ width 300
                 , height 300
                 , configure (configuration (LegendStyle cfg) [])
-                , selection (select "sel" Multi selOpts [])
+                , selection (select "sel" Single selOpts [])
                 , carsData
                 , enc []
                 , mark Point [MFilled True]

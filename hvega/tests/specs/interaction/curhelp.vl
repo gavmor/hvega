@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "view": {
             "cursor": "text"
@@ -25,17 +25,20 @@
         }
     },
     "mark": "line",
-    "selection": {
-        "myBrush": {
-            "encodings": [
-                "x"
-            ],
-            "mark": {
-                "cursor": "help"
-            },
-            "type": "interval"
+    "params": [
+        {
+            "name": "myBrush",
+            "select": {
+                "encodings": [
+                    "x"
+                ],
+                "mark": {
+                    "cursor": "help"
+                },
+                "type": "interval"
+            }
         }
-    },
+    ],
     "transform": [
         {
             "filter": "datum.symbol==='GOOG'"

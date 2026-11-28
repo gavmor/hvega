@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/seattle-weather.csv"
     },
@@ -15,7 +15,7 @@
             "encoding": {
                 "opacity": {
                     "condition": {
-                        "selection": "myBrush",
+                        "param": "myBrush",
                         "value": 1
                     },
                     "value": 0.7
@@ -27,14 +27,17 @@
                 }
             },
             "mark": "bar",
-            "selection": {
-                "myBrush": {
-                    "encodings": [
-                        "x"
-                    ],
-                    "type": "interval"
+            "params": [
+                {
+                    "name": "myBrush",
+                    "select": {
+                        "encodings": [
+                            "x"
+                        ],
+                        "type": "interval"
+                    }
                 }
-            }
+            ]
         },
         {
             "description": "Drag over bars to update selection average",
@@ -50,7 +53,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "myBrush"
+                        "param": "myBrush"
                     }
                 }
             ]

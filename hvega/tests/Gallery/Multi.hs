@@ -290,7 +290,7 @@ multi5 =
             asSpec [ width 600, mark Bar [], sel2 [], trans2 [], enc2 [] ]
 
         sel2 =
-            selection . select "myClick" Multi [ Encodings [ ChColor ] ]
+            selection . select "myClick" Single [ Encodings [ ChColor ] ]
 
         trans2 =
             transform . filter (FSelection "myBrush")
@@ -444,7 +444,7 @@ multi7 =
 
       sel =
         selection
-        . select "mySelection" Single [ On "mouseover", Nearest True, Empty, Fields [ "origin" ] ]
+        . select "mySelection" Single [ On "mouseover", Nearest True, Fields [ "origin" ] ]
 
       airportSpec =
         asSpec

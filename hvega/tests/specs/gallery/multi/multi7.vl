@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "config": {
         "view": {
             "stroke": null
@@ -50,7 +50,7 @@
             "transform": [
                 {
                     "filter": {
-                        "selection": "mySelection"
+                        "param": "mySelection"
                     }
                 },
                 {
@@ -110,17 +110,19 @@
                 }
             },
             "mark": "circle",
-            "selection": {
-                "mySelection": {
-                    "empty": "none",
-                    "fields": [
-                        "origin"
-                    ],
-                    "nearest": true,
-                    "on": "mouseover",
-                    "type": "single"
+            "params": [
+                {
+                    "name": "mySelection",
+                    "select": {
+                        "fields": [
+                            "origin"
+                        ],
+                        "nearest": true,
+                        "on": "mouseover",
+                        "type": "point"
+                    }
                 }
-            },
+            ],
             "transform": [
                 {
                     "aggregate": [

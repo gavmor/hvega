@@ -1,0 +1,35 @@
+{
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+    "data": {
+        "values": [
+            {
+                "date": "2020-01-01",
+                "value": 1
+            },
+            {
+                "date": "2020-02-01",
+                "value": 2
+            },
+            {
+                "date": "2020-03-01",
+                "value": 3
+            }
+        ]
+    },
+    "encoding": {
+        "x": {
+            "field": "date",
+            "timeUnit": "month",
+            "type": "temporal"
+        },
+        "y": {
+            "field": "value",
+            "type": "quantitative"
+        }
+    },
+    "mark": {
+        "timeUnitBandPosition": 0.5,
+        "timeUnitBandSize": 0.8,
+        "type": "bar"
+    }
+}

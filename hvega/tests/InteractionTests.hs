@@ -91,7 +91,7 @@ interaction1 =
 
 interaction2 :: VegaLite
 interaction2 =
-    let sel = selection . select "mySelection" Multi []
+    let sel = selection . select "mySelection" Single []
     in iPlot sel Line
 
 
@@ -105,7 +105,7 @@ interaction3 =
 interaction4 :: VegaLite
 interaction4 =
     let sel = selection
-                . select "mySelection" Interval [ Empty, Encodings [ ChX ] ]
+                . select "mySelection" Interval [ Encodings [ ChX ] ]
     in iPlot sel Circle
 
 
@@ -241,7 +241,7 @@ bindLegendBoth :: VegaLite
 bindLegendBoth =
   let sel = selection
              . select "mySelection"
-               Multi
+               Single
                [ On "click"
                , BindLegend (BLFieldEvent "crimeType" "dblclick")
                ]

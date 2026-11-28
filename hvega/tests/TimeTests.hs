@@ -28,6 +28,8 @@ testSpecs = [ ("timeYear", timeYear)
             , ("timeHours", timeHours)
             , ("timeHoursMinutes", timeHoursMinutes)
             , ("timeHoursMinutesSeconds", timeHoursMinutesSeconds)
+            , ("timeWeekDayHours", timeWeekDayHours)
+            , ("timeWeekDayHoursMinutesSeconds", timeWeekDayHoursMinutesSeconds)
             , ("timeMinutes", timeMinutes)
             , ("timeMinutesSeconds", timeMinutesSeconds)
             , ("localTime", localTime)
@@ -115,6 +117,16 @@ timeHoursMinutes = timeByUnit HoursMinutes
 
 timeHoursMinutesSeconds :: VegaLite
 timeHoursMinutesSeconds = timeByUnit HoursMinutesSeconds
+
+
+-- The multi-time-unit names lost their second "s" in Vega-Lite 5:
+-- "weeksdayhours" became "weekdayhours".
+timeWeekDayHours :: VegaLite
+timeWeekDayHours = timeByUnit WeeksDayHours
+
+
+timeWeekDayHoursMinutesSeconds :: VegaLite
+timeWeekDayHoursMinutesSeconds = timeByUnit WeeksDayHoursMinutesSeconds
 
 
 timeMinutes :: VegaLite

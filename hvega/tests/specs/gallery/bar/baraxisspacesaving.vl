@@ -1,5 +1,5 @@
 {
-    "$schema": "https://vega.github.io/schema/vega-lite/v4.json",
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
     "data": {
         "url": "https://vega.github.io/vega-lite/data/cars.json"
     },
@@ -27,7 +27,7 @@
                 "titleX": 5,
                 "titleY": -5
             },
-            "band": 0.5,
+            "bandPosition": 0.5,
             "field": "Origin",
             "scale": {
                 "padding": 0

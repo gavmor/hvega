@@ -18,8 +18,8 @@ converted as necessary for the differences between @hvega@ and
 The Elm tutorial is based on the talk given by
 <https://youtu.be/9uaHRWj04D4 Wongsuphasawat et al at the 2017 Open Vis Conf>.
 
-The tutorial targets version 4 of the Vega-Lite specification and
-the functionality provided in version @0.12.0.0@ of hvega (although
+The tutorial targets version 6 of the Vega-Lite specification and
+the functionality provided in version @0.13.0.0@ of hvega (although
 a number of examples could be simplified by removing the
 now-optional type information as of Vega-Lite 4.14).
 
@@ -428,8 +428,8 @@ import Graphics.Vega.VegaLite
 -- $output
 -- The function 'toVegaLite' takes a list of grammar specifications,
 -- as will be shown in the examples below, and creates a single JSON object
--- that encodes the entire design. As of @hvega-0.5.0.0@ this targets
--- version 4 of the Vega-Lite schema, but this can be over-ridden with
+-- that encodes the entire design. As of @hvega-0.13.0.0@ this targets
+-- version 6 of the Vega-Lite schema, but this can be over-ridden with
 -- 'toVegaLiteSchema' if needed (although note that this just changes the
 -- version number in the schema field, it does not change the output to
 -- match a given version).
@@ -3584,7 +3584,9 @@ nearestSelection =
 {-|
 
 The selection can easily be changed to allow multiple stars
-to be selected, using shift-click, by swapping from 'Single' to 'Multi'.
+to be selected, using shift-click. There is no separate multi-point
+selection in Vega-Lite 5 and later: a point selection already toggles
+points in and out of the selection when shift-clicked.
 
 <<images/vl/multiselection.png>>
 
@@ -3593,7 +3595,7 @@ to be selected, using shift-click, by swapping from 'Single' to 'Multi'.
 @
 let selLabel = "this is just a label"
     sel = selection
-            . select selLabel 'Multi' []
+            . select selLabel 'Single' []
 
 in toVegaLite (sel [] : selectionProperties selLabel "Shift click to select points")
 @
@@ -3605,7 +3607,7 @@ multiSelection =
   let selLabel = "this is just a label"
 
       sel = selection
-              . select selLabel Multi []
+              . select selLabel Single []
 
   in toVegaLite (sel [] : selectionProperties selLabel "Shift click to select points")
 
@@ -3622,7 +3624,7 @@ event to use, such as mouse movement over points:
 @
 let selLabel = "picked"
     sel = selection
-            . select selLabel Multi [ 'On' "mouseover" ]
+            . select selLabel Single [ 'On' "mouseover" ]
 
 in toVegaLite (sel [] : selectionProperties selLabel "Move the pointer to select a point")
 @
@@ -3640,7 +3642,7 @@ eventSelection =
   let selLabel = "picked"
 
       sel = selection
-              . select selLabel Multi [ On "mouseover" ]
+              . select selLabel Single [ On "mouseover" ]
 
   in toVegaLite (sel [] : selectionProperties selLabel "Move the pointer to select a point")
 
@@ -3723,10 +3725,11 @@ plane.
 
 This is invoked simply by adding the 'Fields' constructor to the select
 parameters naming the fields onto which we wish to project our selection.
-Additionally, we have set the default selection with 'Empty' so that if
-nothing is selected, the selection is empty
-(as we have previously seen, without this the default selection is the
-entire encoded dataset).
+In Vega-Lite 4 this example also set 'Empty' so that if nothing was
+selected, the selection was empty (without it the default selection was
+the entire encoded dataset). Vega-Lite 5 removed the per-selection empty
+setting -- emptiness is now controlled per predicate, which hvega does
+not yet model -- so that option is no longer available here.
 
 <<images/vl/transformselection.png>>
 
@@ -3735,7 +3738,6 @@ entire encoded dataset).
 @
 let sel = selection
             . select "pick" Single [ 'Fields' [ \"Cluster\" ]
-                                   , 'Empty'
                                    , Nearest True
                                    ]
 
@@ -3750,7 +3752,6 @@ transformSelection :: VegaLite
 transformSelection =
   let sel = selection
               . select "pick" Single [ Fields [ "Cluster" ]
-                                     , Empty
                                      , Nearest True
                                      ]
 
@@ -3832,7 +3833,6 @@ let picked = "picked"
     sel = selection
             . select picked Single [ Fields [ \"Cluster\" ]
                                    , 'Bind' [ 'ISelect' \"Cluster\" [ 'InOptions' clusters ] ]
-                                   , Empty
                                    ]
 
    conf = configure
@@ -3866,7 +3866,6 @@ widgetSelection =
       sel = selection
               . select picked Single [ Fields [ "Cluster" ]
                                      , Bind [ ISelect "Cluster" [ InOptions clusters ] ]
-                                     , Empty
                                      ]
 
       conf = configure
