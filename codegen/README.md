@@ -41,8 +41,10 @@
 # - TopLevelUnitSpec_data has 36 constructors: the checker distributes
 #   intersections, so the `data` union includes UrlData & InlineData
 #   style combinations alongside the 6 named variants.
-# - TS types vs JSON schema: AggregateFieldOp includes ExponentialDef /
-#   ExponentialBDef records ({exponential: n}), but the 6.5.0 JSON schema
-#   lists 'exponential'/'exponentialb' as plain strings only. A spec
-#   using the object form typechecks in TS but fails ajv validation.
-#   The emitter follows the TS types.
+# - TS types vs JSON schema: no divergence on aggregates. The TS
+#   types carry ExponentialDef / ExponentialBDef records
+#   ({exponential: n}), and the 6.5.0 JSON schema's `Aggregate`
+#   definition is an anyOf that includes them. The plain strings
+#   'exponential'/'exponentialb' live in AggregateOp, which is what
+#   transforms use. (An earlier note here claimed the schema was
+#   string-only; the ema smoke test proved that wrong — ajv passes.)

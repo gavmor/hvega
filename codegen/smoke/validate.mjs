@@ -11,7 +11,7 @@ const ajv = new Ajv({ strict: false, validateFormats: false });
 const validate = ajv.compile(schema);
 
 let failed = false;
-for (const name of ["stacked", "progress", "seats", "prices", "cars"]) {
+for (const name of ["stacked", "progress", "seats", "prices", "cars", "brush", "ema", "layered"]) {
   const spec = JSON.parse(readFileSync(`out/${name}.json`, "utf8"));
   const okSchema = validate(spec);
   let okCompile = true;
