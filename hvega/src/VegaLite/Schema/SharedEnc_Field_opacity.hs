@@ -8,17 +8,17 @@
 module VegaLite.Schema.SharedEnc_Field_opacity where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.SharedEnc_Field_opacity_M0
-import VegaLite.Schema.SharedEnc_Field_opacity_M1
-import VegaLite.Schema.SharedEnc_Field_opacity_M2
+import VegaLite.Schema.SharedEnc_opacity
+import VegaLite.Schema.SharedEnc_opacity_M1
+import VegaLite.Schema.SharedEnc_opacity_M2
 
 data SharedEnc_Field_opacity
-  = SharedEnc_Field_opacitySharedEnc_Field_opacity_M0 SharedEnc_Field_opacity_M0
-  | SharedEnc_Field_opacitySharedEnc_Field_opacity_M1 SharedEnc_Field_opacity_M1
-  | SharedEnc_Field_opacitySharedEnc_Field_opacity_M2 SharedEnc_Field_opacity_M2
+  = SharedEnc_Field_opacitySharedEnc_opacity SharedEnc_opacity
+  | SharedEnc_Field_opacitySharedEnc_opacity_M1 SharedEnc_opacity_M1
+  | SharedEnc_Field_opacitySharedEnc_opacity_M2 SharedEnc_opacity_M2
   deriving (Show, Eq)
 
 instance ToJSON SharedEnc_Field_opacity where
-  toJSON (SharedEnc_Field_opacitySharedEnc_Field_opacity_M0 v) = toJSON v
-  toJSON (SharedEnc_Field_opacitySharedEnc_Field_opacity_M1 v) = toJSON v
-  toJSON (SharedEnc_Field_opacitySharedEnc_Field_opacity_M2 v) = toJSON v
+  toJSON (SharedEnc_Field_opacitySharedEnc_opacity v) = toJSON v
+  toJSON (SharedEnc_Field_opacitySharedEnc_opacity_M1 v) = toJSON v
+  toJSON (SharedEnc_Field_opacitySharedEnc_opacity_M2 v) = toJSON v

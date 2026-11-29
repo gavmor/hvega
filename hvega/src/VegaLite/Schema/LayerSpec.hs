@@ -17,7 +17,7 @@ import VegaLite.Schema.SharedEnc_Field
 import VegaLite.Schema.TopLevelUnitSpec_title
 import VegaLite.Schema.TopLevelUnitSpec_width
 import VegaLite.Schema.Transform
-import VegaLite.Schema.UnitSpecWithFrame_Field_data
+import VegaLite.Schema.UnitSpecWithFrame_data
 import VegaLite.Schema.UnitSpec_Field
 import VegaLite.Schema.ViewBackground
 
@@ -29,7 +29,7 @@ data LayerSpec = LayerSpec
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
-  , data_ :: Maybe (Nullable UnitSpecWithFrame_Field_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
+  , data_ :: Maybe (Nullable UnitSpecWithFrame_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , view :: Maybe ViewBackground -- ^ An object defining the view background's fill and stroke. __Default value:__ none (transparent)
   , width :: Maybe TopLevelUnitSpec_width -- ^ The width of a visualization. - For a plot with a continuous x-field, width should be a number. - For a plot with either a discrete x-field or no x-field, width can be either a number indicating a fixed width or an object in the form of `{step: number}` defining the width per discrete step. (No x-field is equivalent to having one discrete step.) - To enable responsive sizing on width, it should be set to `"container"`. __Default value:__ Based on `config.view.continuousWidth` for a plot with a continuous x-field and `config.view.discreteWidth` otherwise. __Note:__ For plots with [`row` and `column` channels](https://vega.github.io/vega-lite/docs/encoding.html#facet), this represents the width of a single view and the `"container"` option cannot be used. __See also:__ [`width`](https://vega.github.io/vega-lite/docs/size.html) documentation.

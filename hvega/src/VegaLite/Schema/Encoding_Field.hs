@@ -10,63 +10,63 @@ module VegaLite.Schema.Encoding_Field where
 import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..), Nullable (..))
-import VegaLite.Schema.FacetedEnc_Field_color
-import VegaLite.Schema.FacetedEnc_Field_detail
-import VegaLite.Schema.FacetedEnc_Field_href
-import VegaLite.Schema.FacetedEnc_Field_longitude
-import VegaLite.Schema.FacetedEnc_Field_opacity
-import VegaLite.Schema.FacetedEnc_Field_order
-import VegaLite.Schema.FacetedEnc_Field_shape
-import VegaLite.Schema.FacetedEnc_Field_strokeDash
-import VegaLite.Schema.FacetedEnc_Field_text
-import VegaLite.Schema.FacetedEnc_Field_theta
-import VegaLite.Schema.FacetedEnc_Field_tooltip
-import VegaLite.Schema.FacetedEnc_Field_x
-import VegaLite.Schema.FacetedEnc_Field_x2
-import VegaLite.Schema.FacetedEnc_Field_xError
-import VegaLite.Schema.FacetedEnc_Field_xOffset
+import VegaLite.Schema.FacetedEnc_color
+import VegaLite.Schema.FacetedEnc_detail
+import VegaLite.Schema.FacetedEnc_href
+import VegaLite.Schema.FacetedEnc_longitude
+import VegaLite.Schema.FacetedEnc_opacity
+import VegaLite.Schema.FacetedEnc_order
+import VegaLite.Schema.FacetedEnc_shape
+import VegaLite.Schema.FacetedEnc_strokeDash
+import VegaLite.Schema.FacetedEnc_text
+import VegaLite.Schema.FacetedEnc_theta
+import VegaLite.Schema.FacetedEnc_tooltip
+import VegaLite.Schema.FacetedEnc_x
+import VegaLite.Schema.FacetedEnc_x2
+import VegaLite.Schema.FacetedEnc_xError
+import VegaLite.Schema.FacetedEnc_xOffset
 import VegaLite.Schema.FieldDefWithoutScale_Field
 import VegaLite.Schema.TimeDef_Field
 
 data Encoding_Field = Encoding_Field
-  { x :: Maybe FacetedEnc_Field_x -- ^ X coordinates of the marks, or width of horizontal `"bar"` and `"area"` without specified `x2` or `width`. The `value` of this channel can be a number or a string `"width"` for the width of the plot.
-  , y :: Maybe FacetedEnc_Field_x -- ^ Y coordinates of the marks, or height of vertical `"bar"` and `"area"` without specified `y2` or `height`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
-  , xOffset :: Maybe FacetedEnc_Field_xOffset -- ^ Offset of x-position of the marks
-  , yOffset :: Maybe FacetedEnc_Field_xOffset -- ^ Offset of y-position of the marks
-  , x2 :: Maybe FacetedEnc_Field_x2 -- ^ X2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"width"` for the width of the plot.
-  , y2 :: Maybe FacetedEnc_Field_x2 -- ^ Y2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
-  , longitude :: Maybe FacetedEnc_Field_longitude -- ^ Longitude position of geographically projected marks.
-  , latitude :: Maybe FacetedEnc_Field_longitude -- ^ Latitude position of geographically projected marks.
-  , longitude2 :: Maybe FacetedEnc_Field_x2 -- ^ Longitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
-  , latitude2 :: Maybe FacetedEnc_Field_x2 -- ^ Latitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
-  , theta :: Maybe FacetedEnc_Field_theta -- ^ - For arc marks, the arc length in radians if theta2 is not specified, otherwise the start arc angle. (A value of 0 indicates up or “north”, increasing values proceed clockwise.) - For text marks, polar coordinate angle in radians.
-  , theta2 :: Maybe FacetedEnc_Field_x2 -- ^ The end angle of arc marks in radians. A value of 0 indicates up or “north”, increasing values proceed clockwise.
-  , radius :: Maybe FacetedEnc_Field_theta -- ^ The outer radius in pixels of arc marks.
-  , radius2 :: Maybe FacetedEnc_Field_x2 -- ^ The inner radius in pixels of arc marks.
+  { x :: Maybe FacetedEnc_x -- ^ X coordinates of the marks, or width of horizontal `"bar"` and `"area"` without specified `x2` or `width`. The `value` of this channel can be a number or a string `"width"` for the width of the plot.
+  , y :: Maybe FacetedEnc_x -- ^ Y coordinates of the marks, or height of vertical `"bar"` and `"area"` without specified `y2` or `height`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
+  , xOffset :: Maybe FacetedEnc_xOffset -- ^ Offset of x-position of the marks
+  , yOffset :: Maybe FacetedEnc_xOffset -- ^ Offset of y-position of the marks
+  , x2 :: Maybe FacetedEnc_x2 -- ^ X2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"width"` for the width of the plot.
+  , y2 :: Maybe FacetedEnc_x2 -- ^ Y2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
+  , longitude :: Maybe FacetedEnc_longitude -- ^ Longitude position of geographically projected marks.
+  , latitude :: Maybe FacetedEnc_longitude -- ^ Latitude position of geographically projected marks.
+  , longitude2 :: Maybe FacetedEnc_x2 -- ^ Longitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
+  , latitude2 :: Maybe FacetedEnc_x2 -- ^ Latitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
+  , theta :: Maybe FacetedEnc_theta -- ^ - For arc marks, the arc length in radians if theta2 is not specified, otherwise the start arc angle. (A value of 0 indicates up or “north”, increasing values proceed clockwise.) - For text marks, polar coordinate angle in radians.
+  , theta2 :: Maybe FacetedEnc_x2 -- ^ The end angle of arc marks in radians. A value of 0 indicates up or “north”, increasing values proceed clockwise.
+  , radius :: Maybe FacetedEnc_theta -- ^ The outer radius in pixels of arc marks.
+  , radius2 :: Maybe FacetedEnc_x2 -- ^ The inner radius in pixels of arc marks.
   , time :: Maybe TimeDef_Field
-  , color :: Maybe FacetedEnc_Field_color -- ^ Color of the marks – either fill or stroke color based on the `filled` property of mark definition. By default, `color` represents fill color for `"area"`, `"bar"`, `"tick"`, `"text"`, `"trail"`, `"circle"`, and `"square"` / stroke color for `"line"` and `"point"`. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ 1) For fine-grained control over both fill and stroke colors of the marks, please use the `fill` and `stroke` channels. The `fill` or `stroke` encodings have higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified. 2) See the scale documentation for more information about customizing [color scheme](https://vega.github.io/vega-lite/docs/scale.html#scheme).
-  , fill :: Maybe FacetedEnc_Field_color -- ^ Fill color of the marks. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ The `fill` encoding has higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified.
-  , stroke :: Maybe FacetedEnc_Field_color -- ^ Stroke color of the marks. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ The `stroke` encoding has higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified.
-  , opacity :: Maybe FacetedEnc_Field_opacity -- ^ Opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `opacity` property.
-  , fillOpacity :: Maybe FacetedEnc_Field_opacity -- ^ Fill opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `fillOpacity` property.
-  , strokeOpacity :: Maybe FacetedEnc_Field_opacity -- ^ Stroke opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `strokeOpacity` property.
-  , strokeWidth :: Maybe FacetedEnc_Field_opacity -- ^ Stroke width of the marks. __Default value:__ If undefined, the default stroke width depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `strokeWidth` property.
-  , strokeDash :: Maybe FacetedEnc_Field_strokeDash -- ^ Stroke dash of the marks. __Default value:__ `[1,0]` (No dash).
-  , size :: Maybe FacetedEnc_Field_opacity -- ^ Size of the mark. - For `"point"`, `"square"` and `"circle"`, – the symbol size, or pixel area of the mark. - For `"bar"` and `"tick"` – the bar and tick's size. - For `"text"` – the text's font size. - Size is unsupported for `"line"`, `"area"`, and `"rect"`. (Use `"trail"` instead of line with varying size)
-  , angle :: Maybe FacetedEnc_Field_opacity -- ^ Rotation angle of point and text marks.
-  , shape :: Maybe FacetedEnc_Field_shape -- ^ Shape of the mark. 1. For `point` marks the supported values include: - plotting shapes: `"circle"`, `"square"`, `"cross"`, `"diamond"`, `"triangle-up"`, `"triangle-down"`, `"triangle-right"`, or `"triangle-left"`. - the line symbol `"stroke"` - centered directional shapes `"arrow"`, `"wedge"`, or `"triangle"` - a custom [SVG path string](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) (For correct sizing, custom shape paths should be defined within a square bounding box with coordinates ranging from -1 to 1 along both the x and y dimensions.) 2. For `geoshape` marks it should be a field definition of the geojson data __Default value:__ If undefined, the default shape depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#point-config)'s `shape` property. (`"circle"` if unset.)
-  , detail :: Maybe FacetedEnc_Field_detail -- ^ Additional levels of detail for grouping data in aggregate views and in line, trail, and area marks without mapping data to a specific visual channel.
+  , color :: Maybe FacetedEnc_color -- ^ Color of the marks – either fill or stroke color based on the `filled` property of mark definition. By default, `color` represents fill color for `"area"`, `"bar"`, `"tick"`, `"text"`, `"trail"`, `"circle"`, and `"square"` / stroke color for `"line"` and `"point"`. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ 1) For fine-grained control over both fill and stroke colors of the marks, please use the `fill` and `stroke` channels. The `fill` or `stroke` encodings have higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified. 2) See the scale documentation for more information about customizing [color scheme](https://vega.github.io/vega-lite/docs/scale.html#scheme).
+  , fill :: Maybe FacetedEnc_color -- ^ Fill color of the marks. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ The `fill` encoding has higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified.
+  , stroke :: Maybe FacetedEnc_color -- ^ Stroke color of the marks. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ The `stroke` encoding has higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified.
+  , opacity :: Maybe FacetedEnc_opacity -- ^ Opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `opacity` property.
+  , fillOpacity :: Maybe FacetedEnc_opacity -- ^ Fill opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `fillOpacity` property.
+  , strokeOpacity :: Maybe FacetedEnc_opacity -- ^ Stroke opacity of the marks. __Default value:__ If undefined, the default opacity depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `strokeOpacity` property.
+  , strokeWidth :: Maybe FacetedEnc_opacity -- ^ Stroke width of the marks. __Default value:__ If undefined, the default stroke width depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `strokeWidth` property.
+  , strokeDash :: Maybe FacetedEnc_strokeDash -- ^ Stroke dash of the marks. __Default value:__ `[1,0]` (No dash).
+  , size :: Maybe FacetedEnc_opacity -- ^ Size of the mark. - For `"point"`, `"square"` and `"circle"`, – the symbol size, or pixel area of the mark. - For `"bar"` and `"tick"` – the bar and tick's size. - For `"text"` – the text's font size. - Size is unsupported for `"line"`, `"area"`, and `"rect"`. (Use `"trail"` instead of line with varying size)
+  , angle :: Maybe FacetedEnc_opacity -- ^ Rotation angle of point and text marks.
+  , shape :: Maybe FacetedEnc_shape -- ^ Shape of the mark. 1. For `point` marks the supported values include: - plotting shapes: `"circle"`, `"square"`, `"cross"`, `"diamond"`, `"triangle-up"`, `"triangle-down"`, `"triangle-right"`, or `"triangle-left"`. - the line symbol `"stroke"` - centered directional shapes `"arrow"`, `"wedge"`, or `"triangle"` - a custom [SVG path string](https://developer.mozilla.org/en-US/docs/Web/SVG/Tutorial/Paths) (For correct sizing, custom shape paths should be defined within a square bounding box with coordinates ranging from -1 to 1 along both the x and y dimensions.) 2. For `geoshape` marks it should be a field definition of the geojson data __Default value:__ If undefined, the default shape depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#point-config)'s `shape` property. (`"circle"` if unset.)
+  , detail :: Maybe FacetedEnc_detail -- ^ Additional levels of detail for grouping data in aggregate views and in line, trail, and area marks without mapping data to a specific visual channel.
   , key :: Maybe FieldDefWithoutScale_Field -- ^ A data field to use as a unique key for data binding. When a visualization’s data is updated, the key value will be used to match data elements to existing mark instances. Use a key channel to enable object constancy for transitions over dynamic data.
-  , text :: Maybe FacetedEnc_Field_text -- ^ Text of the `text` mark.
-  , tooltip :: Maybe (Nullable FacetedEnc_Field_tooltip) -- ^ The tooltip text to show upon mouse hover. Specifying `tooltip` encoding overrides [the `tooltip` property in the mark definition](https://vega.github.io/vega-lite/docs/mark.html#mark-def). See the [`tooltip`](https://vega.github.io/vega-lite/docs/tooltip.html) documentation for a detailed discussion about tooltip in Vega-Lite.
-  , href :: Maybe FacetedEnc_Field_href -- ^ A URL to load upon mouse click.
-  , url :: Maybe FacetedEnc_Field_href -- ^ The URL of an image mark.
-  , description :: Maybe FacetedEnc_Field_href -- ^ A text description of this mark for ARIA accessibility (SVG output only). For SVG output the `"aria-label"` attribute will be set to this description.
-  , order :: Maybe FacetedEnc_Field_order -- ^ Order of the marks. - For stacked marks, this `order` channel encodes [stack order](https://vega.github.io/vega-lite/docs/stack.html#order). - For line and trail marks, this `order` channel encodes order of data points in the lines. This can be useful for creating [a connected scatterplot](https://vega.github.io/vega-lite/examples/connected_scatterplot.html). Setting `order` to `{"value": null}` makes the line marks use the original order in the data sources. - Otherwise, this `order` channel encodes layer order of the marks. __Note__: In aggregate plots, `order` field should be `aggregate`d to avoid creating additional aggregation grouping.
-  , xError :: Maybe FacetedEnc_Field_xError -- ^ Error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
-  , xError2 :: Maybe FacetedEnc_Field_xError -- ^ Secondary error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
-  , yError :: Maybe FacetedEnc_Field_xError -- ^ Error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
-  , yError2 :: Maybe FacetedEnc_Field_xError -- ^ Secondary error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
+  , text :: Maybe FacetedEnc_text -- ^ Text of the `text` mark.
+  , tooltip :: Maybe (Nullable FacetedEnc_tooltip) -- ^ The tooltip text to show upon mouse hover. Specifying `tooltip` encoding overrides [the `tooltip` property in the mark definition](https://vega.github.io/vega-lite/docs/mark.html#mark-def). See the [`tooltip`](https://vega.github.io/vega-lite/docs/tooltip.html) documentation for a detailed discussion about tooltip in Vega-Lite.
+  , href :: Maybe FacetedEnc_href -- ^ A URL to load upon mouse click.
+  , url :: Maybe FacetedEnc_href -- ^ The URL of an image mark.
+  , description :: Maybe FacetedEnc_href -- ^ A text description of this mark for ARIA accessibility (SVG output only). For SVG output the `"aria-label"` attribute will be set to this description.
+  , order :: Maybe FacetedEnc_order -- ^ Order of the marks. - For stacked marks, this `order` channel encodes [stack order](https://vega.github.io/vega-lite/docs/stack.html#order). - For line and trail marks, this `order` channel encodes order of data points in the lines. This can be useful for creating [a connected scatterplot](https://vega.github.io/vega-lite/examples/connected_scatterplot.html). Setting `order` to `{"value": null}` makes the line marks use the original order in the data sources. - Otherwise, this `order` channel encodes layer order of the marks. __Note__: In aggregate plots, `order` field should be `aggregate`d to avoid creating additional aggregation grouping.
+  , xError :: Maybe FacetedEnc_xError -- ^ Error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
+  , xError2 :: Maybe FacetedEnc_xError -- ^ Secondary error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
+  , yError :: Maybe FacetedEnc_xError -- ^ Error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
+  , yError2 :: Maybe FacetedEnc_xError -- ^ Secondary error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
   } deriving (Show, Eq)
 
 instance Default Encoding_Field where

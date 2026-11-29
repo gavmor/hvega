@@ -8,13 +8,13 @@
 module VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef where
 
 import Data.Aeson (ToJSON (..))
-import Data.Text (Text)
+import VegaLite.Schema.RowCol
 
 data FacetEncodingFieldDef_Field_ExprRef
-  = FacetEncodingFieldDef_Field_ExprRefFull
-  | FacetEncodingFieldDef_Field_ExprRefFlush
+  = FacetEncodingFieldDef_Field_ExprRefRowCol RowCol
+  | FacetEncodingFieldDef_Field_ExprRefBool Bool
   deriving (Show, Eq)
 
 instance ToJSON FacetEncodingFieldDef_Field_ExprRef where
-  toJSON FacetEncodingFieldDef_Field_ExprRefFull = toJSON ("full" :: Text)
-  toJSON FacetEncodingFieldDef_Field_ExprRefFlush = toJSON ("flush" :: Text)
+  toJSON (FacetEncodingFieldDef_Field_ExprRefRowCol v) = toJSON v
+  toJSON (FacetEncodingFieldDef_Field_ExprRefBool v) = toJSON v

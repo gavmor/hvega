@@ -12,10 +12,10 @@ import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Nullable (..))
 import VegaLite.Schema.AnyMark
+import VegaLite.Schema.FacetEncodingFieldDef_ExprRef
+import VegaLite.Schema.FacetEncodingFieldDef_ExprRef_SignalRef
 import VegaLite.Schema.FacetEncodingFieldDef_Field
 import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_align
-import VegaLite.Schema.FacetEncodingFieldDef_Field_ExprRef_SignalRef_center
 import VegaLite.Schema.FacetedEnc_Field
 import VegaLite.Schema.Projection
 import VegaLite.Schema.Resolve
@@ -23,7 +23,7 @@ import VegaLite.Schema.SelectionParameter
 import VegaLite.Schema.TopLevelUnitSpec_title
 import VegaLite.Schema.TopLevelUnitSpec_width
 import VegaLite.Schema.Transform
-import VegaLite.Schema.UnitSpecWithFrame_Field_data
+import VegaLite.Schema.UnitSpecWithFrame_data
 import VegaLite.Schema.ViewBackground
 
 -- | Unit spec that can have a composite mark and row or column channels (shorthand for a facet spec).
@@ -35,13 +35,13 @@ data FacetedUnitSpec_Field = FacetedUnitSpec_Field
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
-  , data_ :: Maybe (Nullable UnitSpecWithFrame_Field_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
+  , data_ :: Maybe (Nullable UnitSpecWithFrame_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   , resolve :: Maybe Resolve -- ^ Scale, axis, and legend resolutions for view composition specifications.
-  , align :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_align -- ^ The alignment to apply to grid rows and columns. The supported string values are `"all"`, `"each"`, and `"none"`. - For `"none"`, a flow layout will be used, in which adjacent subviews are simply placed one after the other. - For `"each"`, subviews will be aligned into a clean grid structure, but each row or column may be of variable size. - For `"all"`, subviews will be aligned and each row or column will be sized identically based on the maximum observed size. String values for this property will be applied to both grid rows and columns. Alternatively, an object value of the form `{"row": string, "column": string}` can be used to supply different alignments for rows and columns. __Default value:__ `"all"`.
-  , center :: Maybe FacetEncodingFieldDef_Field_ExprRef_SignalRef_center -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. An object value of the form `{"row": boolean, "column": boolean}` can be used to supply different centering values for rows and columns. __Default value:__ `false`
+  , align :: Maybe FacetEncodingFieldDef_ExprRef_SignalRef -- ^ The alignment to apply to grid rows and columns. The supported string values are `"all"`, `"each"`, and `"none"`. - For `"none"`, a flow layout will be used, in which adjacent subviews are simply placed one after the other. - For `"each"`, subviews will be aligned into a clean grid structure, but each row or column may be of variable size. - For `"all"`, subviews will be aligned and each row or column will be sized identically based on the maximum observed size. String values for this property will be applied to both grid rows and columns. Alternatively, an object value of the form `{"row": string, "column": string}` can be used to supply different alignments for rows and columns. __Default value:__ `"all"`.
+  , center :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ Boolean flag indicating if subviews should be centered relative to their respective rows or columns. An object value of the form `{"row": boolean, "column": boolean}` can be used to supply different centering values for rows and columns. __Default value:__ `false`
   , spacing :: Maybe FacetEncodingFieldDef_Field -- ^ The spacing in pixels between sub-views of the composition operator. An object of the form `{"row": number, "column": number}` can be used to set different spacing values for rows and columns. __Default value__: Depends on `"spacing"` property of [the view composition configuration](https://vega.github.io/vega-lite/docs/config.html#view-config) (`20` by default)
-  , bounds :: Maybe FacetEncodingFieldDef_Field_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
+  , bounds :: Maybe FacetEncodingFieldDef_ExprRef -- ^ The bounds calculation method to use for determining the extent of a sub-plot. One of `full` (the default) or `flush`. - If set to `full`, the entire calculated bounds (including axes, title, and legend) will be used. - If set to `flush`, only the specified width and height values for the sub-view will be used. The `flush` setting can be useful when attempting to place sub-plots without axes or legends into a uniform grid structure. __Default value:__ `"full"`
   , view :: Maybe ViewBackground -- ^ An object defining the view background's fill and stroke. __Default value:__ none (transparent)
   , width :: Maybe TopLevelUnitSpec_width -- ^ The width of a visualization. - For a plot with a continuous x-field, width should be a number. - For a plot with either a discrete x-field or no x-field, width can be either a number indicating a fixed width or an object in the form of `{step: number}` defining the width per discrete step. (No x-field is equivalent to having one discrete step.) - To enable responsive sizing on width, it should be set to `"container"`. __Default value:__ Based on `config.view.continuousWidth` for a plot with a continuous x-field and `config.view.discreteWidth` otherwise. __Note:__ For plots with [`row` and `column` channels](https://vega.github.io/vega-lite/docs/encoding.html#facet), this represents the width of a single view and the `"container"` option cannot be used. __See also:__ [`width`](https://vega.github.io/vega-lite/docs/size.html) documentation.
   , height :: Maybe TopLevelUnitSpec_width -- ^ The height of a visualization. - For a plot with a continuous y-field, height should be a number. - For a plot with either a discrete y-field or no y-field, height can be either a number indicating a fixed height or an object in the form of `{step: number}` defining the height per discrete step. (No y-field is equivalent to having one discrete step.) - To enable responsive sizing on height, it should be set to `"container"`. __Default value:__ Based on `config.view.continuousHeight` for a plot with a continuous y-field and `config.view.discreteHeight` otherwise. __Note:__ For plots with [`row` and `column` channels](https://vega.github.io/vega-lite/docs/encoding.html#facet), this represents the height of a single view and the `"container"` option cannot be used. __See also:__ [`height`](https://vega.github.io/vega-lite/docs/size.html) documentation.

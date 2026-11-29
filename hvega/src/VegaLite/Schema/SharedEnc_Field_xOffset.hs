@@ -8,17 +8,17 @@
 module VegaLite.Schema.SharedEnc_Field_xOffset where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.SharedEnc_Field_xOffset_M0
-import VegaLite.Schema.SharedEnc_Field_xOffset_M1
-import VegaLite.Schema.SharedEnc_Field_xOffset_M2
+import VegaLite.Schema.SharedEnc_xOffset
+import VegaLite.Schema.SharedEnc_xOffset_M1
+import VegaLite.Schema.SharedEnc_xOffset_M2
 
 data SharedEnc_Field_xOffset
-  = SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M0 SharedEnc_Field_xOffset_M0
-  | SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M1 SharedEnc_Field_xOffset_M1
-  | SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M2 SharedEnc_Field_xOffset_M2
+  = SharedEnc_Field_xOffsetSharedEnc_xOffset SharedEnc_xOffset
+  | SharedEnc_Field_xOffsetSharedEnc_xOffset_M1 SharedEnc_xOffset_M1
+  | SharedEnc_Field_xOffsetSharedEnc_xOffset_M2 SharedEnc_xOffset_M2
   deriving (Show, Eq)
 
 instance ToJSON SharedEnc_Field_xOffset where
-  toJSON (SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M0 v) = toJSON v
-  toJSON (SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M1 v) = toJSON v
-  toJSON (SharedEnc_Field_xOffsetSharedEnc_Field_xOffset_M2 v) = toJSON v
+  toJSON (SharedEnc_Field_xOffsetSharedEnc_xOffset v) = toJSON v
+  toJSON (SharedEnc_Field_xOffsetSharedEnc_xOffset_M1 v) = toJSON v
+  toJSON (SharedEnc_Field_xOffsetSharedEnc_xOffset_M2 v) = toJSON v

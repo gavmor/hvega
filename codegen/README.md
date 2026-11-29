@@ -34,10 +34,16 @@
 #
 # Known warts (faithful to the checker, not bugs in the emitter):
 # - Names are shortened in emit.ts (segment abbreviations +
-#   greedy tail-trim, collision-checked; mapping in codegen/names.json):
-#   265 of 726 decls renamed, longest final name 64 chars. The colour
-#   channel's constructor went from 135 chars to 49:
-#   FacetedEnc_Field_colorCondFieldDef_MarkPropField.
+#   greedy tail-trim + dropping the interior `Field` generic-arg
+#   segment, all collision-checked; mapping in codegen/names.json):
+#   273 of 726 decls renamed, longest final name 64 chars. The colour
+#   channel's constructor went from 135 chars to 42:
+#   FacetedEnc_colorCondFieldDef_MarkPropField; the exponential
+#   aggregate constructor is PosFieldDef_aggregateExponentialDef (37).
+#   Remaining wart: condition sums double their member names
+#   (CondValueDef_MarkPropFieldOrDatum_Std_5..._Std_3, 72 chars) —
+#   the _N suffixes are hoist dedup counters, and sum constructors
+#   must stay prefixed with the sum name for umbrella uniqueness.
 # - The NumericValueRef encode chain keeps path-like names
 #   (TextEncode_angle_M1_exponent_M3_...): the tail-trim gives each
 #   level its shortest distinguishing prefix, but the levels differ

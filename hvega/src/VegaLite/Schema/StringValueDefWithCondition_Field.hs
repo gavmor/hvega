@@ -11,11 +11,11 @@ import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..), Nullable (..), OrExpr (..), OrSignal (..))
-import VegaLite.Schema.StringValueDefWithCondition_Field_condition
+import VegaLite.Schema.StringValueDefWithCondition_condition
 
 data StringValueDefWithCondition_Field = StringValueDefWithCondition_Field
   { value :: Maybe (Nullable (OrSignal (OrExpr Text))) -- ^ A constant value in visual domain (e.g., `"red"` / `"#0099ff"` / [gradient definition](https://vega.github.io/vega-lite/docs/types.html#gradient) for color, values between `0` to `1` for opacity).
-  , condition :: Maybe StringValueDefWithCondition_Field_condition -- ^ A field definition or one or more value definition(s) with a parameter predicate.
+  , condition :: Maybe StringValueDefWithCondition_condition -- ^ A field definition or one or more value definition(s) with a parameter predicate.
   } deriving (Show, Eq)
 
 instance Default StringValueDefWithCondition_Field where

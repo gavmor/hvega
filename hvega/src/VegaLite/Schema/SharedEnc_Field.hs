@@ -10,23 +10,23 @@ module VegaLite.Schema.SharedEnc_Field where
 import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..), Nullable (..))
-import VegaLite.Schema.FacetedEnc_Field_detail
-import VegaLite.Schema.FacetedEnc_Field_order
-import VegaLite.Schema.FacetedEnc_Field_tooltip
+import VegaLite.Schema.FacetedEnc_detail
+import VegaLite.Schema.FacetedEnc_order
+import VegaLite.Schema.FacetedEnc_tooltip
 import VegaLite.Schema.SharedEnc_Field_description
 import VegaLite.Schema.SharedEnc_Field_fill
-import VegaLite.Schema.SharedEnc_Field_key
 import VegaLite.Schema.SharedEnc_Field_longitude
 import VegaLite.Schema.SharedEnc_Field_opacity
 import VegaLite.Schema.SharedEnc_Field_radius
 import VegaLite.Schema.SharedEnc_Field_shape
 import VegaLite.Schema.SharedEnc_Field_strokeDash
 import VegaLite.Schema.SharedEnc_Field_text
-import VegaLite.Schema.SharedEnc_Field_time
 import VegaLite.Schema.SharedEnc_Field_x
 import VegaLite.Schema.SharedEnc_Field_x2
-import VegaLite.Schema.SharedEnc_Field_xError
 import VegaLite.Schema.SharedEnc_Field_xOffset
+import VegaLite.Schema.SharedEnc_key
+import VegaLite.Schema.SharedEnc_time
+import VegaLite.Schema.SharedEnc_xError
 
 data SharedEnc_Field = SharedEnc_Field
   { text :: Maybe SharedEnc_Field_text -- ^ Text of the `text` mark.
@@ -49,7 +49,7 @@ data SharedEnc_Field = SharedEnc_Field
   , y :: Maybe SharedEnc_Field_x -- ^ Y coordinates of the marks, or height of vertical `"bar"` and `"area"` without specified `y2` or `height`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
   , x2 :: Maybe SharedEnc_Field_x2 -- ^ X2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"width"` for the width of the plot.
   , y2 :: Maybe SharedEnc_Field_x2 -- ^ Y2 coordinates for ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`. The `value` of this channel can be a number or a string `"height"` for the height of the plot.
-  , time :: Maybe SharedEnc_Field_time
+  , time :: Maybe SharedEnc_time
   , theta2 :: Maybe SharedEnc_Field_x2 -- ^ The end angle of arc marks in radians. A value of 0 indicates up or “north”, increasing values proceed clockwise.
   , radius2 :: Maybe SharedEnc_Field_x2 -- ^ The inner radius in pixels of arc marks.
   , color :: Maybe SharedEnc_Field_fill -- ^ Color of the marks – either fill or stroke color based on the `filled` property of mark definition. By default, `color` represents fill color for `"area"`, `"bar"`, `"tick"`, `"text"`, `"trail"`, `"circle"`, and `"square"` / stroke color for `"line"` and `"point"`. __Default value:__ If undefined, the default color depends on [mark config](https://vega.github.io/vega-lite/docs/config.html#mark-config)'s `color` property. _Note:_ 1) For fine-grained control over both fill and stroke colors of the marks, please use the `fill` and `stroke` channels. The `fill` or `stroke` encodings have higher precedence than `color`, thus may override the `color` encoding if conflicting encodings are specified. 2) See the scale documentation for more information about customizing [color scheme](https://vega.github.io/vega-lite/docs/scale.html#scheme).
@@ -59,14 +59,14 @@ data SharedEnc_Field = SharedEnc_Field
   , latitude :: Maybe SharedEnc_Field_longitude -- ^ Latitude position of geographically projected marks.
   , longitude2 :: Maybe SharedEnc_Field_x2 -- ^ Longitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
   , latitude2 :: Maybe SharedEnc_Field_x2 -- ^ Latitude-2 position for geographically projected ranged `"area"`, `"bar"`, `"rect"`, and `"rule"`.
-  , key :: Maybe SharedEnc_Field_key -- ^ A data field to use as a unique key for data binding. When a visualization’s data is updated, the key value will be used to match data elements to existing mark instances. Use a key channel to enable object constancy for transitions over dynamic data.
-  , xError :: Maybe SharedEnc_Field_xError -- ^ Error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
-  , xError2 :: Maybe SharedEnc_Field_xError -- ^ Secondary error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
-  , yError :: Maybe SharedEnc_Field_xError -- ^ Error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
-  , yError2 :: Maybe SharedEnc_Field_xError -- ^ Secondary error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
-  , tooltip :: Maybe (Nullable FacetedEnc_Field_tooltip) -- ^ The tooltip text to show upon mouse hover. Specifying `tooltip` encoding overrides [the `tooltip` property in the mark definition](https://vega.github.io/vega-lite/docs/mark.html#mark-def). See the [`tooltip`](https://vega.github.io/vega-lite/docs/tooltip.html) documentation for a detailed discussion about tooltip in Vega-Lite.
-  , order :: Maybe FacetedEnc_Field_order -- ^ Order of the marks. - For stacked marks, this `order` channel encodes [stack order](https://vega.github.io/vega-lite/docs/stack.html#order). - For line and trail marks, this `order` channel encodes order of data points in the lines. This can be useful for creating [a connected scatterplot](https://vega.github.io/vega-lite/examples/connected_scatterplot.html). Setting `order` to `{"value": null}` makes the line marks use the original order in the data sources. - Otherwise, this `order` channel encodes layer order of the marks. __Note__: In aggregate plots, `order` field should be `aggregate`d to avoid creating additional aggregation grouping.
-  , detail :: Maybe FacetedEnc_Field_detail -- ^ Additional levels of detail for grouping data in aggregate views and in line, trail, and area marks without mapping data to a specific visual channel.
+  , key :: Maybe SharedEnc_key -- ^ A data field to use as a unique key for data binding. When a visualization’s data is updated, the key value will be used to match data elements to existing mark instances. Use a key channel to enable object constancy for transitions over dynamic data.
+  , xError :: Maybe SharedEnc_xError -- ^ Error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
+  , xError2 :: Maybe SharedEnc_xError -- ^ Secondary error value of x coordinates for error specified `"errorbar"` and `"errorband"`.
+  , yError :: Maybe SharedEnc_xError -- ^ Error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
+  , yError2 :: Maybe SharedEnc_xError -- ^ Secondary error value of y coordinates for error specified `"errorbar"` and `"errorband"`.
+  , tooltip :: Maybe (Nullable FacetedEnc_tooltip) -- ^ The tooltip text to show upon mouse hover. Specifying `tooltip` encoding overrides [the `tooltip` property in the mark definition](https://vega.github.io/vega-lite/docs/mark.html#mark-def). See the [`tooltip`](https://vega.github.io/vega-lite/docs/tooltip.html) documentation for a detailed discussion about tooltip in Vega-Lite.
+  , order :: Maybe FacetedEnc_order -- ^ Order of the marks. - For stacked marks, this `order` channel encodes [stack order](https://vega.github.io/vega-lite/docs/stack.html#order). - For line and trail marks, this `order` channel encodes order of data points in the lines. This can be useful for creating [a connected scatterplot](https://vega.github.io/vega-lite/examples/connected_scatterplot.html). Setting `order` to `{"value": null}` makes the line marks use the original order in the data sources. - Otherwise, this `order` channel encodes layer order of the marks. __Note__: In aggregate plots, `order` field should be `aggregate`d to avoid creating additional aggregation grouping.
+  , detail :: Maybe FacetedEnc_detail -- ^ Additional levels of detail for grouping data in aggregate views and in line, trail, and area marks without mapping data to a specific visual channel.
   } deriving (Show, Eq)
 
 instance Default SharedEnc_Field where

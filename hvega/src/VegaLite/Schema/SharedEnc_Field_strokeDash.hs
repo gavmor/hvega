@@ -8,17 +8,17 @@
 module VegaLite.Schema.SharedEnc_Field_strokeDash where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.SharedEnc_Field_strokeDash_M0
-import VegaLite.Schema.SharedEnc_Field_strokeDash_M1
-import VegaLite.Schema.SharedEnc_Field_strokeDash_M2
+import VegaLite.Schema.SharedEnc_strokeDash
+import VegaLite.Schema.SharedEnc_strokeDash_M1
+import VegaLite.Schema.SharedEnc_strokeDash_M2
 
 data SharedEnc_Field_strokeDash
-  = SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M0 SharedEnc_Field_strokeDash_M0
-  | SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M1 SharedEnc_Field_strokeDash_M1
-  | SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M2 SharedEnc_Field_strokeDash_M2
+  = SharedEnc_Field_strokeDashSharedEnc_strokeDash SharedEnc_strokeDash
+  | SharedEnc_Field_strokeDashSharedEnc_strokeDash_M1 SharedEnc_strokeDash_M1
+  | SharedEnc_Field_strokeDashSharedEnc_strokeDash_M2 SharedEnc_strokeDash_M2
   deriving (Show, Eq)
 
 instance ToJSON SharedEnc_Field_strokeDash where
-  toJSON (SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M0 v) = toJSON v
-  toJSON (SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M1 v) = toJSON v
-  toJSON (SharedEnc_Field_strokeDashSharedEnc_Field_strokeDash_M2 v) = toJSON v
+  toJSON (SharedEnc_Field_strokeDashSharedEnc_strokeDash v) = toJSON v
+  toJSON (SharedEnc_Field_strokeDashSharedEnc_strokeDash_M1 v) = toJSON v
+  toJSON (SharedEnc_Field_strokeDashSharedEnc_strokeDash_M2 v) = toJSON v

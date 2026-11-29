@@ -17,7 +17,7 @@ import VegaLite.Schema.Projection
 import VegaLite.Schema.SelectionParameter
 import VegaLite.Schema.TopLevelUnitSpec_title
 import VegaLite.Schema.Transform
-import VegaLite.Schema.UnitSpecWithFrame_Field_data
+import VegaLite.Schema.UnitSpecWithFrame_data
 
 -- | A unit specification, which can contain either [primitive marks or composite marks](https://vega.github.io/vega-lite/docs/mark.html#types).
 data UnitSpec_Field = UnitSpec_Field
@@ -28,7 +28,7 @@ data UnitSpec_Field = UnitSpec_Field
   , title :: Maybe TopLevelUnitSpec_title -- ^ Title for the plot.
   , name :: Maybe Text -- ^ Name of the visualization for later reference.
   , description :: Maybe Text -- ^ Description of this mark for commenting purpose.
-  , data_ :: Maybe (Nullable UnitSpecWithFrame_Field_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
+  , data_ :: Maybe (Nullable UnitSpecWithFrame_data) -- ^ An object describing the data source. Set to `null` to ignore the parent's data source. If no data is set, it is derived from the parent.
   , transform :: Maybe [Transform] -- ^ An array of data transformations such as filter and new field calculation.
   } deriving (Show, Eq)
 

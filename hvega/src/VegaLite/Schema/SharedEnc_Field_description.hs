@@ -8,14 +8,14 @@
 module VegaLite.Schema.SharedEnc_Field_description where
 
 import Data.Aeson (ToJSON (..))
-import VegaLite.Schema.SharedEnc_Field_description_M0
-import VegaLite.Schema.SharedEnc_Field_description_M1
+import VegaLite.Schema.SharedEnc_description
+import VegaLite.Schema.SharedEnc_description_M1
 
 data SharedEnc_Field_description
-  = SharedEnc_Field_descriptionSharedEnc_Field_description_M0 SharedEnc_Field_description_M0
-  | SharedEnc_Field_descriptionSharedEnc_Field_description_M1 SharedEnc_Field_description_M1
+  = SharedEnc_Field_descriptionSharedEnc_description SharedEnc_description
+  | SharedEnc_Field_descriptionSharedEnc_description_M1 SharedEnc_description_M1
   deriving (Show, Eq)
 
 instance ToJSON SharedEnc_Field_description where
-  toJSON (SharedEnc_Field_descriptionSharedEnc_Field_description_M0 v) = toJSON v
-  toJSON (SharedEnc_Field_descriptionSharedEnc_Field_description_M1 v) = toJSON v
+  toJSON (SharedEnc_Field_descriptionSharedEnc_description v) = toJSON v
+  toJSON (SharedEnc_Field_descriptionSharedEnc_description_M1 v) = toJSON v

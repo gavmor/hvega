@@ -295,7 +295,11 @@ for (const d of decls) declByName.set(d.name, d);
 //   1. abbreviate recurring long segments (whole-segment match only);
 //   2. greedily drop trailing segments while the name stays unique
 //      (longest names first; a trimmed form may never steal another
-//      decl's full name, a reserved name, or drop below 2 segments).
+//      decl's full name, a reserved name, or drop below 2 segments),
+//      and drop the interior `Field` segment: it is the TS type
+//      argument in e.g. PositionFieldDef<Field> and carries no
+//      information in the Haskell name (PosFieldDef_Field_aggregate
+//      becomes PosFieldDef_aggregate).
 // The old -> new mapping for every renamed decl is written to
 // codegen/names.json so old references stay resolvable.
 // ---------------------------------------------------------------------------
@@ -368,7 +372,9 @@ const shortNames = new Map<string, string>();
     if (originals.length > 1) for (const o of originals) abbrev.set(o, o);
   }
   const fullNames = new Set<string>(abbrev.values());
-  // 2. greedy tail-trim, longest first (ties alphabetical for determinism).
+  // 2. greedy shortening, longest first (ties alphabetical for determinism).
+  // Candidates, shortest first: every prefix of the name, and every
+  // prefix of the name with the interior `Field` segment dropped.
   const claimed = new Set<string>();
   const order = [...decls].sort(
     (a, b) => abbrev.get(b.name)!.length - abbrev.get(a.name)!.length || (a.name < b.name ? -1 : 1),
@@ -376,9 +382,15 @@ const shortNames = new Map<string, string>();
   for (const d of order) {
     const full = abbrev.get(d.name)!;
     const segs = full.split("_");
+    const candidates = new Set<string>();
+    for (let keep = 2; keep < segs.length; keep++) candidates.add(segs.slice(0, keep).join("_"));
+    const fieldIdx = segs.findIndex((s, i) => i >= 1 && s === "Field");
+    if (fieldIdx >= 1 && segs.length - 1 >= 2) {
+      const dropped = [...segs.slice(0, fieldIdx), ...segs.slice(fieldIdx + 1)];
+      for (let keep = 2; keep <= dropped.length; keep++) candidates.add(dropped.slice(0, keep).join("_"));
+    }
     let chosen = full;
-    for (let keep = 2; keep < segs.length; keep++) {
-      const cand = segs.slice(0, keep).join("_");
+    for (const cand of [...candidates].sort((a, b) => a.length - b.length || (a < b ? -1 : 1))) {
       if (claimed.has(cand) || RESERVED_NAMES.has(cand)) continue;
       if (cand !== full && fullNames.has(cand)) continue;
       chosen = cand;

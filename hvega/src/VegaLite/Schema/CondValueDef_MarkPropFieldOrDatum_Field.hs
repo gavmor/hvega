@@ -11,11 +11,11 @@ import Data.Aeson (ToJSON (..), object, (.=))
 import Data.Text (Text)
 import Data.Maybe (catMaybes)
 import VegaLite.Runtime (Default (..), Nullable (..), OrExpr (..), OrSignal (..))
-import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_3
+import VegaLite.Schema.CondValueDef_MarkPropFieldOrDatum_ShapeType_3
 
 data CondValueDef_MarkPropFieldOrDatum_Field = CondValueDef_MarkPropFieldOrDatum_Field
   { value :: Maybe (Nullable (OrSignal (OrExpr Text))) -- ^ A constant value in visual domain (e.g., `"red"` / `"#0099ff"` / [gradient definition](https://vega.github.io/vega-lite/docs/types.html#gradient) for color, values between `0` to `1` for opacity).
-  , condition :: Maybe CondValueDef_MarkPropFieldOrDatum_Field_ShapeType_3 -- ^ A field definition or one or more value definition(s) with a parameter predicate.
+  , condition :: Maybe CondValueDef_MarkPropFieldOrDatum_ShapeType_3 -- ^ A field definition or one or more value definition(s) with a parameter predicate.
   } deriving (Show, Eq)
 
 instance Default CondValueDef_MarkPropFieldOrDatum_Field where
